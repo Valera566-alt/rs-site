@@ -78,7 +78,7 @@ BREADCRUMB_MAP = {
     '/services/remont-statsionarnyh-kompyuterov': 'Ремонт стационарных компьютеров',
     '/services/remont-kompyuterov': 'Ремонт компьютеров',
     '/services/remont-pristavok': 'Ремонт приставок',
-    '/services/remont-naushnikov': 'Ремонт наушников',
+    '/services/remont-naushnikov': 'Ремонт наушников в Железнодорожном',
     '/services/nastrojka-ecp': 'Настройка ЭЦП',
     '/services/nastrojka-crypto-pro': 'Настройка Crypto Pro',
     '/services/nastrojka-printerov-etiketok': 'Настройка принтеров этикеток',
@@ -228,6 +228,28 @@ def remont_noutbukov_page():
     page_data["tagline"] = "Профессиональный ремонт ноутбуков в мкр. Железнодорожный. Замена матриц, клавиатур, аккумуляторов, пайка материнских плат."
     page_data["current_breadcrumb"] = "Ремонт ноутбуков"
     return render_template("remont_noutbukov.html", **page_data)
+
+
+@app.route("/services/remont-pristavok")
+def remont_pristavok_page():
+    """Страница ремонта приставок"""
+    site_info = get_site_info()
+    page_data = site_info.copy()
+    page_data["title"] = "Ремонт приставок в Железнодорожном — IT Сервис"
+    page_data["tagline"] = "Профессиональный ремонт игровых приставок Xbox и Sony PS в мкр. Железнодорожный. Замена термопасты, ремонт привода дисков, восстановление после залития."
+    page_data["current_breadcrumb"] = "Ремонт приставок"
+    return render_template("remont_pristavok.html", **page_data)
+
+
+@app.route("/services/remont-naushnikov")
+def remont_naushnikov_page():
+    """Страница ремонта наушников"""
+    site_info = get_site_info()
+    page_data = site_info.copy()
+    page_data["title"] = "Ремонт наушников в Железнодорожном — IT Сервис"
+    page_data["tagline"] = "Профессиональный ремонт проводных и беспроводных наушников в мкр. Железнодорожный. Замена динамиков, шлейфов, батарей, восстановление Bluetooth."
+    page_data["current_breadcrumb"] = "Ремонт наушников"
+    return render_template("remont_naushnikov.html", **page_data)
 
 
 @app.route("/services/diagnostika-systemnyh-blokov")
@@ -511,6 +533,39 @@ def nastrojka_ecp_page():
     page_data["current_breadcrumb"] = "Настройка ЭЦП и Рутокенов"
 
     return render_template("nastrojka_ecp.html", **page_data)
+
+
+@app.route("/services/nastrojka-crypto-pro")
+def nastrojka_crypto_pro_page():
+    """Страница настройки Crypto Pro"""
+    site_info = get_site_info()
+    page_data = site_info.copy()
+    page_data["title"] = "Настройка Crypto Pro в Железнодорожном — IT Сервис"
+    page_data["tagline"] = "Профессиональная настройка КриптоПро в мкр. Железнодорожный. Установка сертификатов, настройка Рутокен, подключение ЭЦП."
+    page_data["current_breadcrumb"] = "Настройка Crypto Pro"
+    return render_template("nastrojka_crypto_pro.html", **page_data)
+
+
+@app.route("/services/nastrojka-printerov-etiketok")
+def nastrojka_printerov_etiketok_page():
+    """Страница настройки принтеров этикеток"""
+    site_info = get_site_info()
+    page_data = site_info.copy()
+    page_data["title"] = "Настройка принтеров этикеток в Железнодорожном — IT Сервис"
+    page_data["tagline"] = "Профессиональная настройка принтеров этикеток в мкр. Железнодорожный. Подключение, установка драйверов, настройка печати штрих-кодов."
+    page_data["current_breadcrumb"] = "Настройка принтеров этикеток"
+    return render_template("nastrojka_printerov_etiketok.html", **page_data)
+
+
+@app.route("/services/sborka-pk-na-zakaz")
+def sborka_pk_na_zakaz_page():
+    """Страница сборки ПК на заказ"""
+    site_info = get_site_info()
+    page_data = site_info.copy()
+    page_data["title"] = "Сборка ПК на заказ в Железнодорожном — IT Сервис"
+    page_data["tagline"] = "Профессиональная сборка компьютеров на заказ в мкр. Железнодорожный. Подбор комплектующих, сборка, тестирование, установка ПО."
+    page_data["current_breadcrumb"] = "Сборка ПК на заказ"
+    return render_template("sborka_pk_na_zakaz.html", **page_data)
 
 
 @app.route("/search")
