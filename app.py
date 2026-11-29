@@ -83,6 +83,8 @@ BREADCRUMB_MAP = {
     '/services/nastrojka-crypto-pro': 'Настройка Crypto Pro',
     '/services/nastrojka-printerov-etiketok': 'Настройка принтеров этикеток',
     '/services/sborka-pk-na-zakaz': 'Сборка ПК на заказ',
+    '/services/prodazha_materinskikh_plat_i_videokart_asus': 'Продажа видеокарт ASUS',
+    '/services/chistka-ot-pyli-i-zamena-termo-pasty': 'Чистка от пыли и замена термопасты',
     '/services/prodazha_materinskikh_plat_i_videokart_asus': 'Продажа материнских плат',
     '/services/chistka-ot-pyli-i-zamena-termo-pasty': 'Чистка от пыли',
     '/services/prodazha-lazernyh-kartridzhej': 'Продажа лазерных картриджей',
@@ -566,6 +568,28 @@ def sborka_pk_na_zakaz_page():
     page_data["tagline"] = "Профессиональная сборка компьютеров на заказ в мкр. Железнодорожный. Подбор комплектующих, сборка, тестирование, установка ПО."
     page_data["current_breadcrumb"] = "Сборка ПК на заказ"
     return render_template("sborka_pk_na_zakaz.html", **page_data)
+
+
+@app.route("/services/prodazha_materinskikh_plat_i_videokart_asus")
+def prodazha_materinskikh_plat_i_videokart_asus_page():
+    """Страница продажи видеокарт ASUS"""
+    site_info = get_site_info()
+    page_data = site_info.copy()
+    page_data["title"] = "Продажа видеокарт ASUS в Железнодорожном — IT Сервис"
+    page_data["tagline"] = "Продажа оригинальных видеокарт ASUS в мкр. Железнодорожный. Гарантия, консультации, подбор под задачи."
+    page_data["current_breadcrumb"] = "Продажа видеокарт ASUS"
+    return render_template("prodazha_materinskikh_plat_i_videokart_asus.html", **page_data)
+
+
+@app.route("/services/chistka-ot-pyli-i-zamena-termo-pasty")
+def chistka_ot_pyli_i_zamena_termo_pasty_page():
+    """Страница чистки от пыли и замены термопасты"""
+    site_info = get_site_info()
+    page_data = site_info.copy()
+    page_data["title"] = "Чистка от пыли и замена термопасты в Железнодорожном — IT Сервис"
+    page_data["tagline"] = "Профессиональная чистка компьютеров и ноутбуков от пыли в мкр. Железнодорожный. Замена термопасты, профилактика перегрева, продление срока службы."
+    page_data["current_breadcrumb"] = "Чистка от пыли и замена термопасты"
+    return render_template("chistka_ot_pyli_i_zamena_termo_pasty.html", **page_data)
 
 
 @app.route("/search")
