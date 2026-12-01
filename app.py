@@ -85,6 +85,7 @@ BREADCRUMB_MAP = {
     '/services/sborka-pk-na-zakaz': 'Сборка ПК на заказ',
     '/services/prodazha_materinskikh_plat_i_videokart_asus': 'Продажа видеокарт ASUS',
     '/services/chistka-ot-pyli-i-zamena-termo-pasty': 'Чистка от пыли и замена термопасты',
+    '/services/prodazha-lazernyh-kartridzhey': 'Продажа лазерных картриджей',
     '/services/prodazha_materinskikh_plat_i_videokart_asus': 'Продажа материнских плат',
     '/services/chistka-ot-pyli-i-zamena-termo-pasty': 'Чистка от пыли',
     '/services/prodazha-lazernyh-kartridzhej': 'Продажа лазерных картриджей',
@@ -158,78 +159,76 @@ def index():
     return render_template("index.html", **site_info)
 
 
-@app.route("/services/<slug>")
-def service_page(slug: str):
-    site_info = get_site_info()
-
-    # Специальная обработка для remont-kompyuterov, remont-xiaomi, remont-redmi, remont-poco, remont-samsung, remont-apple, remont-realme, remont-huawei, remont-honor, remont-tecno и remont-infinix — используем direction.html
-    if slug in ['remont-kompyuterov', 'remont-xiaomi', 'remont-redmi', 'remont-poco', 'remont-samsung', 'remont-apple', 'remont-realme', 'remont-huawei', 'remont-honor', 'remont-tecno', 'remont-infinix']:
-        current_direction: Optional[Dict[str, Any]] = None
-        for feature in site_info.get('features', []):
-            if feature['slug'] == slug:
-                current_direction = feature
-                break
-        if not current_direction:
-            abort(404)
-        assert current_direction is not None
-        page_data = site_info.copy()
-        page_data["title"] = f"{current_direction['title']} в Железнодорожном | IT Сервис"
-        page_data["tagline"] = f"Услуги по {current_direction['seo_keyword']} в профессиональном сервисном центре на ул. Новая 8a. Звоните: {site_info.get('phone', '')}!"
-        page_data["current_direction"] = current_direction
-        page_data["current_breadcrumb"] = current_direction['title']
-        return render_template("direction.html", **page_data)
-
-    current_service: Optional[Dict[str, Any]] = None
-    for service in site_info.get('services', []):
-        if service['slug'] == slug:
-            current_service = service
-            break
-
-    if not current_service:
-        abort(404)
-
-    assert current_service is not None
-
-    page_data = site_info.copy()
-    page_data["title"] = f"{current_service['title']} в Железнодорожном — IT Сервис"
-    page_data["tagline"] = f"Профессиональный ремонт {current_service['seo_keyword']} в сервисном центре в Железнодорожном. Быстрая диагностика, честные цены и гарантия!"
-    page_data["current_service"] = current_service
-    page_data["current_breadcrumb"] = current_service['title']
-
-    return render_template("service.html", **page_data)
-
-
-@app.route("/unlock-smartphones")
-def unlock_smartphones_page():
-    """Страница разблокировки смартфонов"""
+@app.route("/services/prodazha-lazernyh-kartridzhey")
+def prodazha_lazernyh_kartridzhey_page():
+    """Страница продажи лазерных картриджей"""
     site_info = get_site_info()
     page_data = site_info.copy()
-    page_data["title"] = "Разблокировка смартфонов в Железнодорожном — IT Сервис"
-    page_data["tagline"] = "Профессиональная разблокировка смартфонов и планшетов в мкр. Железнодорожный. Снятие блокировок экрана, FRP, аккаунтов."
-    page_data["current_breadcrumb"] = "Разблокировка смартфонов"
-    return render_template("unlock_smartphones.html", **page_data)
+    page_data["title"] = "Продажа лазерных картриджей в Железнодорожном — IT Сервис"
+    page_data["tagline"] = "Продажа лазерных картриджей в мкр. Железнодорожный. Оригинальные и совместимые картриджи, гарантия качества, консультации."
+    page_data["current_breadcrumb"] = "Продажа лазерных картриджей"
+    return render_template("prodazha_lazernyh_kartridzhey.html", **page_data)
 
 
-@app.route("/services/remont-televizorov")
-def remont_televizorov_page():
-    """Страница ремонта телевизоров"""
+@app.route("/services/prodazha-lazernyh-kartridzhej")
+def prodazha_lazernyh_kartridzhej_redirect():
+    """Редирект с kartridzhej на kartridzhey"""
+    return redirect("/services/prodazha-lazernyh-kartridzhey", code=301)
+
+
+@app.route("/services/chistka-ot-pyli-i-zamena-termo-pasty")
+def chistka_ot_pyli_i_zamena_termo_pasty_page():
+    """Страница чистки от пыли и замены термопасты"""
     site_info = get_site_info()
     page_data = site_info.copy()
-    page_data["title"] = "Ремонт телевизоров в Железнодорожном — IT Сервис"
-    page_data["tagline"] = "Профессиональный ремонт телевизоров в мкр. Железнодорожный. Замена матриц, подсветки, блоков питания, восстановление после залития."
-    page_data["current_breadcrumb"] = "Ремонт телевизоров"
-    return render_template("remont_televizorov.html", **page_data)
+    page_data["title"] = "Чистка от пыли и замена термопасты в Железнодорожном — IT Сервис"
+    page_data["tagline"] = "Профессиональная чистка компьютеров и ноутбуков от пыли в мкр. Железнодорожный. Замена термопасты, профилактика перегрева, продление срока службы."
+    page_data["current_breadcrumb"] = "Чистка от пыли и замена термопасты"
+    return render_template("chistka_ot_pyli_i_zamena_termo_pasty.html", **page_data)
 
 
-@app.route("/services/remont-noutbukov")
-def remont_noutbukov_page():
-    """Страница ремонта ноутбуков"""
+@app.route("/services/sborka-pk-na-zakaz")
+def sborka_pk_na_zakaz_page():
+    """Страница сборки ПК на заказ"""
     site_info = get_site_info()
     page_data = site_info.copy()
-    page_data["title"] = "Ремонт ноутбуков в Железнодорожном — IT Сервис"
-    page_data["tagline"] = "Профессиональный ремонт ноутбуков в мкр. Железнодорожный. Замена матриц, клавиатур, аккумуляторов, пайка материнских плат."
-    page_data["current_breadcrumb"] = "Ремонт ноутбуков"
-    return render_template("remont_noutbukov.html", **page_data)
+    page_data["title"] = "Сборка ПК на заказ в Железнодорожном — IT Сервис"
+    page_data["tagline"] = "Профессиональная сборка компьютеров на заказ в мкр. Железнодорожный. Подбор комплектующих, сборка, тестирование, установка ПО."
+    page_data["current_breadcrumb"] = "Сборка ПК на заказ"
+    return render_template("sborka_pk_na_zakaz.html", **page_data)
+
+
+@app.route("/services/prodazha_materinskikh_plat_i_videokart_asus")
+def prodazha_materinskikh_plat_i_videokart_asus_page():
+    """Страница продажи видеокарт ASUS"""
+    site_info = get_site_info()
+    page_data = site_info.copy()
+    page_data["title"] = "Продажа видеокарт ASUS в Железнодорожном — IT Сервис"
+    page_data["tagline"] = "Продажа оригинальных видеокарт ASUS в мкр. Железнодорожный. Гарантия, консультации, подбор под задачи."
+    page_data["current_breadcrumb"] = "Продажа видеокарт ASUS"
+    return render_template("prodazha_materinskikh_plat_i_videokart_asus.html", **page_data)
+
+
+@app.route("/services/nastrojka-printerov-etiketok")
+def nastrojka_printerov_etiketok_page():
+    """Страница настройки принтеров этикеток"""
+    site_info = get_site_info()
+    page_data = site_info.copy()
+    page_data["title"] = "Настройка принтеров этикеток в Железнодорожном — IT Сервис"
+    page_data["tagline"] = "Профессиональная настройка принтеров этикеток в мкр. Железнодорожный. Подключение, установка драйверов, настройка печати штрих-кодов."
+    page_data["current_breadcrumb"] = "Настройка принтеров этикеток"
+    return render_template("nastrojka_printerov_etiketok.html", **page_data)
+
+
+@app.route("/services/nastrojka-crypto-pro")
+def nastrojka_crypto_pro_page():
+    """Страница настройки Crypto Pro"""
+    site_info = get_site_info()
+    page_data = site_info.copy()
+    page_data["title"] = "Настройка Crypto Pro в Железнодорожном — IT Сервис"
+    page_data["tagline"] = "Профессиональная настройка КриптоПро в мкр. Железнодорожный. Установка сертификатов, настройка Рутокен, подключение ЭЦП."
+    page_data["current_breadcrumb"] = "Настройка Crypto Pro"
+    return render_template("nastrojka_crypto_pro.html", **page_data)
 
 
 @app.route("/services/remont-pristavok")
@@ -309,8 +308,71 @@ def remont_smartfonov_detail_page():
     return render_template("remont_smartfonov_detail.html", **page_data)
 
 
-@app.route("/directions/<slug>")
-def direction_page(slug: str):
+@app.route("/services/remont-televizorov")
+def remont_televizorov_page():
+    """Страница ремонта телевизоров"""
+    site_info = get_site_info()
+    page_data = site_info.copy()
+    page_data["title"] = "Ремонт телевизоров в Железнодорожном — IT Сервис"
+    page_data["tagline"] = "Профессиональный ремонт телевизоров в мкр. Железнодорожный. Замена матриц, подсветки, блоков питания, восстановление после залития."
+    page_data["current_breadcrumb"] = "Ремонт телевизоров"
+    return render_template("remont_televizorov.html", **page_data)
+
+
+@app.route("/services/remont-noutbukov")
+def remont_noutbukov_page():
+    """Страница ремонта ноутбуков"""
+    site_info = get_site_info()
+    page_data = site_info.copy()
+    page_data["title"] = "Ремонт ноутбуков в Железнодорожном — IT Сервис"
+    page_data["tagline"] = "Профессиональный ремонт ноутбуков в мкр. Железнодорожный. Замена матриц, клавиатур, аккумуляторов, пайка материнских плат."
+    page_data["current_breadcrumb"] = "Ремонт ноутбуков"
+    return render_template("remont_noutbukov.html", **page_data)
+
+
+@app.route("/services/<slug>")
+def service_page(slug: str):
+    site_info = get_site_info()
+
+    # Специальная обработка для remont-kompyuterov, remont-xiaomi, remont-redmi, remont-poco, remont-samsung, remont-apple, remont-realme, remont-huawei, remont-honor, remont-tecno и remont-infinix — используем direction.html
+    if slug in ['remont-kompyuterov', 'remont-xiaomi', 'remont-redmi', 'remont-poco', 'remont-samsung', 'remont-apple', 'remont-realme', 'remont-huawei', 'remont-honor', 'remont-tecno', 'remont-infinix']:
+        current_direction: Optional[Dict[str, Any]] = None
+        for feature in site_info.get('features', []):
+            if feature['slug'] == slug:
+                current_direction = feature
+                break
+        if not current_direction:
+            abort(404)
+        assert current_direction is not None
+        page_data = site_info.copy()
+        page_data["title"] = f"{current_direction['title']} в Железнодорожном | IT Сервис"
+        page_data["tagline"] = f"Услуги по {current_direction['seo_keyword']} в профессиональном сервисном центре на ул. Новая 8a. Звоните: {site_info.get('phone', '')}!"
+        page_data["current_direction"] = current_direction
+        page_data["current_breadcrumb"] = current_direction['title']
+        return render_template("direction.html", **page_data)
+
+    current_service: Optional[Dict[str, Any]] = None
+    for service in site_info.get('services', []):
+        if service['slug'] == slug:
+            current_service = service
+            break
+
+    if not current_service:
+        abort(404)
+
+    assert current_service is not None
+
+    page_data = site_info.copy()
+    page_data["title"] = f"{current_service['title']} в Железнодорожном — IT Сервис"
+    page_data["tagline"] = f"Профессиональный ремонт {current_service['seo_keyword']} в сервисном центре в Железнодорожном. Быстрая диагностика, честные цены и гарантия!"
+    page_data["current_service"] = current_service
+    page_data["current_breadcrumb"] = current_service['title']
+
+    return render_template("service.html", **page_data)
+
+
+@app.route("/unlock-smartphones")
+def unlock_smartphones_page():
     site_info = get_site_info()
     current_direction: Optional[Dict[str, Any]] = None
     for feature in site_info.get('features', []):
@@ -535,61 +597,6 @@ def nastrojka_ecp_page():
     page_data["current_breadcrumb"] = "Настройка ЭЦП и Рутокенов"
 
     return render_template("nastrojka_ecp.html", **page_data)
-
-
-@app.route("/services/nastrojka-crypto-pro")
-def nastrojka_crypto_pro_page():
-    """Страница настройки Crypto Pro"""
-    site_info = get_site_info()
-    page_data = site_info.copy()
-    page_data["title"] = "Настройка Crypto Pro в Железнодорожном — IT Сервис"
-    page_data["tagline"] = "Профессиональная настройка КриптоПро в мкр. Железнодорожный. Установка сертификатов, настройка Рутокен, подключение ЭЦП."
-    page_data["current_breadcrumb"] = "Настройка Crypto Pro"
-    return render_template("nastrojka_crypto_pro.html", **page_data)
-
-
-@app.route("/services/nastrojka-printerov-etiketok")
-def nastrojka_printerov_etiketok_page():
-    """Страница настройки принтеров этикеток"""
-    site_info = get_site_info()
-    page_data = site_info.copy()
-    page_data["title"] = "Настройка принтеров этикеток в Железнодорожном — IT Сервис"
-    page_data["tagline"] = "Профессиональная настройка принтеров этикеток в мкр. Железнодорожный. Подключение, установка драйверов, настройка печати штрих-кодов."
-    page_data["current_breadcrumb"] = "Настройка принтеров этикеток"
-    return render_template("nastrojka_printerov_etiketok.html", **page_data)
-
-
-@app.route("/services/sborka-pk-na-zakaz")
-def sborka_pk_na_zakaz_page():
-    """Страница сборки ПК на заказ"""
-    site_info = get_site_info()
-    page_data = site_info.copy()
-    page_data["title"] = "Сборка ПК на заказ в Железнодорожном — IT Сервис"
-    page_data["tagline"] = "Профессиональная сборка компьютеров на заказ в мкр. Железнодорожный. Подбор комплектующих, сборка, тестирование, установка ПО."
-    page_data["current_breadcrumb"] = "Сборка ПК на заказ"
-    return render_template("sborka_pk_na_zakaz.html", **page_data)
-
-
-@app.route("/services/prodazha_materinskikh_plat_i_videokart_asus")
-def prodazha_materinskikh_plat_i_videokart_asus_page():
-    """Страница продажи видеокарт ASUS"""
-    site_info = get_site_info()
-    page_data = site_info.copy()
-    page_data["title"] = "Продажа видеокарт ASUS в Железнодорожном — IT Сервис"
-    page_data["tagline"] = "Продажа оригинальных видеокарт ASUS в мкр. Железнодорожный. Гарантия, консультации, подбор под задачи."
-    page_data["current_breadcrumb"] = "Продажа видеокарт ASUS"
-    return render_template("prodazha_materinskikh_plat_i_videokart_asus.html", **page_data)
-
-
-@app.route("/services/chistka-ot-pyli-i-zamena-termo-pasty")
-def chistka_ot_pyli_i_zamena_termo_pasty_page():
-    """Страница чистки от пыли и замены термопасты"""
-    site_info = get_site_info()
-    page_data = site_info.copy()
-    page_data["title"] = "Чистка от пыли и замена термопасты в Железнодорожном — IT Сервис"
-    page_data["tagline"] = "Профессиональная чистка компьютеров и ноутбуков от пыли в мкр. Железнодорожный. Замена термопасты, профилактика перегрева, продление срока службы."
-    page_data["current_breadcrumb"] = "Чистка от пыли и замена термопасты"
-    return render_template("chistka_ot_pyli_i_zamena_termo_pasty.html", **page_data)
 
 
 @app.route("/search")
