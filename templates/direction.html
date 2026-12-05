@@ -2,7 +2,7 @@
 
 {% block content %}
 
-{% if current_direction.slug == 'professionalnyj-remont' or current_direction.slug == 'diagnostika' or current_direction.slug == 'uslugi' or current_direction.slug == 'remont-kompyuterov-noutbukov-monoblokov' or current_direction.slug == 'razrabotka-i-prodvizhenie-sajtov' or current_direction.slug == 'pomoshch-selleram-marketplejsov' or current_direction.slug == 'kopirovalnye-uslugi-i-pechat' or current_direction.slug == 'diagnostika-kompyuterov' or current_direction.slug == 'diagnostika-smartfonov' or current_direction.slug == 'remont-kompyuterov' or current_direction.slug == 'diagnostika-monitorov-i-televizorov' or current_direction.slug == 'diagnostika-naushnikov-i-garitur' or current_direction.slug == 'remont-xiaomi' or current_direction.slug == 'remont-redmi' or current_direction.slug == 'remont-poco' or current_direction.slug == 'remont-samsung' or current_direction.slug == 'remont-apple' or current_direction.slug == 'remont-realme' or current_direction.slug == 'remont-huawei' or current_direction.slug == 'remont-honor' or current_direction.slug == 'remont-tecno' or current_direction.slug == 'remont-infinix' or current_direction.slug == 'diagnostika-monoblokov' %}
+{% if current_direction.slug == 'professionalnyj-remont' or current_direction.slug == 'diagnostika' or current_direction.slug == 'uslugi' or current_direction.slug == 'remont-kompyuterov-noutbukov-monoblokov' or current_direction.slug == 'razrabotka-i-prodvizhenie-sajtov' or current_direction.slug == 'pomoshch-selleram-marketplejsov' or current_direction.slug == 'kopirovalnye-uslugi-i-pechat' or current_direction.slug == 'diagnostika-kompyuterov' or current_direction.slug == 'diagnostika-smartfonov' or current_direction.slug == 'remont-kompyuterov' or current_direction.slug == 'diagnostika-monitorov-i-televizorov' or current_direction.slug == 'diagnostika-naushnikov-i-garitur' or current_direction.slug == 'remont-xiaomi' or current_direction.slug == 'remont-redmi' or current_direction.slug == 'remont-poco' or current_direction.slug == 'remont-samsung' or current_direction.slug == 'remont-apple' or current_direction.slug == 'remont-realme' or current_direction.slug == 'remont-huawei' or current_direction.slug == 'remont-honor' or current_direction.slug == 'remont-tecno' or current_direction.slug == 'remont-infinix' or current_direction.slug == 'diagnostika-monoblokov' or current_direction.slug == 'ustanovka-i-nastroyka-python-vscode-goland' %}
 
     <!-- === СПЕЦИАЛЬНАЯ СТРАНИЦА «РЕМОНТ и страница ДИАГНОСТИКА» === -->
 
@@ -50,6 +50,8 @@
         <img src="{{ url_for('static', filename='img/infinix.webp') }}" alt="Ремонт Infinix в Железнодорожном" style="height: 100px; width: auto; display: block; margin: 0 auto 12px auto;">
         {% elif current_direction.slug == 'diagnostika-monoblokov' %}
         <img src="{{ url_for('static', filename='img/monoblock2.webp') }}" alt="Диагностика моноблоков в Железнодорожном" style="height: 100px; width: auto; display: block; margin: 0 auto 12px auto;">
+        {% elif current_direction.slug == 'ustanovka-i-nastroyka-python-vscode-goland' %}
+        <img src="{{ url_for('static', filename='img/prog.webp') }}" alt="Установка и настройка Python, VS Code, PyCharm, GoLand в Железнодорожном" style="height: 100px; width: auto; display: block; margin: 0 auto 12px auto;">
         {% else %}
         <img src="{{ url_for('static', filename='img/pc_repair.webp') }}" alt="Ремонт компьютеров в Железнодорожном" style="height: 100px; width: auto; display: block; margin: 0 auto 12px auto;">
         {% endif %}
@@ -112,6 +114,17 @@
                 </a>
                 {% endif %}
                 {% endfor %}
+                <a href="/directions/ustanovka-i-nastroyka-python-vscode-goland" class="service-card-link" style="text-decoration: none; color: inherit;">
+                    <div class="service-card">
+                        <span class="service-icon">
+                            <img src="{{ url_for('static', filename='img/prog.webp') }}"
+                                 style="height: 70px; width: auto; display: block; margin: 0 auto 12px auto;"
+                                 alt="Установка и настройка Python, VS Code, PyCharm, GoLand">
+                        </span>
+                        <h3>Установка и настройка Python, VS Code, PyCharm, GoLand</h3>
+                        <span class="service-more-link" style="color: var(--primary); font-weight: 600;">Подробнее</span>
+                    </div>
+                </a>
             </div>
 
             {% elif current_direction.slug == 'professionalnyj-remont' %}
@@ -789,6 +802,62 @@
             </ul>
             <p style="line-height: 1.6; color: #555; margin-bottom: 16px; text-indent: 24px;">Если вашей модели нет в списке — не проблема: приносите устройство, мастер примет его в ремонт независимо от поколения и версии.</p>
         </div>
+        {% elif current_direction.slug == 'ustanovka-i-nastroyka-python-vscode-goland' %}
+        <h2 class="section-title" style="margin-bottom: 16px; text-align: center;">УСТАНОВКА И НАСТРОЙКА PYTHON, VS CODE, PYCHARM, GOLAND В ЖЕЛЕЗНОДОРОЖНОМ: СРЕДА РАЗРАБОТКИ ПОД УЧЕБНЫЕ И РАБОЧИЕ ЗАДАЧИ</h2>
+        <div style="background: var(--card-bg); padding: 40px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border: 1px solid var(--border);">
+            <img src="/static/img/prog1.webp" alt="Установка и настройка Python, VS Code, PyCharm, GoLand в Железнодорожном" style="width: 200px; height: auto; float: left; margin-right: 24px; margin-bottom: 12px; border-radius: 8px;">
+            <p style="line-height: 1.6; color: #555; margin-bottom: 16px; text-indent: 24px;">Скачиваете интерпретатор, ставите редактор кода, но терминал не видит Python, подсветка синтаксиса не работает, автодополнение не подтягивается — и вместо написания кода вы тратите часы на поиск решения. Особенно критично, когда горят сроки по лабораторным или нужно сдать проект по курсу.</p>
+            <p style="line-height: 1.6; color: #555; margin-bottom: 16px; text-indent: 24px;">Мы настраиваем среду разработки в Железнодорожном так, чтобы вы сразу могли писать и запускать код. К нам часто обращаются студенты РЭУ им. Г. В. Плеханова, в том числе с Специального факультета талантливой молодёжи «Форсайт», направления «Экономика + прикладная математика и информатика» (профиль «Аналитика больших данных»). Для них среда должна покрывать сразу несколько стеков: Python и Data Science, C++ для алгоритмов, SQL для работы с данными, Git для сдачи лабораторных.</p>
+            <p style="line-height: 1.6; color: #555; margin-bottom: 16px; text-indent: 24px;">Помимо этого, мы можем установить и настроить инструменты под самые востребованные языки программирования:</p>
+            <ul style="line-height: 1.8; color: #555; margin-left: 24px; margin-bottom: 16px; padding-left: 16px;">
+                <li style="margin-bottom: 8px;"><strong>Java</strong> — IntelliJ IDEA (Community/Ultimate) или Eclipse, настройка JDK, Maven/Gradle, подключение библиотек.</li>
+                <li style="margin-bottom: 8px;"><strong>JavaScript/TypeScript</strong> — VS Code с Node.js, настройка npm/yarn, ESLint и Prettier, конфигурация для фронтенд-фреймворков.</li>
+                <li style="margin-bottom: 8px;"><strong>C#</strong> — Visual Studio (Community) или VS Code с .NET SDK, настройка проектов под ASP.NET, Unity, WPF.</li>
+                <li style="margin-bottom: 8px;"><strong>Ruby</strong> — VS Code или RubyMine, установка Ruby и Bundler, настройка окружения для Rails-проектов.</li>
+                <li style="margin-bottom: 8px;"><strong>PHP</strong> — VS Code или PhpStorm, настройка локального сервера (OpenServer/XAMPP), Xdebug для отладки, Composer.</li>
+            </ul>
+            <p style="line-height: 1.6; color: #555; margin-bottom: 16px; text-indent: 24px;">Работаем с инструментами из типового учебного комплекта:</p>
+            <ul style="line-height: 1.8; color: #555; margin-left: 24px; margin-bottom: 16px; padding-left: 16px;">
+                <li style="margin-bottom: 8px;">Python 3.11/3.12 и Anaconda (включая Jupyter Notebook и базовые библиотеки).</li>
+                <li style="margin-bottom: 8px;">Редакторы кода: VS Code (с плагинами Python и C/C++), PyCharm Community Edition, GoLand.</li>
+                <li style="margin-bottom: 8px;">Компилятор MinGW-w64 (GCC/G++) и CMake — для курсов по алгоритмам и C++.</li>
+                <li style="margin-bottom: 8px;">PostgreSQL и DBeaver — для работы с базами данных и SQL-запросами.</li>
+                <li style="margin-bottom: 8px;">Git — для контроля версий и сдачи лабораторных.</li>
+                <li style="margin-bottom: 8px;">При необходимости — R и RStudio для задач по статистике и эконометрике.</li>
+            </ul>
+            <h3 style="font-size: 22px; margin: 32px 0 16px; color: #222; text-align: center;">Частые проблемы и как мы их решаем:</h3>
+            <ul style="line-height: 1.8; color: #555; margin-left: 24px; margin-bottom: 16px; padding-left: 16px;">
+                <li style="margin-bottom: 8px;"><strong>Python не виден в редакторе</strong> — подключаем корректный интерпретатор, проверяем переменные окружения, убеждаемся, что выбран нужный virtualenv или conda-окружение.</li>
+                <li style="margin-bottom: 8px;"><strong>Не работает автодополнение и подсветка синтаксиса</strong> — ставим и настраиваем языковые серверы (Pylance, gopls, C/C++), проверяем конфигурацию settings.json и интерпретаторов.</li>
+                <li style="margin-bottom: 8px;"><strong>Ошибки при запуске кода в терминале</strong> — проверяем пути, права доступа, версии инструментов, при необходимости корректируем shell-профиль (bash/zsh/PowerShell).</li>
+                <li style="margin-bottom: 8px;"><strong>Не получается настроить отладку</strong> — создаём launch.json под ваш проект, проверяем точки останова и пути к файлам.</li>
+                <li style="margin-bottom: 8px;"><strong>Проблемы с Git в редакторе</strong> — настраиваем авторизацию, проверяем .gitignore, добавляем базовые расширения для работы с репозиториями.</li>
+            </ul>
+            <h3 style="font-size: 22px; margin: 32px 0 16px; color: #222; text-align: center;">Дополнительно:</h3>
+            <ul style="line-height: 1.8; color: #555; margin-left: 24px; margin-bottom: 16px; padding-left: 16px;">
+                <li style="margin-bottom: 8px;">Настройка virtualenv/conda-окружений и управление зависимостями (requirements.txt, go.mod, CMakeLists.txt).</li>
+                <li style="margin-bottom: 8px;">Установка сопутствующих инструментов: pip, poetry, go, git, curl, 7-Zip/WinRAR, PDF-ридер, браузеры — в зависимости от задач.</li>
+                <li style="margin-bottom: 8px;">Краткий инструктаж: где что находится, как запускать код, как переключаться между интерпретаторами и окружениями, что делать при типовых ошибках.</li>
+            </ul>
+            <p style="line-height: 1.6; color: #555; margin-bottom: 16px; text-indent: 24px;"><strong>Условия:</strong> стоимость и сроки работ называем до начала — никаких сюрпризов. Гарантия на настройку фиксируется в квитанции.</p>
+            <p style="line-height: 1.6; color: #555; margin-bottom: 16px; text-indent: 24px;">Адрес: Балашиха, мкр. Железнодорожный, ул. Новая, 8а (ТЦ «Корона»). Приходите — покажем, как всё устроено, и оставим понятные заметки, чтобы не запутаться позже.</p>
+            <h3 style="font-size: 22px; margin: 32px 0 16px; color: #222; text-align: center;">Инструменты и версии, которые настраиваем</h3>
+            <p style="line-height: 1.6; color: #555; margin-bottom: 16px; text-indent: 24px;">Настраиваем:</p>
+            <ul style="line-height: 1.8; color: #555; margin-left: 24px; margin-bottom: 16px; padding-left: 16px;">
+                <li style="margin-bottom: 8px;">Python 3.11–3.12, Anaconda (включая Jupyter Notebook и базовые библиотеки).</li>
+                <li style="margin-bottom: 8px;">Редакторы кода: VS Code (с плагинами Python и C/C++), PyCharm Community Edition, GoLand.</li>
+                <li style="margin-bottom: 8px;">Компилятор MinGW-w64 (GCC/G++) и CMake — для C++ и алгоритмов.</li>
+                <li style="margin-bottom: 8px;">PostgreSQL и DBeaver — для баз данных и SQL.</li>
+                <li style="margin-bottom: 8px;">Git — для контроля версий.</li>
+                <li style="margin-bottom: 8px;">R и RStudio — по запросу (для статистики и эконометрики).</li>
+                <li style="margin-bottom: 8px;">Java: IntelliJ IDEA / Eclipse, JDK, Maven/Gradle.</li>
+                <li style="margin-bottom: 8px;">JavaScript/TypeScript: Node.js, npm/yarn, ESLint, Prettier.</li>
+                <li style="margin-bottom: 8px;">C#: Visual Studio / VS Code, .NET SDK.</li>
+                <li style="margin-bottom: 8px;">Ruby: RubyMine / VS Code, Ruby, Bundler.</li>
+                <li style="margin-bottom: 8px;">PHP: PhpStorm / VS Code, OpenServer/XAMPP, Xdebug, Composer.</li>
+            </ul>
+            <p style="line-height: 1.6; color: #555; margin-bottom: 16px; text-indent: 24px;">Если вашего стека или версии нет в списке — не проблема: приносите устройство или данные проекта, мастер подстроит среду под ваши задачи независимо от версии и конфигурации.</p>
+        </div>
         {% endif %}
     </section>
 
@@ -906,6 +975,8 @@
         <h2 class="section-title">ЭТАПЫ РЕМОНТА INFINIX</h2>
         {% elif current_direction.slug == 'diagnostika-monoblokov' %}
         <h2 class="section-title">ЭТАПЫ ДИАГНОСТИКИ МОНОБЛОКОВ</h2>
+        {% elif current_direction.slug == 'ustanovka-i-nastroyka-python-vscode-goland' %}
+        <h2 class="section-title">ЭТАПЫ УСТАНОВКИ И НАСТРОЙКИ В IT СЕРВИС</h2>
         {% else %}
         <h2 class="section-title">КАК МЫ РАБОТАЕМ</h2>
         {% endif %}
@@ -1346,6 +1417,29 @@
                 <p>По результатам комплексной проверки сервисный инженер локализует точную причину поломки. Мы свяжемся с вами, предоставим полное экспертное заключение о состоянии моноблока, назовём стоимость и сроки устранения неисправности. Сама диагностика моноблока у нас стоит фиксированно — 850 рублей, и при согласии на ремонт эта сумма вычитается из стоимости работ.</p>
             </div>
         </div>
+        {% elif current_direction.slug == 'ustanovka-i-nastroyka-python-vscode-goland' %}
+        <div class="steps">
+            <div class="step-item">
+                <span class="step-num">1</span>
+                <h3>Приём и диагностика текущей среды</h3>
+                <p>Мастер уточняет, что уже установлено и какие задачи вы планируете решать: обучение, лабораторные, пет-проект, работа. Проверяет ОС, версии Python, наличие редакторов кода, состояние переменных окружения и прав доступа. Если есть ошибки — фиксирует симптомы и логи. По итогам диагностики вы получаете краткий перечень проблем и план действий.</p>
+            </div>
+            <div class="step-item">
+                <span class="step-num">2</span>
+                <h3>Согласование работ и сроков</h3>
+                <p>Мы называем стоимость и срок до начала работ. Если нужно, предлагаем варианты: базовая настройка (чтобы сразу запускать код) или расширенная (с линтерами, отладкой, Git, шаблонами проектов, Conda-окружениями). Вы подтверждаете объём — и мы приступаем.</p>
+            </div>
+            <div class="step-item">
+                <span class="step-num">3</span>
+                <h3>Выполнение работ</h3>
+                <p>Устанавливаем и настраиваем нужные инструменты: Python, Anaconda, редакторы кода (VS Code, PyCharm, GoLand), компиляторы и CMake, PostgreSQL и DBeaver, Git. Настраиваем языковые серверы, создаём launch.json и settings.json, добавляем нужные расширения, настраиваем управление зависимостями. По ходу работ показываем, где что находится, и отвечаем на вопросы.</p>
+            </div>
+            <div class="step-item">
+                <span class="step-num">4</span>
+                <h3>Выдача и гарантия</h3>
+                <p>Проверяем запуск кода, работу отладки и автодополнения, корректность подключённых интерпретаторов и окружений. Вы получаете настроенную среду и краткие заметки: как переключаться между интерпретаторами, как создавать виртуальные окружения, что делать при типовых ошибках. Гарантия на настройку фиксируется в квитанции.</p>
+            </div>
+        </div>
         {% else %}
         <div class="steps">
             {% for step in steps %}
@@ -1361,7 +1455,7 @@
 
     <!-- FAQ -->
     <section class="section" id="faq">
-        <h2 class="section-title">ЧАСТО ЗАДАВАЕМЫЕ ВОПРОСЫ</h2>
+        <h2 class="section-title">{% if current_direction.slug == 'ustanovka-i-nastroyka-python-vscode-goland' %}ЧАСТО ЗАДАВАЕМЫЕ ВОПРОСЫ О НАСТРОЙКЕ PYTHON, VS CODE, PYCHARM, GOLAND{% else %}ЧАСТО ЗАДАВАЕМЫЕ ВОПРОСЫ{% endif %}</h2>
         {% if current_direction.slug == 'razrabotka-i-prodvizhenie-sajtov' %}
         <div class="faq">
             <div class="faq-item">
@@ -1874,6 +1968,33 @@
             <div class="faq-item">
                 <h3>Какое оборудование вы используете для поиска неисправностей моноблоков?</h3>
                 <p>Наша лаборатория в Железнодорожном оснащена профессиональным оборудованием: цифровыми осциллографами для замера пульсаций блока питания, POST-картами для анализа кодов загрузки материнских плат, мультиметрами, программаторами для прошивки чипов BIOS, а также набором специализированных утилит для стресс-тестов процессора и видеокарты под максимальной нагрузкой. Для диагностики матриц используем тестовые платы и подменные панели — это позволяет точно определить, где возник дефект: в экране, шлейфе или видеоподсистеме.</p>
+            </div>
+        </div>
+        {% elif current_direction.slug == 'ustanovka-i-nastroyka-python-vscode-goland' %}
+        <div class="faq">
+            <div class="faq-item">
+                <h3>Сколько стоит настройка среды?</h3>
+                <p>Стоимость зависит от объёма: базовая настройка (установка и подключение интерпретатора, чтобы сразу запускать код) — от 1500 ₽, расширенная (с линтерами, отладкой, Git, шаблонами, Conda-окружениями) — от 3500 ₽. Точную цену назовём после диагностики.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Сколько времени занимает настройка?</h3>
+                <p>Базовая настройка — 1–2 часа, расширенная — 2–4 часа. Если есть сложные конфликты (старые версии, повреждённые установки) — срок согласуем отдельно.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Даёте ли гарантию на настройку?</h3>
+                <p>Да, гарантия фиксируется в квитанции. Если в течение гарантийного срока возникнут проблемы из-за нашей настройки — исправим бесплатно.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Сохраняются ли мои файлы и проекты?</h3>
+                <p>Мы не удаляем и не изменяем ваши файлы и проекты. Настройка затрагивает только конфигурацию редактора, переменные окружения и установку инструментов.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Можно ли настроить среду удалённо?</h3>
+                <p>Да, при наличии доступа к компьютеру и согласии клиента. Для удалённой настройки используем защищённые протоколы и не сохраняем пароли.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Что делать, если позже понадобится доработка?</h3>
+                <p>Приносите устройство или подключайтесь удалённо — доработаем среду под новые задачи. Стоимость доработок согласуем заранее.</p>
             </div>
         </div>
         {% else %}

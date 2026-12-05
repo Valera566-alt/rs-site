@@ -192,6 +192,14 @@ def get_site_info():
                 "text": "Профессиональная диагностика моноблоков. Проверка матрицы, блока питания, материнской платы, накопителей.",
                 "show_on_main": False
             },
+            {
+                "icon": "prog.webp",
+                "title": "Установка и настройка Python, VS Code, PyCharm, GoLand",
+                "slug": "ustanovka-i-nastroyka-python-vscode-goland",
+                "seo_keyword": "установке и настройке Python, VS Code, PyCharm и GoLand в Железнодорожном (Балашиха)",
+                "text": "Установка и настройка сред разработки Python, VS Code, PyCharm и GoLand на компьютерах в Железнодорожном.",
+                "show_on_main": False
+            },
         ],
 
         "services": [

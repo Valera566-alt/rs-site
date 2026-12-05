@@ -58,6 +58,7 @@ BREADCRUMB_MAP = {
     '/directions/diagnostika-monitorov-i-televizorov': 'Диагностика мониторов и телевизоров',
     '/directions/diagnostika-naushnikov-i-garitur': 'Диагностика наушников и гарнитур',
     '/directions/diagnostika-monoblokov': 'Диагностика моноблоков',
+    '/directions/ustanovka-i-nastroyka-python-vscode-goland': 'Установка и настройка Python, VS Code, PyCharm, GoLand',
     '/services/remont-smartfonov': 'Ремонт смартфонов',
     '/services/remont-xiaomi': 'Ремонт Xiaomi',
     '/services/remont-redmi': 'Ремонт Redmi',
