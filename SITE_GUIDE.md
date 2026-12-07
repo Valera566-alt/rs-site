@@ -1,12 +1,16 @@
-# Памятка по проекту IT Сервис (it150.ru)
+# Памятка по проекту IT Сервис (it150.ru) Состояние на 7 декабря 2026г.
+
+> Актуализировано по текущему состоянию кода.
 
 ## 🏗 Архитектура
 
-**Движок:** Python + Flask (MVC-фреймворк)  
-**Шаблоны:** Jinja2 (рендерит HTML из шаблонов + данных)  
-**Стили:** CSS (только px, целые значения)  
-**SEO:** Локальное — Железнодорожный, Балашиха, ул. Новая 8а  
-**Домен:** www.it-150.ru → 301 → it150.ru (настраивается на уровне Nginx/прокси)
+**Движок:** Python + Flask  
+**Шаблоны:** Jinja2  
+**Стили:** CSS (px, целые значения)  
+**Данные:** единый источник — `services.py` → `get_site_info()`  
+**SEO-гео:** Железнодорожный, Балашиха, ул. Новая 8а (ТЦ «Корона»)  
+**Домен:** `it150.ru` — основное зеркало; любой другой хост → 301 на него (в `app.py`, только вне debug-режима)  
+**Порт:** Flask слушает `0.0.0.0:5001`, за Nginx-прокси на VPS (Ubuntu)
 
 ---
 
@@ -14,32 +18,45 @@
 
 ```
 rs-site/
-├── app.py              ← Маршруты (URL → функции → шаблоны)
-├── services.py         ← Данные для всех страниц (JSON-структура)
+├── app.py              ← ВСЯ логика: маршруты, редиректы, хлебные крошки,
+│                         поиск, robots.txt, sitemap.xml, submit-callback,
+│                         файлы верификации, favicon
+├── services.py         ← Единый источник данных: features, services,
+│                         steps, faq, контакты, version
 ├── ai_rules.md         ← Правила для ИИ-разработчика
 ├── SITE_GUIDE.md       ← Эта памятка
+├── PAGE_CREATION_GUIDE.md  ← Пошаговая инструкция: создание страницы услуги
+├── PAGE_TEMPLATE_GUIDE.md  ← Шаблонные рекомендации по страницам
+├── README.md
 ├── requirements.txt    ← Python-зависимости
+├── favicon.png         ← Иконка сайта (отдаётся по /favicon.png)
+├── yandex_093274bd8c7e1538.html ← Верификация Яндекса (корень сайта)
 ├── static/
 │   ├── css/style.css   ← Все стили сайта
-│   ├── img/            ← Картинки (.webp, .png)
-│   ├── robots.txt      ← Запреты для поисковиков
-│   └── yandex_*.html   ← Файлы верификации
-├── templates/
-│   ├── base.html       ← БАЗОВЫЙ ШАБЛОН (общий head, header, footer, счётчики аналитики)
-│   ├── index.html      ← Главная страница
-│   ├── direction.html  ← Страницы направлений (/directions/...)
-│   ├── service.html    ← Страницы услуг (/services/...)
-│   ├── contacts.html   ← Контакты
-│   ├── privacy.html    ← Политика конфиденциальности
-│   ├── nastrojka_ecp.html ← Настройка ЭЦП
-│   ├── search.html     ← Поиск по сайту
-│   ├── unlock_smartphones.html ← Разблокировка смартфонов
-│   ├── diagnostika_systemnyh_blokov.html ← Диагностика системных блоков
-│   ├── remont_systemnyh_blokov.html ← Ремонт стационарных компьютеров
-│   ├── remont_smartfonov_detail.html ← Ремонт смартфонов и планшетов
-│   └── includes/
-│       └── _callback_modal.html ← Модальное окно "Заказать звонок"
-└── yandex_*.html       ← Файл верификации Яндекса (корень)
+│   ├── img/            ← Картинки (.webp, .png), ~76 файлов
+│   ├── robots.txt      ← ⚠️ Лежит в static, но НЕ используется:
+│   │                     /robots.txt генерируется динамически в app.py
+│   └── yandex_093274bd8c7e1538.html ← Дубль верификационного файла
+└── templates/
+    ├── base.html       ← Базовый шаблон: <head>, header, хлебные крошки,
+    │                     поиск, footer, аналитика, callback-модалка
+    ├── index.html      ← Главная (+ Schema.org LocalBusiness)
+    ├── direction.html  ← /directions/<slug> — ОЧЕНЬ большой (~390 КБ),
+    │                     множество special-секций под конкретные slug
+    ├── service.html    ← /services/<slug> для услуг из services.py
+    ├── contacts.html / privacy.html / search.html
+    ├── unlock_smartphones.html / nastrojka_ecp.html
+    ├── nastrojka_crypto_pro.html / nastrojka_printerov_etiketok.html
+    ├── diagnostika_systemnyh_blokov.html / remont_systemnyh_blokov.html
+    ├── remont_smartfonov_detail.html
+    ├── remont_monoblokov.html / remont_monoblokov_zheleznodorozhny.html
+    ├── remont_noutbukov.html / remont_televizorov.html
+    ├── remont_pristavok.html / remont_naushnikov.html
+    ├── sborka_pk_na_zakaz.html
+    ├── chistka_ot_pyli_i_zamena_termo_pasty.html
+    ├── prodazha_lazernyh_kartridzhey.html
+    ├── prodazha_materinskikh_plat_i_videokart_asus.html
+    └── includes/_callback_modal.html ← Модалка «Заказать звонок»
 ```
 
 ---
@@ -50,36 +67,66 @@ rs-site/
 ```bash
 python app.py
 ```
-Flask запускает локальный сервер на **http://localhost:5001/**.
+Flask запускает сервер на **http://localhost:5001/** (порт задан требованием Nginx-прокси).
 
-### 2. Запрос пользователя → Маршрутизация (app.py)
-Пользователь вводит URL → Flask ищет совпадение в `@app.route(...)`:
+### 2. Маршрутизация (app.py)
+
+**Динамические страницы:**
 
 | URL | Функция | Шаблон | Источник данных |
 |-----|---------|--------|-----------------|
 | `/` | `index()` | `index.html` | `get_site_info()` |
-| `/directions/<slug>` | `direction_page(slug)` | `direction.html` | `get_site_info()` + slug |
-| `/services/<slug>` | `service_page(slug)` | `service.html` | `get_site_info()` + slug |
-| `/unlock-smartphones` | `unlock_smartphones_page()` | `unlock_smartphones.html` | `get_site_info()` |
-| `/services/diagnostika-systemnyh-blokov` | `diagnostika_systemnyh_blokov_page()` | `diagnostika_systemnyh_blokov.html` | `get_site_info()` |
-| `/services/remont-statsionarnyh-kompyuterov` | `remont_statsionarnyh_kompyuterov_page()` | `remont_systemnyh_blokov.html` | `get_site_info()` |
-| `/services/remont-smartfonov-detail` | `remont_smartfonov_detail_page()` | `remont_smartfonov_detail.html` | `get_site_info()` |
-| `/contacts` | `contacts_page()` | `contacts.html` | `get_site_info()` |
-| `/privacy` | `privacy_page()` | `privacy.html` | `get_site_info()` |
-| `/nastrojka-ecp` | `nastrojka_ecp_page()` | `nastrojka_ecp.html` | `get_site_info()` |
-| `/search?q=...` | `search_page()` | `search.html` | `get_site_info()` + поиск |
-| `/robots.txt` | `robots_txt()` | (строка в коде) | — |
-| `/sitemap.xml` | `sitemap_xml()` | (строка в коде) | `get_site_info()` |
+| `/directions/<slug>` | `direction_page(slug)` | `direction.html` | `features` + special steps/faq |
+| `/services/<slug>` | `service_page(slug)` | `service.html` **или** `direction.html` | `services` / `features` |
+| `/search?q=...` | `search_page()` | `search.html` | поиск по сайту |
+
+**⚠️ Особенность `/services/<slug>`** (`service_page`): «брендовые» slug — `remont-xiaomi`, `remont-redmi`, `remont-poco`, `remont-samsung`, `remont-apple`, `remont-realme`, `remont-huawei`, `remont-honor`, `remont-tecno`, `remont-infinix` — и `remont-kompyuterov` обрабатываются ОСОБО: они есть и в `features`, и в `services`, но рендерятся через `direction.html` по записи из `features`. Остальные slug ищутся в `services` → `service.html`.
+
+**Ручные страницы (собственный шаблон на каждую):**
+
+| URL | Шаблон |
+|-----|--------|
+| `/unlock-smartphones` | `unlock_smartphones.html` |
+| `/nastrojka-ecp` | `nastrojka_ecp.html` |
+| `/contacts` | `contacts.html` |
+| `/privacy` | `privacy.html` |
+| `/services/diagnostika-systemnyh-blokov` | `diagnostika_systemnyh_blokov.html` |
+| `/services/remont-statsionarnyh-kompyuterov` | `remont_systemnyh_blokov.html` |
+| `/services/remont-smartfonov-detail` | `remont_smartfonov_detail.html` |
+| `/services/remont-monoblokov` | `remont_monoblokov.html` |
+| `/services/remont-monoblokov-zheleznodorozhny` | `remont_monoblokov_zheleznodorozhny.html` |
+| `/services/remont-noutbukov` | `remont_noutbukov.html` |
+| `/services/remont-televizorov` | `remont_televizorov.html` |
+| `/services/remont-pristavok` | `remont_pristavok.html` |
+| `/services/remont-naushnikov` | `remont_naushnikov.html` |
+| `/services/sborka-pk-na-zakaz` | `sborka_pk_na_zakaz.html` |
+| `/services/chistka-ot-pyli-i-zamena-termo-pasty` | `chistka_ot_pyli_i_zamena_termo_pasty.html` |
+| `/services/prodazha-lazernyh-kartridzhey` | `prodazha_lazernyh_kartridzhey.html` |
+| `/services/nastrojka-crypto-pro` | `nastrojka_crypto_pro.html` |
+| `/services/nastrojka-printerov-etiketok` | `nastrojka_printerov_etiketok.html` |
+| `/services/prodazha_materinskikh_plat_i_videokart_asus` | `prodazha_materinskikh_plat_i_videokart_asus.html` |
+
+**Служебные маршруты:**
+
+| URL | Назначение |
+|-----|-----------|
+| `/submit-callback` (POST) | Заявка «Заказать звонок» → Max.ru API |
+| `/robots.txt` | Динамический robots (блоки Yandex / Googlebot / *) |
+| `/sitemap.xml` | Динамический sitemap |
+| `/favicon.png` | Иконка из корня проекта |
+| `/yandex_093274bd8c7e1538.html` | Верификация Яндекса (файл из static) |
+| `/google969b44c74adecf16.html` | Верификация Google (строка в коде) |
+| `/services/prodazha-lazernyh-kartridzhej` | 301 → `...-kartridzhey` (редирект опечатки в slug) |
 
 ### 3. Генерация данных (services.py)
-Функция `get_site_info()` возвращает **словарь со всеми данными**:
-- `features` — направления (иконка, заголовок, slug, SEO-ключ, текст)
-- `services` — услуги (включая вложенные: ремонт Xiaomi, Redmi, POCO и т.д.)
-- `steps` — этапы работы
-- `faq` — вопросы-ответы
-- Метаданные (phone, email, address, hours)
+`get_site_info()` возвращает **словарь со всеми данными**:
+- `features` — 21 направление. Поля: `icon` (.webp → `<img>`, иначе эмодзи), `title`, `slug`, `seo_keyword`, `text`, `show_on_main` (показывать на главной)
+- `services` — 26 услуг. Поля: `title`, `slug`, `seo_keyword`, `icon`, опционально `show_in_list: False` (скрыть из футера и списков — используется для брендовых страниц)
+- `steps` — этапы работы (дефолт для index и direction)
+- `faq` — вопросы-ответы (дефолт)
+- Метаданные: `phone`, `email`, `address`, `hours`, `version` (сейчас `1.0.3`)
 
-**Важно:** Все данные сайта хранятся в одном месте — `services.py`. Изменил здесь — обновилось везде.
+**Важно:** Брендовые slug (`remont-xiaomi` и др.) есть И в `features`, И в `services` — это осознанно: `features` даёт контент для `direction.html`, `services` — для поиска и футера.
 
 ### 4. Рендеринг шаблона (Jinja2)
 Flask передаёт данные из `get_site_info()` в шаблон через `render_template()`.  
@@ -94,10 +141,10 @@ Jinja2 подставляет переменные (`{{ title }}`, `{{ phone }}`
 
 ### base.html — БАЗОВЫЙ ШАБЛОН (родитель)
 Содержит **общий код для всех страниц**:
-- `<head>` — meta-теги, Google Analytics (gtag), Яндекс.Метрика, шрифты, CSS
-- `<header>` — логотип, навигация, телефон, адрес, кнопка "Заказать звонок"
-- Вторичная навигация — хлебные крошки + поиск
-- `<footer>` — 4 колонки: направления, услуги, контакты, логотип
+- `<head>` — meta-теги (`title`, `description` из `tagline`), Google Analytics (gtag), Яндекс.Метрика, шрифт Montserrat, CSS, favicon
+- `<header>` — логотип «ЦИФРОВОЙ СЕРВИС», навигация (Диагностика / Ремонт / Услуги / Контакты), телефон, адрес (ТЦ «Корона»), кнопка «Заказать звонок»
+- Вторичная навигация — хлебные крошки + строка поиска
+- `<footer>` — 4 колонки: направления (из `features`), услуги (из `services`, с учётом `show_in_list`), контакты, логотип + график; низ — копирайт 2014–2026, ссылка на privacy, версия сайта
 - `{% include 'includes/_callback_modal.html' %}` — модальное окно
 
 ### child-шаблоны (дети)
@@ -112,18 +159,31 @@ Jinja2 подставляет переменные (`{{ title }}`, `{{ phone }}`
 
 **Наследуемые шаблоны:**
 - `index.html` — главная
-- `direction.html` — направления
-- `service.html` — услуги (ремонт смартфонов, системных блоков и др.)
+- `direction.html` — направления (ОГРОМНЫЙ файл ~390 КБ: generic-разметка + множество `{% if slug == ... %}` special-секций с уникальным SEO-контентом, ценами, этапами и FAQ)
+- `service.html` — услуги из services.py (dropdown брендов, блоки 50/50, этапы, FAQ)
 - `contacts.html` — контакты
 - `privacy.html` — политика
-- `nastrojka_ecp.html` — настройка ЭЦП
 - `search.html` — поиск
 - `unlock_smartphones.html` — разблокировка смартфонов
-- `diagnostika_systemnyh_blokov.html` — диагностика системных блоков
+- `nastrojka_ecp.html` — настройка ЭЦП
+- `nastrojka_crypto_pro.html` — настройка ЛК ФНС и Crypto Pro
+- `nastrojka_printerov_etiketok.html` — настройка принтеров этикеток (WB/Ozon/YM)
+- `diagnostika_systemnyh_blokov.html` — диагностика ПК
 - `remont_systemnyh_blokov.html` — ремонт стационарных компьютеров
 - `remont_smartfonov_detail.html` — ремонт смартфонов и планшетов
+- `remont_monoblokov.html` / `remont_monoblokov_zheleznodorozhny.html` — ремонт моноблоков
+- `remont_noutbukov.html` — ремонт ноутбуков
+- `remont_televizorov.html` — ремонт телевизоров
+- `remont_pristavok.html` — ремонт приставок Xbox/PS
+- `remont_naushnikov.html` — ремонт наушников и гарнитур
+- `sborka_pk_na_zakaz.html` — сборка ПК на заказ
+- `chistka_ot_pyli_i_zamena_termo_pasty.html` — чистка и термопаста
+- `prodazha_lazernyh_kartridzhey.html` — продажа картриджей
+- `prodazha_materinskikh_plat_i_videokart_asus.html` — продажа ASUS
 
 **Правило:** Изменил что-то в `base.html` → обновилось на всех страницах.
+
+**Особенность `direction.html`:** чтобы добавить уникальный контент для конкретного направления, ищи в шаблоне существующие `{% if current_direction.slug == '...' %}` (или аналогичные) блоки и добавляй свою секцию по тому же паттерну.
 
 ---
 
@@ -134,20 +194,24 @@ Jinja2 подставляет переменные (`{{ title }}`, `{{ phone }}`
 
 **1. Направления (features из services.py):**
 - Ищется в: `title`, `seo_keyword`, `text`
+- Результат → `/directions/<slug>`
 
 **2. Услуги (services из services.py):**
 - Ищется в: `title`, `seo_keyword`
-- Корректные URL для специальных страниц (nastrojka-ecp, remont-kompyuterov)
+- Особые URL: `nastrojka-ecp` → `/nastrojka-ecp`, `remont-kompyuterov` → `/directions/remont-kompyuterov-noutbukov-monoblokov`, остальные → `/services/<slug>`
 
-**3. Статические страницы с ручным поисковым текстом:**
+**3. Статические страницы с ручным поисковым текстом** (~20 блоков в `search_page()`):
 - `/contacts` — контакты, адрес, телефон
 - `/nastrojka-ecp` — настройка ЭЦП, Рутокен, КриптоПро, ФНС
-- `/unlock-smartphones` — разблокировка смартфонов, пароль, FRP, iPhone, Samsung, Xiaomi
-- `/directions/pomoshch-selleram-marketplejsov` — помощь селлерам, Wildberries, Ozon, КриптоПро
+- `/unlock-smartphones` — разблокировка, пароль, FRP, iPhone, Samsung, Xiaomi
+- `/directions/pomoshch-selleram-marketplejsov` — селлеры, Wildberries, Ozon, КриптоПро
 - `/directions/razrabotka-i-prodvizhenie-sajtov` — разработка сайтов, лендинг, SEO
-- `/directions/kopirovalnye-uslugi-i-pechat` — копировальные услуги, печать, ксерокопия
-- `/services/remont-systemnyh-blokov` — ремонт системных блоков, компьютеров, диагностика
-- `/services/remont-smartfonov` — ремонт смартфонов, замена экрана, аккумулятора
+- `/directions/kopirovalnye-uslugi-i-pechat` — печать, ксерокопия, сканирование
+- `/directions/diagnostika-*` — диагностика компьютеров, смартфонов, мониторов/ТВ, наушников, моноблоков
+- `/services/remont-xiaomi|redmi|poco|samsung|apple|realme|huawei|honor|tecno|infinix` — брендовые страницы
+- `/services/remont-systemnyh-blokov`, `/services/remont-smartfonov`
+
+**⚠️ Не покрыто отдельными блоками:** новые ручные страницы (`remont-noutbukov`, `remont-televizorov`, `remont-pristavok`, `remont-naushnikov`, `sborka-pk-na-zakaz`, `nastrojka-crypto-pro`, `nastrojka-printerov-etiketok`, `prodazha-*`, `chistka-*`, `remont-monoblokov*`) находятся в поиске ТОЛЬКО через `services.py` (по `title`/`seo_keyword`). Для точного попадания по специфическим запросам добавляй ручной блок.
 
 **Правила:**
 - Поиск регистронезависимый (`.lower()`)
@@ -163,14 +227,13 @@ Jinja2 подставляет переменные (`{{ title }}`, `{{ phone }}`
 @app.before_request
 def redirect_to_main_domain():
 ```
-- `www.it150.ru` → `it150.ru`
-- `it-150.ru` → `it150.ru`
-- `www.it-150.ru` → `it150.ru`
-- Исключение: `/robots.txt`, `/sitemap.xml` — не редиректятся
-- Работает только на VPS (не в `debug`-режиме)
+- Любой хост ≠ `it150.ru` (`www.it150.ru`, `it-150.ru`, `www.it-150.ru` и т.д.) → **301** на `https://it150.ru` + исходный path/query
+- Хост читается из `X-Forwarded-Host` или `Host` (порт отрезается)
+- Исключения: `/robots.txt`, `/sitemap.xml` — отдаются без редиректа
+- `localhost`/`127.0.0.1` и debug-режим — редирект отключён
 
-### 301 редирект www → без www (настраивается Nginx/хостинг)
-`www.it-150.ru` → `www.it150.ru` → `it150.ru`
+### 301 редирект опечатки slug
+`/services/prodazha-lazernyh-kartridzhej` → `/services/prodazha-lazernyh-kartridzhey` (в `services.py` slug с `-ej`, канонический URL с `-ey`).
 
 ---
 
@@ -180,79 +243,91 @@ def redirect_to_main_domain():
 Динамическая система хлебных крошек отслеживает реальный путь пользователя по сайту через **Flask-сессии**.
 
 **Логика работы:**
-1. `track_breadcrumb_path()` — `@app.before_request` функция, которая добавляет каждый посещённый URL в сессию `session['breadcrumb_path']`
-2. Сессия хранится в куках браузера (SECRET_KEY для шифрования)
-3. `inject_breadcrumbs()` — `@app.context_processor`, который передаёт breadcrumbs во все шаблоны
-4. `BREADCRUMB_MAP` — словарь, сопоставляющий URL с текстом для отображения
+1. `track_breadcrumb_path()` — `@app.before_request`, добавляет каждый посещённый URL в `session['breadcrumb_path']`
+2. Сессия хранится в куках браузера (`app.secret_key` для шифрования)
+3. `inject_breadcrumbs()` — `@app.context_processor`, передаёт `breadcrumbs` во все шаблоны
+4. `BREADCRUMB_MAP` — словарь URL → текст (~50 записей; есть безвредные дубли ключей)
 
 **Правила:**
 - При переходе на главную `/` — история сбрасывается
-- Текущая страница не дублируется (показывается некликабельной)
-- Главная всегда показывается первой (кликабельной, кроме главной страницы)
+- Текущая страница не дублируется (рендерится отдельно как `current_breadcrumb`, некликабельная)
+- Пути вне `BREADCRUMB_MAP` и `/` в крошки не попадают
 - История ограничена 10 последними страницами
-- Не кликабельные страницы пропускаются из кликабельного списка
+- Служебные пути (`/robots.txt`, `/sitemap.xml`, `/favicon.png`, верификационные файлы) не трекаются
 
 **Примеры:**
-- Главная: `Главная`
-- `/services/remont-smartfonov`: `Главная › Ремонт смартфонов`
-- `/unlock-smartphones` (через ремонт): `Главная › Ремонт смартфонов › Разблокировка смартфонов`
-- `/services/remont-systemnyh-blokov`: `Главная › Ремонт системных блоков`
-- `/services/remont-statsionarnyh-kompyuterov`: `Главная › Ремонт стационарных компьютеров`
+- `/services/remont-smartfonov` → `Главная › Ремонт смартфонов`
+- `/unlock-smartphones` → `Главная › Разблокировка смартфонов`
+- `/services/remont-noutbukov` → `Главная › Ремонт ноутбуков`
+- `/services/nastrojka-crypto-pro` → `Главная › Настройка Crypto Pro`
 
 **Файлы:**
-- `app.py` — логика (track_breadcrumb_path, inject_breadcrumbs, BREADCRUMB_MAP)
+- `app.py` — `BREADCRUMB_MAP`, `track_breadcrumb_path()`, `inject_breadcrumbs()`
 - `base.html` — шаблон рендеринга
-- `style.css` — стили `.breadcrumbs`, `.breadcrumbs-item`, `.breadcrumbs-link`, `.breadcrumbs-current`
+- `style.css` — стили `.breadcrumbs*`
+
+**При добавлении новой страницы** не забудь добавить slug в `BREADCRUMB_MAP`, иначе крошка покажет сырой URL/пусто.
 
 ---
 
 ## 📄 Динамические страницы
 
 ### Направления (`/directions/<slug>`)
-Slug берётся из `services.py` → ищется в `features` → генерируется страница.
+Slug берётся из `services.py` → ищется в `features` → генерируется страница через `direction.html`.
 
-**Примеры:**
-- `/directions/razrabotka-i-prodvizhenie-sajtov` — разработка сайтов
-- `/directions/pomoshch-selleram-marketplejsov` — помощь селлерам
-- `/directions/kopirovalnye-uslugi-i-pechat` — копировальные услуги
+**Особые slug с кастомными `steps`/`faq` в `direction_page()`:**
+- `professionalnyj-remont`, `diagnostika`, `remont-kompyuterov-noutbukov-monoblokov` — общие этапы ремонта и FAQ
+- `uslugi` — свои этапы + FAQ + передаёт `services` для сетки услуг
 
-**Особенные страницы направлений** (уникальный контент в `direction.html`):
-- `/directions/professionalnyj-remont` — этапы ремонта, FAQ
-- `/directions/diagnostika` — диагностика разных типов техники
-- `/directions/uslugi` — сетка услуг
-- `/directions/remont-kompyuterov-noutbukov-monoblokov` — ремонт ПК (с кликабельными карточками)
-- `/directions/razrabotka-i-prodvizhenie-sajtov` — SEO-текст, этапы разработки, FAQ
-- `/directions/pomoshch-selleram-marketplejsov` — SEO-текст, настройка КриптоПро/Рутокен, FAQ
-- `/directions/kopirovalnye-uslugi-i-pechat` — SEO-текст, цены, этапы работы, FAQ
+**Special-секции в `direction.html`** (уникальный SEO-контент, цены, этапы, FAQ — по `{% if slug %}`):
+- `professionalnyj-remont` — этапы ремонта, FAQ
+- `diagnostika` — диагностика разных типов техники
+- `uslugi` — сетка услуг
+- `remont-kompyuterov-noutbukov-monoblokov` — ремонт ПК (кликабельные карточки)
+- `razrabotka-i-prodvizhenie-sajtov` — SEO-текст, этапы, FAQ
+- `pomoshch-selleram-marketplejsov` — SEO-текст, КриптоПро/Рутокен, FAQ
+- `kopirovalnye-uslugi-i-pechat` — SEO-текст, цены, этапы, FAQ
+- `diagnostika-*` (kompyuterov, smartfonov, monitorov-i-televizorov, naushnikov-i-garitur, monoblokov)
+- брендовые `remont-xiaomi`, `remont-redmi`, `remont-poco`, `remont-samsung`, `remont-apple`, `remont-realme`, `remont-huawei`, `remont-honor`, `remont-tecno`, `remont-infinix` — рендерятся сюда же через `service_page()`
 
 ### Услуги (`/services/<slug>`)
-Slug из `services.py` → ищется в `services` → генерируется страница.
+Slug из `services.py` → ищется в `services` → `service.html`. Брендовые slug и `remont-kompyuterov` → `direction.html` (см. выше).
 
-**Особенности:**
-- `/services/remont-smartfonov` — содержит dropdown с брендами (Xiaomi, Redmi, POCO, Samsung, Apple и др.) и двумя блоками 50/50 (разблокировка + ремонт)
-- `/services/remont-systemnyh-blokov` — страница генерируется автоматически из services.py (с SEO-текстом, этапами ремонта и FAQ)
-- `/services/remont-statsionarnyh-kompyuterov` — ручная страница с детальным описанием замены комплектующих и реальными случаями
-- `/services/remont-smartfonov-detail` — ручная страница с описанием ремонта смартфонов
-- `/services/diagnostika-systemnyh-blokov` — ручная страница с описанием диагностики ПК
+**Ручные страницы услуг** (собственный шаблон, НЕ из services.py):
+- `/services/remont-systemnyh-blokov` — генерируется автоматически из services.py + `service.html`
+- `/services/remont-statsionarnyh-kompyuterov` → `remont_systemnyh_blokov.html`
+- `/services/remont-smartfonov-detail` → `remont_smartfonov_detail.html`
+- `/services/diagnostika-systemnyh-blokov` → `diagnostika_systemnyh_blokov.html`
+- `/services/remont-monoblokov`, `/services/remont-monoblokov-zheleznodorozhny`
+- `/services/remont-noutbukov`, `/services/remont-televizorov`, `/services/remont-pristavok`, `/services/remont-naushnikov`
+- `/services/sborka-pk-na-zakaz`, `/services/chistka-ot-pyli-i-zamena-termo-pasty`
+- `/services/prodazha-lazernyh-kartridzhey`, `/services/nastrojka-crypto-pro`, `/services/nastrojka-printerov-etiketok`, `/services/prodazha_materinskikh_plat_i_videokart_asus`
 
 ---
 
 ## 📊 SEO-генераторы
 
 ### robots.txt (динамический)
-`/robots.txt` → генерируется строкой в `app.py`. Содержит:
-- Запрет на `/submit-callback`
-- Разрешение на `/static/`
-- Ссылку на `sitemap.xml`
+`/robots.txt` → генерируется строкой в `app.py` (`robots_txt()`). Содержит **три блока**:
+- `User-agent: Yandex` — Disallow `/submit-callback`, Allow `/static/`, Sitemap
+- `User-agent: Googlebot` — то же самое
+- `User-agent: *` — Disallow `/submit-callback`, Sitemap
+
+⚠️ `static/robots.txt` в проекте есть, но **не используется** — Flask-роут перехватывает `/robots.txt`.
 
 ### sitemap.xml (динамический)
-`/sitemap.xml` → генерируется из данных `get_site_info()`. Содержит:
+`/sitemap.xml` → генерируется из `get_site_info()` (`sitemap_xml()`). Содержит:
 - Главная (priority 1.0)
-- Все направления (priority 0.8)
-- Все услуги из services.py (priority 0.8)
-- `/privacy`, `/nastrojka-ecp` (priority 0.3/0.8)
+- Все `features` → `/directions/<slug>` (priority 0.8)
+- Все `services` → `/services/<slug>` (priority 0.8)
+- `/privacy` (priority 0.3), `/nastrojka-ecp` (priority 0.8)
+- `lastmod` = текущая дата при каждом запросе
 
-**Важно:** Все новые страницы из `services.py` автоматически добавляются в sitemap.
+⚠️ **Ручные страницы добавлены вручную** в `sitemap_xml()` (список `manual_pages`): `/unlock-smartphones`, `/contacts`, `/services/diagnostika-systemnyh-blokov`, `/services/remont-statsionarnyh-kompyuterov`, `/services/remont-smartfonov-detail`, `/services/remont-monoblokov-zheleznodorozhny`, `/services/prodazha-lazernyh-kartridzhey` (канонический URL; slug `-ej` из services.py пропускается). При добавлении новой ручной страницы — дописывай её в `manual_pages`.
+
+### Файлы верификации
+- `/yandex_093274bd8c7e1538.html` → отдаёт файл из `static/` (`app.send_static_file`)
+- `/google969b44c74adecf16.html` → возвращает строку `google-site-verification: ...` прямо из кода
 
 ### Schema.org (JSON-LD)
 На главной странице (`index.html`) встроена микроразметка `LocalBusiness`:
@@ -354,8 +429,10 @@ Slug из `services.py` → ищется в `services` → генерирует�
 1. Скрипт находит все кнопки с классом `.btn-call-to-action`
 2. При клике открывает модальное окно
 3. Маска телефона: `+7 (XXX) XXX-XX-XX`
-4. Отправка на `/submit-callback` (POST, JSON)
-5. Flask отправляет сообщение через Max.ru API
+4. Отправка на `/submit-callback` (POST, JSON `{name, phone}`)
+5. Flask отправляет сообщение через **Max.ru API** (`https://platform-api2.max.ru/messages`)
+
+**⚠️ Безопасность:** `bot_token` и `user_id` **захардкожены** в `app.py` (`submit_callback()`). При публикации кода в открытый репозиторий их стоит вынести в переменные окружения.
 
 **Важно:** Кнопки "Вернуться на главную" **НЕ** используют класс `btn-call-to-action` — они просто ведут на `/`.
 
@@ -409,30 +486,30 @@ Slug из `services.py` → ищется в `services` → генерирует�
 
 | Файл | Назначение |
 |------|------------|
-| `app.py` | Маршруты, редиректы, SEO-генераторы, хлебные крошки, поиск |
-| `services.py` | Все данные сайта (направления, услуги, FAQ) |
-| `base.html` | Базовый шаблон (общий head, header, footer, счётчики) |
-| `style.css` | Все стили |
+| `app.py` | Маршруты, редиректы, SEO-генераторы (robots/sitemap), хлебные крошки, поиск, submit-callback, верификация |
+| `services.py` | Все данные сайта: `features` (21), `services` (26), `steps`, `faq`, контакты |
+| `base.html` | Базовый шаблон (head, header, footer, счётчики, крошки, поиск, модалка) |
+| `style.css` | Все стили (`static/css/style.css`) |
 | `_callback_modal.html` | Модальное окно + маска телефона |
-| `service.html` | Шаблон страниц услуг (с dropdown брендов, блоками 50/50, этапами ремонта, FAQ) |
-| `direction.html` | Шаблон страниц направлений (с кликабельными карточками, SEO-текстами для special directions) |
-| `unlock_smartphones.html` | Страница разблокировки смартфонов |
-| `diagnostika_systemnyh_blokov.html` | Страница диагностики системных блоков |
-| `remont_systemnyh_blokov.html` | Страница ремонта стационарных компьютеров |
-| `remont_smartfonov_detail.html` | Страница ремонта смартфонов и планшетов |
+| `direction.html` | Направления + брендовые услуги (~390 КБ, special-секции по slug) |
+| `service.html` | Generic-шаблон услуг из services.py |
+| `PAGE_CREATION_GUIDE.md` | Инструкция по созданию страницы услуги |
+| `PAGE_TEMPLATE_GUIDE.md` | Шаблонные рекомендации по страницам |
 
 ---
 
 ## ⚡ Быстрый чек-лист при изменении
 
-1. **Изменить текст/данные** → `services.py`
+1. **Изменить текст/данные направлений и услуг** → `services.py`
 2. **Изменить дизайн шапки/подвала** → `base.html`
 3. **Изменить стили** → `static/css/style.css`
-4. **Добавить новую услугу в каталог** → `services.py` (добавить в `services`) + `app.py` (breadcrumb)
-5. **Добавить новую страницу с уникальным дизайном** → `app.py` (маршрут) + новый шаблон
-6. **Изменить SEO-теги** → `app.py` (title, tagline)
-7. **Добавить аналитику** → `base.html` (в `<head>`)
-8. **Добавить страницу в поиск** → `app.py` (`search_page()` — добавить блок поиска с ключевыми словами)
+4. **Добавить услугу в каталог (generic)** → `services.py` (`services`) + `app.py` (`BREADCRUMB_MAP`); для скрытия из футера — `show_in_list: False`
+5. **Добавить ручную страницу с уникальным дизайном** → `app.py` (route + `BREADCRUMB_MAP`) + новый шаблон (см. `PAGE_CREATION_GUIDE.md`)
+6. **Добавить важную ручную страницу в SEO** → `app.py` (`sitemap_xml()` — вручную! + при желании блок в `search_page()`)
+7. **Изменить SEO-теги страницы** → `title`/`tagline` в соответствующем роуте `app.py`
+8. **Добавить аналитику** → `base.html` (в `<head>`)
+9. **Добавить страницу в поиск** → `app.py` (`search_page()` — блок с ключевыми словами, см. ниже)
+10. **Уникальный контент для направления** → special-секция в `direction.html` по паттерну `{% if current_direction.slug == '...' %}`
 
 ---
 
@@ -456,62 +533,25 @@ if query in page_search:
 
 ---
 
-## 🆕 Новые страницы (последние изменения)
+## ⚠️ Известные особенности и проблемы
 
-### `/unlock-smartphones`
-- **Источник:** ручная страница `unlock_smartphones.html`
-- **Контент:** Hero-секция, SEO-текст "Разблокировка смартфонов в Железнодорожном", 4 этапа разблокировки, 6 FAQ-вопросов
-- **SEO-текст:** Снятие PIN/графического ключа, FRP, Mi Account, Huawei ID, подтверждение права владения
-- **Поиск:** Индексируется по ключевым словам: разблокировка, пароль, FRP, iPhone, Samsung, Xiaomi и т.д.
-- **URL:** `/unlock-smartphones`
+### ~~Баг: `/unlock-smartphones`~~ — ИСПРАВЛЕНО
+`unlock_smartphones_page()` переписана: убран мёртвый код с необъявленным `slug`, заданы явные `title`/`tagline`/`current_breadcrumb`, рендерится `unlock_smartphones.html`.
 
-### `/services/remont-smartfonov`
-- **Источник:** автоматически из `services.py` + шаблон `service.html`
-- **Контент:** Hero-секция, dropdown брендов (Xiaomi, Redmi, POCO, Samsung, Apple и др.), два блока 50/50 (разблокировка + ремонт), SEO-текст, 4 этапа ремонта, 6 FAQ-вопросов
-- **Поиск:** Индексируется по ключевым словам: ремонт смартфонов, замена экрана, аккумулятора, iPhone, Samsung, Xiaomi и т.д.
-- **URL:** `/services/remont-smartfonov`
+### ~~sitemap.xml не покрывает ручные страницы~~ — ИСПРАВЛЕНО
+Ручные страницы добавлены в `sitemap_xml()` через список `manual_pages`. Помни: новые ручные страницы нужно дописывать туда вручную.
 
-### `/services/remont-systemnyh-blokov`
-- **Источник:** автоматически из `services.py` + шаблон `service.html`
-- **Контент:** Hero-секция, два блока 50/50 (диагностика + ремонт), SEO-текст, 4 этапа ремонта, 6 FAQ-вопросов
-- **SEO-текст:** Ремонт ПК всех производителей, замена комплектующих, пайка материнских плат, восстановление после залития
-- **Поиск:** Индексируется по ключевым словам: ремонт системных блоков, компьютеров, диагностика, блок питания, материнская плата и т.д.
-- **Особенность:** Карточка на `/directions/remont-kompyuterov-noutbukov-monoblokov` теперь кликабельная
-- **URL:** `/services/remont-systemnyh-blokov`
+### `static/robots.txt` не используется
+Файл лежит в `static/`, но `/robots.txt` перехватывается Flask-роутом `robots_txt()`. Файл можно удалить или оставить как архив.
 
-### `/services/diagnostika-systemnyh-blokov`
-- **Источник:** ручная страница `diagnostika_systemnyh_blokov.html`
-- **Контент:** Описание диагностики ПК, 4 этапа диагностики, 6 FAQ-вопросов
-- **URL:** `/services/diagnostika-systemnyh-blokov`
+### Дубли в `BREADCRUMB_MAP`
+Ключи `remont-noutbukov`, `prodazha_materinskikh_plat_i_videokart_asus`, `chistka-ot-pyli-i-zamena-termo-pasty`, `prodazha-lazernyh-kartridzhej` встречаются дважды — безвредно (побеждает последнее значение), но стоит почистить.
 
-### `/services/remont-statsionarnyh-kompyuterov`
-- **Источник:** ручная страница `remont_systemnyh_blokov.html`
-- **Контент:** Замена комплектующих (материнская плата, процессор, ОЗУ, SSD, БП, видеокарта), 3 реальных случая из практики, 4 этапа ремонта, 6 FAQ-вопросов
-- **URL:** `/services/remont-statsionarnyh-kompyuterov`
+### Токен Max.ru API в коде
+`bot_token` и `user_id` захардкожены в `submit_callback()` (`app.py`). При публикации репозитория — вынести в env.
 
-### `/services/remont-smartfonov-detail`
-- **Источник:** ручная страница `remont_smartfonov_detail.html`
-- **Контент:** Описание ремонта смартфонов и планшетов, 4 этапа ремонта, 6 FAQ-вопросов
-- **URL:** `/services/remont-smartfonov-detail`
+### `direction.html` — монолит ~390 КБ
+Все special-секции направлений и брендовых ремонтов в одном файле. При росте числа страниц стоит подумать о выносе секций в `templates/includes/`.
 
-### `/directions/pomoshch-selleram-marketplejsov`
-- **Источник:** шаблон `direction.html` (special section)
-- **Контент:** Hero-секция, SEO-текст "Помощь селлерам маркетплейсов", 6 блоков услуг (КриптоПро, ЭЦП, офисное ПО, этикетки, оборудование), 4 этапа работы, 6 FAQ-вопросов
-- **SEO-текст:** Настройка рабочих мест под Wildberries, Ozon, Яндекс Маркет, ФНС, Честный ЗНАК
-- **Поиск:** Индексируется по ключевым словам: селлеры, маркетплейсы, Wildberries, Ozon, КриптоПро, этикетки, термопринтер
-- **URL:** `/directions/pomoshch-selleram-marketplejsov`
-
-### `/directions/razrabotka-i-prodvizhenie-sajtov`
-- **Источник:** шаблон `direction.html` (special section)
-- **Контент:** Hero-секция, SEO-текст "Разработка сайтов под ключ", 4 этапа разработки, 6 FAQ-вопросов
-- **SEO-текст:** Лендинги, корпоративные сайты, интернет-магазины, адаптивная вёрстка, SEO-подготовка
-- **Условия:** Фиксированная стоимость, 50% предоплата, срок от 10 рабочих дней
-- **Поиск:** Индексируется по ключевым словам: разработка сайтов, лендинг, корпоративный сайт, SEO, вёрстка
-- **URL:** `/directions/razrabotka-i-prodvizhenie-sajtov`
-
-### `/directions/kopirovalnye-uslugi-i-pechat`
-- **Источник:** шаблон `direction.html` (special section)
-- **Контент:** Hero-секция, SEO-текст "Копировальные услуги и печать", цены (копия 20р, скан 30р, цвет 60р, ламинирование 100р), 4 этапа работы, 6 FAQ-вопросов
-- **SEO-текст:** Чёрно-белая и цветная печать, ксерокопирование, сканирование, ламинирование, подготовка к сдаче
-- **Поиск:** Индексируется по ключевым словам: копировальные услуги, печать, ксерокопия, сканирование, ламинирование
-- **URL:** `/directions/kopirovalnye-uslugi-i-pechat`
+### Опечатка в slug картриджей
+В `services.py` slug `prodazha-lazernyh-kartridzhej` (на `-ej`), канонический URL — `prodazha-lazernyh-kartridzhey`. Редирект 301 настроен в `app.py`.
