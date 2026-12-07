@@ -5,7 +5,7 @@
         <span style="font-size: 64px; display: block; margin-bottom: 16px;">
             {# Вывод эмодзи или картинки услуги #}
             {% if '.webp' in current_service.icon %}
-                <img src="/static/img/{{ current_service.icon }}" style="height: 80px; width: auto;" alt="{{ current_service.title }}">
+                <img src="{{ url_for('static', filename='img/' + current_service.icon) }}" style="height: 80px; width: auto;" alt="{{ current_service.title }}">
             {% else %}
                 {{ current_service.icon }}
             {% endif %}
@@ -62,7 +62,7 @@
             </a>
             <!-- Правый блок: заголовок и подзаголовок -->
             <a href="/services/remont-smartfonov-detail" style="flex: 1; text-decoration: none; color: inherit; display: block; background: var(--card-bg); padding: 32px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border: 1px solid var(--border); transition: box-shadow 0.2s;">
-                <img src="/static/img/{{ current_service.icon }}" alt="{{ current_service.title }}" style="width: 120px; height: auto; float: left; margin-right: 16px; margin-bottom: 8px; border-radius: 8px;">
+                <img src="{{ url_for('static', filename='img/' + current_service.icon) }}" alt="{{ current_service.title }}" style="width: 120px; height: auto; float: left; margin-right: 16px; margin-bottom: 8px; border-radius: 8px;">
                 <h3 style="font-size: 20px; margin-bottom: 12px; color: #222;">{{ current_service.title }}</h3>
                 <p style="line-height: 1.6; color: #555; margin-bottom: 16px; font-size: 16px; text-indent: 0;">
                     Профессиональные услуги по<br> {{ current_service.seo_keyword }} в мкр. Железнодорожный.<br>

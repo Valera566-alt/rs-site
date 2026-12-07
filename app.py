@@ -43,6 +43,14 @@ def redirect_to_main_domain():
 
     return None
 
+# Slug'и, которые канонически обслуживаются через /services/<slug> (или отдельный роут).
+# Для них /directions/<slug> отдаёт 301 на канонический URL, чтобы не было дублей контента.
+DIRECTION_TO_SERVICE_REDIRECTS = {
+    'remont-kompyuterov',
+    'remont-xiaomi', 'remont-redmi', 'remont-poco', 'remont-samsung', 'remont-apple',
+    'remont-realme', 'remont-huawei', 'remont-honor', 'remont-tecno', 'remont-infinix',
+}
+
 # Словарь slug -> breadcrumb text для хлебных крошек
 BREADCRUMB_MAP = {
     '/': 'Главная',
@@ -87,9 +95,6 @@ BREADCRUMB_MAP = {
     '/services/prodazha_materinskikh_plat_i_videokart_asus': 'Продажа видеокарт ASUS',
     '/services/chistka-ot-pyli-i-zamena-termo-pasty': 'Чистка от пыли и замена термопасты',
     '/services/prodazha-lazernyh-kartridzhey': 'Продажа лазерных картриджей',
-    '/services/prodazha_materinskikh_plat_i_videokart_asus': 'Продажа материнских плат',
-    '/services/chistka-ot-pyli-i-zamena-termo-pasty': 'Чистка от пыли',
-    '/services/prodazha-lazernyh-kartridzhej': 'Продажа лазерных картриджей',
     '/services/prodazha-i-skupka-bu-kompyuterov': 'БУ компьютеры',
     '/unlock-smartphones': 'Разблокировка смартфонов',
     '/contacts': 'Контакты',
@@ -147,11 +152,12 @@ def inject_breadcrumbs():
     if current_path in seen:
         breadcrumbs = [bc for bc in breadcrumbs if bc['url'] != current_path]
     
-    return {'breadcrumbs': breadcrumbs}
+    return {'breadcrumbs': breadcrumbs,
+            'service_slugs': {s['slug'] for s in get_site_info().get('services', [])}}
 
 @app.route('/favicon.png')
 def favicon():
-    return send_from_directory(os.getcwd(), 'favicon.png', mimetype='image/png')
+    return send_from_directory(app.root_path, 'favicon.png', mimetype='image/png')
 @app.route("/")
 def index():
     # Главная страница: распаковываем все базовые данные
@@ -334,6 +340,10 @@ def remont_noutbukov_page():
 @app.route("/directions/<slug>")
 def direction_page(slug: str):
     """Страница направления (диагностика, ремонт, услуги и т.д.)"""
+    # Брендовые страницы и remont-kompyuterov канонически живут под /services/
+    if slug in DIRECTION_TO_SERVICE_REDIRECTS:
+        return redirect(f'/services/{slug}', code=301)
+
     site_info = get_site_info()
 
     current_direction: Optional[Dict[str, Any]] = None
@@ -393,6 +403,10 @@ def direction_page(slug: str):
 
 @app.route("/services/<slug>")
 def service_page(slug: str):
+    # ЭЦП канонически живёт на отдельной странице /nastrojka-ecp
+    if slug == 'nastrojka-ecp':
+        return redirect('/nastrojka-ecp', code=301)
+
     site_info = get_site_info()
 
     # Специальная обработка для remont-kompyuterov, remont-xiaomi, remont-redmi, remont-poco, remont-samsung, remont-apple, remont-realme, remont-huawei, remont-honor, remont-tecno и remont-infinix — используем direction.html
@@ -535,16 +549,16 @@ def sitemap_xml():
     # 1. Главная страница
     xml_content += f'  <url><loc>{base_url}/</loc><lastmod>{now}</lastmod><priority>1.0</priority></url>\n'
 
-    # 2. Страницы направлений
+    # 2. Страницы направлений (slug'и с 301-редиректом на /services/ пропускаем)
     for feature in site_info.get('features', []):
-        if feature:
+        if feature and feature["slug"] not in DIRECTION_TO_SERVICE_REDIRECTS:
             xml_content += f'  <url><loc>{base_url}/directions/{feature["slug"]}</loc><lastmod>{now}</lastmod><priority>0.8</priority></url>\n'
 
     # 3. Страницы услуг
     for service in site_info.get('services', []):
         if service:
-            # slug с опечаткой (-ej) пропускаем: канонический URL добавлен вручную ниже
-            if service["slug"] == 'prodazha-lazernyh-kartridzhej':
+            # slug с опечаткой (-ej) и nastrojka-ecp пропускаем: канонические URL добавлены вручную ниже
+            if service["slug"] in ('prodazha-lazernyh-kartridzhej', 'nastrojka-ecp'):
                 continue
             xml_content += f'  <url><loc>{base_url}/services/{service["slug"]}</loc><lastmod>{now}</lastmod><priority>0.8</priority></url>\n'
 

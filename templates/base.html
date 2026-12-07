@@ -106,7 +106,7 @@
             <h4>Наши направления</h4>
             <ul>
                 {% for feature in features %}
-                <li><a href="/directions/{{ feature.slug }}">{{ feature.title }}</a></li>
+                <li><a href="{% if feature.slug in service_slugs %}/services/{{ feature.slug }}{% else %}/directions/{{ feature.slug }}{% endif %}">{{ feature.title }}</a></li>
                 {% endfor %}
             </ul>
         </div>

@@ -5,7 +5,7 @@
 
     <section class="section" style="text-align: center; padding: 20px 16px;">
         <span style="font-size: 64px; display: block; margin-bottom: 16px;">
-            <img src="/static/img/monoblock2.webp" alt="Ремонт моноблоков" style="height: 80px; width: auto;">
+            <img src="{{ url_for('static', filename='img/monoblock2.webp') }}" alt="Ремонт моноблоков" style="height: 80px; width: auto;">
         </span>
 
         <h1 style="font-size: 30px; margin-bottom: 24px; color: #222;">Ремонт моноблоков в Железнодорожном</h1>
@@ -21,14 +21,14 @@
         <div style="display: flex; gap: 16px; max-width: 1200px; margin: 0 auto; align-items: stretch;">
             <!-- Левый блок -->
             <a href="/directions/diagnostika-monoblokov" style="flex: 1; text-decoration: none; color: inherit; display: block; background: var(--card-bg); padding: 32px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border: 1px solid var(--border); transition: box-shadow 0.2s;">
-                <img src="/static/img/monoblock1.webp" alt="Диагностика моноблока" style="width: 120px; height: auto; float: left; margin-right: 16px; margin-bottom: 8px; border-radius: 8px;">
+                <img src="{{ url_for('static', filename='img/monoblock1.webp') }}" alt="Диагностика моноблока" style="width: 120px; height: auto; float: left; margin-right: 16px; margin-bottom: 8px; border-radius: 8px;">
                 <h3 style="font-size: 20px; margin-bottom: 12px; color: #222;">Диагностика моноблока</h3>
                 <p style="line-height: 1.6; color: #555; margin-bottom: 16px; font-size: 16px; text-indent: 0;">Нужна диагностика моноблока? В сервисном центре «IT Сервис» в Железнодорожном проводим полную проверку: тестируем матрицу, блок питания, материнскую плату, накопители. Стоимость диагностики — 850 рублей, цена фиксирована и согласуется до начала работ. Диагностика занимает от 30 минут, результат — понятный отчёт с перечнем неисправностей. Адрес: Балашиха, мкрн. Железнодорожный, ул. Новая 8а.</p>
                 <span style="color: var(--primary); font-weight: 600; font-size: 16px;">Подробнее →</span>
             </a>
             <!-- Правый блок -->
             <a href="/services/remont-monoblokov-zheleznodorozhny" style="flex: 1; text-decoration: none; color: inherit; display: block; background: var(--card-bg); padding: 32px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border: 1px solid var(--border); transition: box-shadow 0.2s;">
-                <img src="/static/img/monoblock2.webp" alt="Ремонт моноблока" style="width: 120px; height: auto; float: left; margin-right: 16px; margin-bottom: 8px; border-radius: 8px;">
+                <img src="{{ url_for('static', filename='img/monoblock2.webp') }}" alt="Ремонт моноблока" style="width: 120px; height: auto; float: left; margin-right: 16px; margin-bottom: 8px; border-radius: 8px;">
                 <h3 style="font-size: 20px; margin-bottom: 12px; color: #222;">Ремонт моноблоков</h3>
                 <p style="line-height: 1.6; color: #555; margin-bottom: 16px; font-size: 16px; text-indent: 0;">Ремонт моноблока у нас — это понятные этапы и отсутствие скрытых доплат: сначала диагностика, потом точная смета, затем работы. Устраняем типовые проблемы: чёрный экран, перегрев, посторонние шумы, залитие жидкостью. Стоимость ремонта — от 1500 рублей; если ремонт не требуется, вы платите только за диагностику (850 рублей). Даём гарантию и используем только совместимые комплектующие. Ждём вас в мастерской на ул. Новая 8а (Железнодорожный).</p>
                 <span style="color: var(--primary); font-weight: 600; font-size: 16px;">Подробнее →</span>
@@ -40,35 +40,35 @@
         <!-- Блок 1 -->
         <div style="background: var(--card-bg); padding: 40px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border: 1px solid var(--border); margin-bottom: 24px;">
             <div style="display: flex; gap: 24px; align-items: flex-start;">
-                <img src="/static/img/pc_restor.webp" alt="Ремонт моноблоков" style="width: 200px; height: auto; float: left; margin-right: 24px; margin-bottom: 12px; border-radius: 8px;">
-                <p style="line-height: 1.6; color: #555; margin-bottom: 16px; text-indent: 24px;">Моноблок перестал включаться, зависает на логотипе, греется или издаёт странные звуки? В сервисном центре IT‑150 в мкр. Железнодорожный быстро найдём причину и устраним поломку. Работаем с моноблоками всех поколений: от офисных моделей до мощных рабочих станций. Сразу называем стоимость и сроки — никаких скрытых доплат. Диагностика — 850 рублей; при согласии на ремонт её стоимость вычитаем из общей суммы.</p>
+                <img src="{{ url_for('static', filename='img/pc_restor.webp') }}" alt="Ремонт моноблоков" style="width: 200px; height: auto; float: left; margin-right: 24px; margin-bottom: 12px; border-radius: 8px;">
+                <p style="line-height: 1.6; color: #555; margin-bottom: 16px; text-indent: 24px;">Моноблок перестал включаться, зависает на логотипе, греется или издаёт странные звуки? В сервисном центре «IT Сервис» в мкр. Железнодорожный быстро найдём причину и устраним поломку. Работаем с моноблоками всех поколений: от офисных моделей до мощных рабочих станций. Сразу называем стоимость и сроки — никаких скрытых доплат. Диагностика — 850 рублей; при согласии на ремонт её стоимость вычитаем из общей суммы.</p>
             </div>
         </div>
         <!-- Блок 2 -->
         <div style="background: var(--card-bg); padding: 40px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border: 1px solid var(--border); margin-bottom: 24px;">
             <div style="display: flex; gap: 24px; align-items: flex-start;">
-                <img src="/static/img/pc_motherboard.webp" alt="Виды ремонта моноблоков" style="width: 200px; height: auto; float: left; margin-right: 24px; margin-bottom: 12px; border-radius: 8px;">
+                <img src="{{ url_for('static', filename='img/pc_motherboard.webp') }}" alt="Виды ремонта моноблоков" style="width: 200px; height: auto; float: left; margin-right: 24px; margin-bottom: 12px; border-radius: 8px;">
                 <p style="line-height: 1.6; color: #555; margin-bottom: 16px; text-indent: 24px;">Мы специализируемся на ремонте моноблоков в Балашихе и Железнодорожном: знаем конструктивные особенности компактных корпусов, где компоненты расположены вплотную и требуют аккуратного подхода. Используем профессиональное диагностическое оборудование и сервисные режимы для точной локализации неисправности. Чаще всего к нам приносят моноблоки с такими проблемами: не включается или перезагружается, экран чёрный, перегрев и троттлинг, посторонние шумы, проблемы с матрицей, залитие жидкостью. Дополнительно выполняем апгрейд, переустановку ОС, восстановление после прошивок, замену корпусных элементов.</p>
             </div>
         </div>
         <!-- Блок 3 -->
         <div style="background: var(--card-bg); padding: 40px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border: 1px solid var(--border); margin-bottom: 24px;">
             <div style="display: flex; gap: 24px; align-items: flex-start;">
-                <img src="/static/img/pc-cooler.webp" alt="Процесс ремонта моноблоков" style="width: 200px; height: auto; float: left; margin-right: 24px; margin-bottom: 12px; border-radius: 8px;">
+                <img src="{{ url_for('static', filename='img/pc-cooler.webp') }}" alt="Процесс ремонта моноблоков" style="width: 200px; height: auto; float: left; margin-right: 24px; margin-bottom: 12px; border-radius: 8px;">
                 <p style="line-height: 1.6; color: #555; margin-bottom: 16px; text-indent: 24px;">Ремонтируем моноблоки следующих брендов и линеек: Apple iMac 21.5″ и 27″ (2012–2020), iMac Pro; Dell Inspiron, OptiPlex, XPS; HP Pavilion, EliteOne, ProOne; Lenovo IdeaCentre, ThinkCentre; Acer Aspire C, Veriton; MSI, ASUS, AOC и другие. Если вашей модели нет в списке — не проблема: приносите устройство, мастер примет его в ремонт независимо от поколения и версии.</p>
             </div>
         </div>
         <!-- Блок 4 -->
         <div style="background: var(--card-bg); padding: 40px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border: 1px solid var(--border); margin-bottom: 24px;">
             <div style="display: flex; gap: 24px; align-items: flex-start;">
-                <img src="/static/img/pc_videocard.webp" alt="Сроки и стоимость ремонта" style="width: 200px; height: auto; float: left; margin-right: 24px; margin-bottom: 12px; border-radius: 8px;">
+                <img src="{{ url_for('static', filename='img/pc_videocard.webp') }}" alt="Сроки и стоимость ремонта" style="width: 200px; height: auto; float: left; margin-right: 24px; margin-bottom: 12px; border-radius: 8px;">
                 <p style="line-height: 1.6; color: #555; margin-bottom: 16px; text-indent: 24px;">Мы ценим ваше время: во многих случаях ремонт занимает 1–2 часа, а диагностику можно пройти в день обращения. Стоимость диагностики — 850 рублей, а при согласии на ремонт эта сумма вычитается из общей стоимости работ. Никаких скрытых платежей и наценок — цена фиксируется до начала ремонта. Срочный ремонт в день обращения — по умолчанию, если детали есть в наличии.</p>
             </div>
         </div>
         <!-- Блок 5 -->
         <div style="background: var(--card-bg); padding: 40px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border: 1px solid var(--border); margin-bottom: 24px;">
             <div style="display: flex; gap: 24px; align-items: flex-start;">
-                <img src="/static/img/pc_rep.webp" alt="Профессиональный ремонт моноблоков" style="width: 200px; height: auto; float: left; margin-right: 24px; margin-bottom: 12px; border-radius: 8px;">
+                <img src="{{ url_for('static', filename='img/pc_rep.webp') }}" alt="Профессиональный ремонт моноблоков" style="width: 200px; height: auto; float: left; margin-right: 24px; margin-bottom: 12px; border-radius: 8px;">
                 <p style="line-height: 1.6; color: #555; margin-bottom: 16px; text-indent: 24px;">Мы ценим ваше время: во многих случаях ремонт занимает 1–2 часа, а диагностику можно пройти в день обращения. Стоимость диагностики — 850 рублей, а при согласии на ремонт эта сумма вычитается из общей стоимости работ. Никаких скрытых платежей и наценок — цена фиксируется до начала ремонта. Срочный ремонт в день обращения — по умолчанию, если детали есть в наличии. Доверьте ремонт моноблока профессионалам: мы работаем без выходных с 09:00 до 20:00, находимся в удобном месте в Железнодорожном и берём на себя все сложности — от точной диагностики до финальной проверки устройства. Записаться на диагностику или получить консультацию можно по телефону +7 (903) 103‑61‑04. Наш адрес: Балашиха, мкр. Железнодорожный, ул. Новая, 8а, ТЦ «Корона».</p>
             </div>
         </div>
@@ -127,7 +127,7 @@
             </div>
             <div class="faq-item">
                 <h3>Где находится ваш сервисный центр?</h3>
-                <p>Сервисный центр IT‑150 находится в Балашихе, мкр. Железнодорожный, ул. Новая, 8а, ТЦ «Корона». Работаем без выходных с 09:00 до 20:00. Записаться на диагностику или получить консультацию можно по телефону +7 (903) 103‑61‑04.</p>
+                <p>Сервисный центр «IT Сервис» находится в Балашихе, мкр. Железнодорожный, ул. Новая, 8а, ТЦ «Корона». Работаем без выходных с 09:00 до 20:00. Записаться на диагностику или получить консультацию можно по телефону +7 (903) 103‑61‑04.</p>
             </div>
         </div>
     </section>
