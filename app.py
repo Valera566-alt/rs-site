@@ -82,7 +82,6 @@ BREADCRUMB_MAP = {
     '/services/remont-monoblokov-zheleznodorozhny': 'Ремонт моноблоков в Железнодорожном',
     '/services/remont-televizorov': 'Ремонт телевизоров',
     '/services/remont-noutbukov': 'Ремонт ноутбуков',
-    '/services/remont-noutbukov': 'Ремонт ноутбуков',
     '/services/remont-systemnyh-blokov': 'Ремонт системных блоков',
     '/services/remont-statsionarnyh-kompyuterov': 'Ремонт стационарных компьютеров',
     '/services/remont-kompyuterov': 'Ремонт компьютеров',
