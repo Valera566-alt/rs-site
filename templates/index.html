@@ -5,41 +5,60 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "{{ title }}",
-  "image": "https://it150.ru/static/img/logo13.webp",
-  "@id": "https://it150.ru",
-  "url": "https://it150.ru",
-  "telephone": "{{ phone }}",
-  "email": "{{ email }}",
-  "priceRange": "RUB",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "ул. Новая, д. 8а, ТЦ «Корона»",
-    "addressLocality": "Балашиха, мкр. Железнодорожный",
-    "addressRegion": "Московская область",
-    "postalCode": "143980",
-    "addressCountry": "RU"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 55.751351,
-    "longitude": 38.014282
-  },
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday",
-      "Sunday"
-    ],
-    "opens": "09:00",
-    "closes": "20:00"
-  }
+  "@graph": [
+    {
+      "@type": "LocalBusiness",
+      "name": "{{ title }}",
+      "image": "https://it150.ru/static/img/logo13.webp",
+      "@id": "https://it150.ru",
+      "url": "https://it150.ru",
+      "telephone": "{{ phone }}",
+      "email": "{{ email }}",
+      "priceRange": "RUB",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "ул. Новая, д. 8а, ТЦ «Корона»",
+        "addressLocality": "Балашиха, мкр. Железнодорожный",
+        "addressRegion": "Московская область",
+        "postalCode": "143980",
+        "addressCountry": "RU"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 55.751351,
+        "longitude": 38.014282
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "09:00",
+        "closes": "20:00"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {% for item in faq %}
+        {
+          "@type": "Question",
+          "name": {{ item.q|tojson }},
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": {{ item.a|tojson }}
+          }
+        }{% if not loop.last %},{% endif %}
+        {% endfor %}
+      ]
+    }
+  ]
 }
 </script>
 
