@@ -394,7 +394,7 @@ Slug из `services.py` → ищется в `services` → `service.html`. Бр�
    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
    m[i].l=1*new Date();
    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-   k=e.createElement(i),a=e.getElementsByTagName(i)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+   k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
 
    ym(60302227, "init", {
@@ -544,8 +544,8 @@ if query in page_search:
 ### `static/robots.txt` не используется
 Файл лежит в `static/`, но `/robots.txt` перехватывается Flask-роутом `robots_txt()`. Файл можно удалить или оставить как архив.
 
-### Дубли в `BREADCRUMB_MAP`
-Ключи `remont-noutbukov`, `prodazha_materinskikh_plat_i_videokart_asus`, `chistka-ot-pyli-i-zamena-termo-pasty`, `prodazha-lazernyh-kartridzhej` встречаются дважды — безвредно (побеждает последнее значение), но стоит почистить.
+### ~~Дубли в `BREADCRUMB_MAP`~~ — ИСПРАВЛЕНО
+Все дублирующиеся ключи (`remont-noutbukov`, `prodazha_materinskikh_plat_i_videokart_asus`, `chistka-ot-pyli-i-zamena-termo-pasty`, `prodazha-lazernyh-kartridzhej`) удалены из `app.py`. При добавлении новых страниц проверяй, что ключ в `BREADCRUMB_MAP` не дублируется.
 
 ### Токен Max.ru API в коде
 `bot_token` и `user_id` захардкожены в `submit_callback()` (`app.py`). При публикации репозитория — вынести в env.
@@ -555,3 +555,15 @@ if query in page_search:
 
 ### Опечатка в slug картриджей
 В `services.py` slug `prodazha-lazernyh-kartridzhej` (на `-ej`), канонический URL — `prodazha-lazernyh-kartridzhey`. Редирект 301 настроен в `app.py`.
+
+## Правила безопасной SEO-вёрстки (заголовки H1 и стили)
+
+1. **Единицы измерения:** Все размеры шрифтов (`font-size`), отступы (`margin`, `padding`), высоты и ширины в `static/css/style.css` и в inline-стилях задавать **строго в целых пикселях (`px`)**. Запрещено использовать `rem`, `em`, `vw`, `vh` и дробные пиксели.
+2. **Визуальная сохранность при добавлении `<h1>`:** При добавлении или замене тега `<h1>` в шаблонах (`index.html`, `direction.html`, `service.html` и др.) категорически запрещено менять текущий визуальный масштаб страницы и сдвигать сетку карточек.
+3. **Размер и стиль `<h1>`:**
+   - На главной (`index.html`) и на страницах направлений (`direction.html`) тег `<h1>` должен выглядеть **идентично** текущему заголовку `.section-title` (`<h2>`) из `static/css/style.css` (тот же `font-size`, `font-weight`, `line-height`, `color` и отступы в целых `px`), чтобы визуально вёрстка не изменилась ни на пиксель.
+   - Не использовать стандартный браузерный размер `<h1>` без явного переопределения в `px`.
+4. **Структура шаблонов Jinja2:**
+   - Все шаблоны наследуются от `base.html` (`{% extends 'base.html' %}` ... `{% endblock %}`).
+   - В `templates/direction.html` соблюдать строгую изоляцию веток `{% if current_direction.slug == '...' %}` / `{% elif ... %}` — каждый блок (SEO, Steps-заголовок, Steps-карточки, FAQ) должен быть в своей независимой ветке `{% elif %}` без дублирования заголовков.
+5. **Комментарии и проверка:** Все комментарии в коде писать на русском языке. После правки Python-файлов проверять синтаксис через `py_compile`.

@@ -56,9 +56,7 @@
         <img src="{{ url_for('static', filename='img/pc_repair.webp') }}" alt="Ремонт компьютеров в Железнодорожном" style="height: 100px; width: auto; display: block; margin: 0 auto 12px auto;">
         {% endif %}
         </span>
-        <h1 style="font-size: 30px; margin-bottom: 24px; color: #222;">
-            {{ current_direction.title }}
-        </h1>
+        <h1 class="main-h1">{% if current_direction.slug == 'professionalnyj-remont' %}Профессиональный ремонт техники в Железнодорожном{% elif current_direction.slug == 'remont-kompyuterov-noutbukov-monoblokov' %}Ремонт компьютеров, ноутбуков и моноблоков в Железнодорожном и Балашихе{% elif current_direction.slug == 'diagnostika' %}Диагностика и техническое обслуживание техники в Железнодорожном{% elif current_direction.slug == 'razrabotka-i-prodvizhenie-sajtov' %}Разработка и продвижение сайтов в Балашихе и Москве{% elif current_direction.slug == 'pomoshch-selleram-marketplejsov' %}Помощь селлерам маркетплейсов в Железнодорожном{% elif current_direction.slug == 'kopirovalnye-uslugi-i-pechat' %}Копировальные услуги и распечатка документов в Железнодорожном{% else %}{{ current_direction.title }}{% if 'железнодорожн' not in current_direction.title|lower and 'балаших' not in current_direction.title|lower %} в Железнодорожном{% endif %}{% endif %}</h1>
 
     </section>
 
@@ -2022,7 +2020,7 @@
                 {{ current_direction.icon }}
             {% endif %}
         </span>
-        <h1 style="font-size: 30px; margin-bottom: 24px; color: #222;">{{ current_direction.title }}</h1>
+        <h1 class="main-h1">{{ current_direction.title }}{% if 'железнодорожн' not in current_direction.title|lower and 'балаших' not in current_direction.title|lower %} в Железнодорожном{% endif %}</h1>
        <p style="font-size: 21px; max-width: 800px; margin: 0 auto 40px auto; color: #555; line-height: 1.6;">
             {{ current_direction.text }} Мы предлагаем профессиональный подход, современное оборудование, фиксированную стоимость и официальную гарантию качества в Балашихе и Железнодорожном!
         </p>
