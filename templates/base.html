@@ -96,6 +96,12 @@
     </form>
 </div>
 
+{% if request.path != '/voprosy-masteru' %}
+<div class="ask-master-wrapper">
+    <a href="{{ url_for('qa_list') }}" class="btn-ask-master">Задать вопрос мастеру</a>
+</div>
+{% endif %}
+
 {% block content %}{% endblock %}
 
 </div>
@@ -119,6 +125,7 @@
                 {% endif %}
                 {% endfor %}
                 <li><a href="/directions/ustanovka-i-nastroyka-python-vscode-goland">Установка и настройка Python, VS Code, PyCharm, GoLand</a></li>
+                <li><a href="/voprosy-masteru">Вопросы мастеру</a></li>
             </ul>
         </div>
         <div class="footer-col">

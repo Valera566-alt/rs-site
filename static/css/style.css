@@ -1390,3 +1390,327 @@ header {
         margin: 0 !important;
     }
 }
+
+/* ==================== КНОПКА «ЗАДАТЬ ВОПРОС МАСТЕРУ» ==================== */
+.ask-master-wrapper {
+    margin: 0 0 20px 0;
+}
+
+.btn-ask-master {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 50px;
+    background-color: var(--primary);
+    color: #fff;
+    padding: 0 29px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 18px;
+    border: 3px solid #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    transition: all 0.15s ease-in-out;
+    position: relative;
+    top: 0;
+    box-sizing: border-box;
+}
+
+.btn-ask-master:hover {
+    background-color: #004fb5;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35), 0 0 10px rgba(255, 255, 255, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+}
+
+.btn-ask-master:active {
+    top: 3px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+}
+
+/* ==================== РАЗДЕЛ «ВОПРОСЫ МАСТЕРУ» ==================== */
+.qa-form-card {
+    background: var(--card-bg);
+    padding: 32px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--border);
+    max-width: 900px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.qa-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.qa-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.qa-field label {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.qa-field input,
+.qa-field select,
+.qa-field textarea {
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--text);
+    background: #fff;
+    box-sizing: border-box;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.qa-field textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.qa-field input:focus,
+.qa-field select:focus,
+.qa-field textarea:focus {
+    border-color: var(--primary);
+}
+
+.qa-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: end;
+}
+
+.qa-hp {
+    position: absolute;
+    left: -9999px;
+    top: -9999px;
+    height: 0;
+    width: 0;
+    opacity: 0;
+    overflow: hidden;
+}
+
+.btn-qa-submit {
+    display: inline-block;
+    align-self: flex-start;
+    background-color: var(--primary);
+    color: #fff;
+    padding: 13px 32px;
+    border-radius: 50px;
+    border: 2px solid #d0d7de;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 4px 5px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    transition: all 0.15s ease-in-out;
+}
+
+.btn-qa-submit:hover {
+    background-color: #004fb5;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3), 0 0 10px rgba(255, 255, 255, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+}
+
+.btn-qa-submit:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Фильтры по категориям */
+.qa-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 28px;
+}
+
+.qa-filter-btn {
+    padding: 10px 20px;
+    border-radius: 50px;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.15s ease-in-out;
+}
+
+.qa-filter-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.qa-filter-btn.active {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+
+/* Сетка карточек разборов */
+.qa-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+.qa-card {
+    display: block;
+    background: var(--card-bg);
+    padding: 24px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.qa-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.qa-badge {
+    display: inline-block;
+    background-color: #e8f0fe;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 50px;
+    margin-bottom: 12px;
+}
+
+.qa-card h3 {
+    margin: 0 0 10px 0;
+    font-size: 16px;
+    color: var(--text);
+    line-height: 1.4;
+}
+
+.qa-card p {
+    margin: 0 0 14px 0;
+    font-size: 14px;
+    color: #555;
+    line-height: 1.5;
+}
+
+.qa-more-link {
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* Страница разбора */
+.qa-meta {
+    text-align: center;
+    color: #666;
+    font-size: 15px;
+    margin: -16px 0 24px 0;
+}
+
+.qa-answer-card {
+    background: var(--card-bg);
+    padding: 32px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--border);
+    max-width: 900px;
+    margin: 0 auto 24px auto;
+    box-sizing: border-box;
+}
+
+.qa-question-text {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.6;
+    margin: 0;
+    padding: 16px 20px;
+    background: #f5f7fa;
+    border-left: 4px solid var(--primary);
+    border-radius: 6px;
+}
+
+.qa-answer-text {
+    font-size: 15px;
+    color: #444;
+    line-height: 1.7;
+    margin: 0 0 16px 0;
+    text-align: left;
+}
+
+.qa-answer-text:last-child {
+    margin-bottom: 0;
+}
+
+.qa-links-card {
+    background: var(--card-bg);
+    padding: 32px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--border);
+    max-width: 900px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.qa-related-link {
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+}
+
+.qa-related-link:hover {
+    text-decoration: underline;
+}
+
+.qa-address-text {
+    color: #555;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 16px 0;
+}
+
+.qa-back-link {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.qa-back-link:hover {
+    text-decoration: underline;
+}
+
+@media screen and (max-width: 768px) {
+    .qa-form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .qa-form-card,
+    .qa-answer-card,
+    .qa-links-card {
+        padding: 20px;
+    }
+
+    .btn-ask-master {
+        font-size: 16px;
+        height: 48px;
+    }
+}

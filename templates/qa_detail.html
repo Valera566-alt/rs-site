@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "QAPage",
+  "mainEntity": {
+    "@type": "Question",
+    "name": {{ qa_item.question|tojson }},
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": {{ (qa_item.answer_paragraphs|join(' '))|tojson }}
+    }
+  }
+}
+</script>
+
+    <section class="section">
+        <h1 class="main-h1">{{ qa_item.title }}</h1>
+        <p class="qa-meta">{{ qa_item.category_label }} • {{ qa_item.device_info }}</p>
+    </section>
+
+    <section class="section">
+        <div class="qa-answer-card">
+            <h2 class="section-title" style="margin-top: 0;">Вопрос клиента</h2>
+            <p class="qa-question-text">{{ qa_item.question }}</p>
+        </div>
+
+        <div class="qa-answer-card">
+            <h2 class="section-title" style="margin-top: 0;">Ответ специалиста IT Сервис</h2>
+            {% for paragraph in qa_item.answer_paragraphs %}
+            <p class="qa-answer-text">{{ paragraph }}</p>
+            {% endfor %}
+        </div>
+
+        <div class="qa-links-card">
+            <h2 class="section-title" style="margin-top: 0;">Полезные ссылки</h2>
+            <p>
+                <a href="{{ qa_item.related_service_url }}" class="qa-related-link">→ {{ qa_item.related_service_title }}</a>
+            </p>
+            <p class="qa-address-text">
+                📍 г. Балашиха, мкр. Железнодорожный, ул. Новая, д. 8а, ТЦ «Корона», 1 этаж —
+                5 мин. пешком от ж/д ст. Железнодорожная. Приём техники только в сервисном центре.
+            </p>
+            <a href="#" class="btn-call-to-action" style="margin-top: 16px;">Заказать звонок / Записаться</a>
+            <p style="margin-top: 20px;">
+                <a href="/voprosy-masteru" class="qa-back-link">← Вернуться ко всем вопросам мастеру</a>
+            </p>
+        </div>
+    </section>
+
+{% endblock %}

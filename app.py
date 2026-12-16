@@ -1,8 +1,10 @@
 import os
 import requests
+from datetime import datetime
 from typing import Dict, Any, Optional
 from flask import Flask, render_template, abort, request, jsonify, redirect, send_from_directory, session, g
 from services import get_site_info
+from qa_data import QA_ITEMS, QA_DEVICE_TYPES, QA_CATEGORIES
 
 
 app = Flask(__name__)
@@ -100,6 +102,7 @@ BREADCRUMB_MAP = {
     '/privacy': 'Политика конфиденциальности',
     '/nastrojka-ecp': 'Настройка ЭЦП',
     '/search': 'Поиск',
+    '/voprosy-masteru': 'Вопросы мастеру',
 }
 
 @app.before_request
@@ -513,16 +516,19 @@ def robots_txt():
     txt_content = (
         "User-agent: Yandex\n"
         "Disallow: /submit-callback\n"
+        "Disallow: /voprosy-masteru/send\n"
         "Allow: /static/\n"
         "Sitemap: https://it150.ru/sitemap.xml\n"
         "\n"
         "User-agent: Googlebot\n"
         "Disallow: /submit-callback\n"
+        "Disallow: /voprosy-masteru/send\n"
         "Allow: /static/\n"
         "Sitemap: https://it150.ru/sitemap.xml\n"
         "\n"
         "User-agent: *\n"
         "Disallow: /submit-callback\n"
+        "Disallow: /voprosy-masteru/send\n"
         "Sitemap: https://it150.ru/sitemap.xml"
     )
 
@@ -579,6 +585,11 @@ def sitemap_xml():
 
     # 6. Страница настройки ЭЦП и Рутокенов
     xml_content += f'  <url><loc>{base_url}/nastrojka-ecp</loc><lastmod>{now}</lastmod><priority>0.8</priority></url>\n'
+
+    # 7. Раздел «Вопросы мастеру» и все опубликованные разборы
+    xml_content += f'  <url><loc>{base_url}/voprosy-masteru</loc><lastmod>{now}</lastmod><priority>0.8</priority></url>\n'
+    for qa in QA_ITEMS:
+        xml_content += f'  <url><loc>{base_url}/voprosy-masteru/{qa["slug"]}</loc><lastmod>{qa.get("date_published", now)}</lastmod><priority>0.7</priority></url>\n'
 
     xml_content += f'</urlset>'
 
@@ -638,6 +649,136 @@ def nastrojka_ecp_page():
     page_data["current_breadcrumb"] = "Настройка ЭЦП и Рутокенов"
 
     return render_template("nastrojka_ecp.html", **page_data)
+
+
+def send_max_message(message_text):
+    """Отправка уведомления владельцу сайта через MAX-мессенджер.
+    Возвращает True при успехе, False при любой ошибке."""
+    bot_token = "f9LHodD0cOLb4_aiv1mUeV2QhSthPNmzFLzT-_dtpIjei5hOXJvo2Fko7droG2G06vPZP9CESvhY-vWbimuB"
+    user_id = "21641785"
+    api_url = "https://platform-api2.max.ru/messages"
+
+    headers = {
+        "Authorization": bot_token,
+        "Content-Type": "application/json"
+    }
+    params = {"user_id": user_id}
+    body = {"text": message_text}
+
+    try:
+        response = requests.post(
+            api_url,
+            headers=headers,
+            params=params,
+            json=body,
+            verify='/etc/ssl/certs/ca-certificates.crt',
+            timeout=10
+        )
+        return response.ok
+    except Exception as e:
+        print(f"Ошибка отправки уведомления в MAX: {e}")
+        return False
+
+
+@app.route("/voprosy-masteru")
+def qa_list():
+    """Раздел «Вопросы мастеру»: форма обращения + список опубликованных разборов"""
+    site_info = get_site_info()
+    page_data = site_info.copy()
+    page_data["title"] = "Вопросы мастеру и разборы поломок в Железнодорожном — IT Сервис"
+    page_data["tagline"] = "Задайте вопрос мастеру IT Сервис: разборы поломок компьютеров, ноутбуков, смартфонов и ответы на частые вопросы в Железнодорожном (Балашиха)."
+    page_data["current_breadcrumb"] = "Вопросы мастеру"
+    page_data["qa_items"] = QA_ITEMS
+    page_data["qa_device_types"] = QA_DEVICE_TYPES
+    page_data["qa_categories"] = QA_CATEGORIES
+    return render_template("qa_list.html", **page_data)
+
+
+@app.route("/voprosy-masteru/send", methods=["POST"])
+def qa_send():
+    """Приём вопроса мастеру из умной формы (JSON).
+    Уведомление уходит в MAX-мессенджер (тот же API, что и «Заказать звонок» —
+    там телефон обязателен только в Python-валидации, сам API принимает чистый текст).
+    Каждый вопрос дополнительно сохраняется в questions_log.txt — обращение не теряется.
+    Honeypot-поле website — защита от спама."""
+    data = request.get_json(silent=True) or {}
+
+    # Honeypot: боты заполняют скрытое поле — имитируем успех, ничего не отправляя
+    if data.get('website'):
+        return jsonify({"success": True})
+
+    question = (data.get('question') or '').strip()
+    if not question:
+        return jsonify({"success": False, "error": "Опишите вопрос подробнее"}), 400
+
+    device_code = (data.get('device_type') or '').strip()
+    device_label = next((t['label'] for t in QA_DEVICE_TYPES if t['code'] == device_code), device_code or 'Не указано')
+
+    details = data.get('details') or {}
+    details_lines = []
+    for key, value in details.items():
+        if value:
+            details_lines.append(f"  • {key}: {value}")
+    details_text = "\n".join(details_lines) if details_lines else "  —"
+
+    client_name = (data.get('name') or '').strip() or 'Не указано'
+    client_contact = (data.get('contact') or '').strip() or 'Не указан (ответ на сайте)'
+
+    message_text = (
+        "📩 Новый вопрос мастеру с сайта it150.ru\n\n"
+        f"🖥 Устройство / задача: {device_label}\n"
+        f"📝 Детали:\n{details_text}\n"
+        f"❓ Вопрос:\n{question}\n\n"
+        f"👤 Имя: {client_name}\n"
+        f"📞 Контакт для связи: {client_contact}\n"
+        "📍 Локация: мкр. Железнодорожный"
+    )
+
+    # Резервное сохранение каждого обращения в файл — ничего не теряется
+    log_path = os.path.join(app.root_path, 'questions_log.txt')
+    timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+    try:
+        with open(log_path, 'a', encoding='utf-8') as f:
+            f.write(f"===== {timestamp} =====\n{message_text}\n\n")
+    except Exception as e:
+        print(f"Ошибка записи в questions_log.txt: {e}")
+
+    # Отправка в MAX. Если не удалось (например, localhost без доступа к API) —
+    # вопрос уже сохранён в лог, пользователю не возвращаем ошибку.
+    if send_max_message(message_text):
+        print(f"[{timestamp}] Вопрос мастеру отправлен в MAX и записан в questions_log.txt")
+    else:
+        print(f"[{timestamp}] ВНИМАНИЕ: не удалось отправить вопрос в MAX. "
+              f"Вопрос сохранён в questions_log.txt")
+
+    return jsonify({
+        "success": True,
+        "message": "Спасибо! Вопрос отправлен мастеру. Мы разберём ситуацию и опубликуем ответ в этом разделе в течение 1–2 дней (или свяжемся с вами, если вы оставили контакты)."
+    })
+
+
+@app.route("/voprosy-masteru/<slug>")
+def qa_detail(slug):
+    """Страница отдельного разбора вопроса мастеру"""
+    item = next((qa for qa in QA_ITEMS if qa['slug'] == slug), None)
+    if item is None:
+        abort(404)
+
+    site_info = get_site_info()
+    page_data = site_info.copy()
+    page_data["title"] = f"{item['title']} — IT Сервис"
+    page_data["tagline"] = item['short_answer']
+    page_data["current_breadcrumb"] = item['title']
+    page_data["qa_item"] = item
+
+    # Гарантируем крошку «Вопросы мастеру» даже при прямом заходе на страницу разбора
+    path_history = session.get('breadcrumb_path', [])
+    if '/voprosy-masteru' not in path_history:
+        path_history.append('/voprosy-masteru')
+        session['breadcrumb_path'] = path_history
+        session.modified = True
+
+    return render_template("qa_detail.html", **page_data)
 
 
 @app.route("/search")
@@ -912,6 +1053,17 @@ def search_page():
             'description': 'Профессиональный ремонт смартфонов и планшетов в Железнодорожном'
         })
     
+    # Ищем по опубликованным разборам «Вопросы мастеру»
+    for qa in QA_ITEMS:
+        qa_text = f"{qa['title']} {qa['question']} {' '.join(qa['answer_paragraphs'])} {qa['category_label']}".lower()
+        if query in qa_text:
+            results.append({
+                'type': 'Вопрос мастеру',
+                'title': qa['title'],
+                'url': f"/voprosy-masteru/{qa['slug']}",
+                'description': qa['short_answer']
+            })
+
     page_data = site_info.copy()
     page_data['title'] = f"Результаты поиска: {query} — IT Сервис"
     page_data['tagline'] = f"Поиск по запросу: {query}. Найдено результатов: {len(results)}"

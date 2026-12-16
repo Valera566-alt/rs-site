@@ -1,0 +1,236 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+    <section class="section">
+        <h1 class="main-h1">Вопросы мастеру и разбор поломок в Железнодорожном</h1>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 28px auto; color: #555; font-size: 16px; line-height: 1.6;">
+            Опишите проблему с техникой или задачу по разработке сайта — специалист IT Сервис подскажет возможную причину, риски и ориентировочную стоимость. Контакты указывать необязательно.
+        </p>
+    </section>
+
+    <!-- Умная форма обращения -->
+    <section class="section">
+        <div class="qa-form-card">
+            <h2 class="section-title" style="margin-top: 0;">Задать вопрос мастеру</h2>
+            <form id="qaForm" class="qa-form">
+                <div class="qa-field">
+                    <label for="qaDeviceType">Выберите устройство или задачу</label>
+                    <select id="qaDeviceType" name="device_type" required>
+                        {% for t in qa_device_types %}
+                        <option value="{{ t.code }}">{{ t.label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div id="qaDetailFields"></div>
+
+                <div class="qa-field">
+                    <label for="qaQuestion">Опишите ситуацию подробнее</label>
+                    <textarea id="qaQuestion" name="question" rows="5" required
+                              placeholder="Например: ноутбук не включается после чистки, на экране полосы..."></textarea>
+                </div>
+
+                <div class="qa-form-row">
+                    <div class="qa-field">
+                        <label for="qaName">Ваше имя (необязательно)</label>
+                        <input type="text" id="qaName" name="name" autocomplete="off">
+                    </div>
+                    <div class="qa-field">
+                        <label for="qaContact">Телефон или Email (необязательно)</label>
+                        <input type="text" id="qaContact" name="contact" autocomplete="off">
+                    </div>
+                </div>
+
+                <!-- Honeypot: скрытое поле для защиты от ботов -->
+                <input type="text" name="website" class="qa-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                <button type="submit" class="btn-qa-submit">Отправить вопрос мастеру</button>
+                <div id="qaStatus" class="form-status-msg"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Лента опубликованных разборов -->
+    <section class="section">
+        <h2 class="section-title">Опубликованные ответы</h2>
+
+        <div class="qa-filters">
+            {% for cat in qa_categories %}
+            <button type="button" class="qa-filter-btn{% if cat.code == 'all' %} active{% endif %}" data-category="{{ cat.code }}">{{ cat.label }}</button>
+            {% endfor %}
+        </div>
+
+        <div class="qa-grid">
+            {% for item in qa_items %}
+            <a href="/voprosy-masteru/{{ item.slug }}" class="qa-card" data-category="{{ item.category }}">
+                <span class="qa-badge">{{ item.category_label }}</span>
+                <h3>{{ item.question }}</h3>
+                <p>{{ item.short_answer }}</p>
+                <span class="qa-more-link">Читать полный разбор →</span>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+
+<script>
+(function() {
+    // Конфигурация уточняющих полей для каждого типа устройства/задачи
+    var DETAIL_FIELDS = {
+        laptop: [
+            {name: 'model', label: 'Модель ноутбука (если знаете)', type: 'text', placeholder: 'Например: ASUS VivoBook 15'},
+            {name: 'symptom', label: 'Что случилось?', type: 'select', options: ['Не включается', 'Греется / шумит', 'Залили жидкостью', 'Разбит экран', 'Тормозит', 'Другое']}
+        ],
+        pc: [
+            {name: 'os_desc', label: 'ОС / описание проблемы', type: 'select', options: ['Не запускается', 'Синий экран (BSOD)', 'Шумит / перегревается', 'Нужна сборка / апгрейд', 'Другое']}
+        ],
+        phone: [
+            {name: 'model', label: 'Марка и модель', type: 'text', placeholder: 'Например: Samsung Galaxy A54'},
+            {name: 'symptom', label: 'Симптом', type: 'select', options: ['Разбит дисплей', 'Не заряжается', 'Быстро садится батарея', 'После воды', 'Другое']}
+        ],
+        tv: [
+            {name: 'desc', label: 'Марка и описание неисправности', type: 'text', placeholder: 'Например: LG 43UK6300, нет изображения, горит подсветка'}
+        ],
+        ecp: [
+            {name: 'platform', label: 'Площадка или система', type: 'select', options: ['Честный ЗНАК', 'Госуслуги', 'Wildberries', 'Ozon', 'КриптоПро', 'Другое']}
+        ],
+        web: [
+            {name: 'task', label: 'Тип задачи', type: 'select', options: ['Новый сайт', 'Доработка / исправление ошибок', 'SEO в Москве / Балашихе', 'Другое']}
+        ],
+        other: [
+            {name: 'topic', label: 'О чём ваш вопрос?', type: 'text', placeholder: 'Кратко опишите тему'}
+        ]
+    };
+
+    var deviceSelect = document.getElementById('qaDeviceType');
+    var detailBox = document.getElementById('qaDetailFields');
+
+    function renderDetailFields(code) {
+        var fields = DETAIL_FIELDS[code] || [];
+        detailBox.innerHTML = '';
+        fields.forEach(function(f) {
+            var wrap = document.createElement('div');
+            wrap.className = 'qa-field';
+
+            var label = document.createElement('label');
+            label.textContent = f.label;
+            wrap.appendChild(label);
+
+            var input;
+            if (f.type === 'select') {
+                input = document.createElement('select');
+                input.name = 'detail_' + f.name;
+                var empty = document.createElement('option');
+                empty.value = '';
+                empty.textContent = '— Выберите —';
+                input.appendChild(empty);
+                f.options.forEach(function(opt) {
+                    var o = document.createElement('option');
+                    o.value = opt;
+                    o.textContent = opt;
+                    input.appendChild(o);
+                });
+            } else {
+                input = document.createElement('input');
+                input.type = 'text';
+                input.name = 'detail_' + f.name;
+                input.placeholder = f.placeholder || '';
+                input.autocomplete = 'off';
+            }
+            wrap.appendChild(input);
+            detailBox.appendChild(wrap);
+        });
+    }
+
+    deviceSelect.addEventListener('change', function() {
+        renderDetailFields(deviceSelect.value);
+    });
+    renderDetailFields(deviceSelect.value);
+
+    // Сбор значений уточняющих полей в объект details
+    function collectDetails() {
+        var details = {};
+        var labels = {};
+        (DETAIL_FIELDS[deviceSelect.value] || []).forEach(function(f) {
+            labels['detail_' + f.name] = f.label;
+        });
+        detailBox.querySelectorAll('input, select').forEach(function(el) {
+            if (el.value && el.name) {
+                details[labels[el.name] || el.name] = el.value;
+            }
+        });
+        return details;
+    }
+
+    // Отправка формы
+    var form = document.getElementById('qaForm');
+    var statusMsg = document.getElementById('qaStatus');
+
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        var question = document.getElementById('qaQuestion').value.trim();
+        if (!question) {
+            statusMsg.textContent = 'Опишите ситуацию подробнее!';
+            statusMsg.style.color = '#dc3545';
+            return;
+        }
+
+        statusMsg.textContent = 'Отправка...';
+        statusMsg.style.color = '#555';
+
+        var payload = {
+            device_type: deviceSelect.value,
+            details: collectDetails(),
+            question: question,
+            name: document.getElementById('qaName').value.trim(),
+            contact: document.getElementById('qaContact').value.trim(),
+            website: form.querySelector('input[name="website"]').value
+        };
+
+        try {
+            var response = await fetch('/voprosy-masteru/send', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            var result = await response.json();
+
+            if (response.ok && result.success) {
+                statusMsg.textContent = result.message || 'Спасибо! Вопрос отправлен мастеру.';
+                statusMsg.style.color = '#28a745';
+                form.reset();
+                renderDetailFields(deviceSelect.value);
+            } else {
+                statusMsg.textContent = result.error || 'Ошибка сервера. Попробуйте позже.';
+                statusMsg.style.color = '#dc3545';
+            }
+        } catch (err) {
+            console.error(err);
+            statusMsg.textContent = 'Ошибка сети. Проверьте соединение.';
+            statusMsg.style.color = '#dc3545';
+        }
+    });
+
+    // Фильтры по категориям
+    var filterBtns = document.querySelectorAll('.qa-filter-btn');
+    var cards = document.querySelectorAll('.qa-card');
+
+    filterBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            filterBtns.forEach(function(b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            var cat = btn.getAttribute('data-category');
+            cards.forEach(function(card) {
+                if (cat === 'all' || card.getAttribute('data-category') === cat) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    });
+})();
+</script>
+
+{% endblock %}
