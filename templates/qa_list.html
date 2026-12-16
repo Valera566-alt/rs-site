@@ -38,9 +38,11 @@
                     </div>
                     <div class="qa-field">
                         <label for="qaContact">Телефон или Email (необязательно)</label>
-                        <input type="text" id="qaContact" name="contact" autocomplete="off">
+                        <input type="text" id="qaContact" name="contact" autocomplete="off" placeholder="Телефон, MAX, Telegram или email">
                     </div>
                 </div>
+
+                <p class="qa-contact-hint">Укажите любой удобный вариант для связи (телефон, Telegram, MAX или email), чтобы узнать, когда мастер опубликует ответ.</p>
 
                 <!-- Honeypot: скрытое поле для защиты от ботов -->
                 <input type="text" name="website" class="qa-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -65,6 +67,7 @@
             {% for item in qa_items %}
             <a href="/voprosy-masteru/{{ item.slug }}" class="qa-card" data-category="{{ item.category }}">
                 <span class="qa-badge">{{ item.category_label }}</span>
+                <p class="qa-card-author"><span class="qa-author-name">{{ item.author if item.get('author') else 'Аноним' }} спрашивает:</span></p>
                 <h3>{{ item.question }}</h3>
                 <p>{{ item.short_answer }}</p>
                 <span class="qa-more-link">Читать полный разбор →</span>

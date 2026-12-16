@@ -1491,6 +1491,13 @@ header {
     align-items: end;
 }
 
+.qa-contact-hint {
+    font-size: 13px;
+    color: #666666;
+    margin: 6px 0 14px;
+    line-height: 1.5;
+}
+
 .qa-hp {
     position: absolute;
     left: -9999px;
@@ -1593,6 +1600,26 @@ header {
     padding: 4px 12px;
     border-radius: 50px;
     margin-bottom: 12px;
+}
+
+.qa-author-name {
+    color: var(--primary);
+    font-style: italic;
+    font-weight: 700;
+}
+
+.qa-greeting {
+    margin: 0 0 14px 0;
+    font-size: 16px;
+    color: var(--text);
+    line-height: 1.5;
+}
+
+.qa-card p.qa-card-author {
+    font-size: 12px;
+    color: #888;
+    margin: -6px 0 8px 0;
+    font-weight: 600;
 }
 
 .qa-card h3 {
