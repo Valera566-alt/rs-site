@@ -1741,3 +1741,333 @@ header {
         height: 48px;
     }
 }
+
+/* Коммерческая таблица цен и сроков (ремонт ноутбуков) */
+.price-table-wrap {
+    margin-bottom: 16px;
+}
+
+.price-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 16px;
+    color: #555;
+}
+
+.price-table th,
+.price-table td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.price-table th {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 600;
+    white-space: nowrap;
+    text-align: center;
+}
+
+/* Чередование фона строк таблицы (контрастная «зебра») */
+.price-table tbody tr:nth-child(even) {
+    background: #eef4fb;
+}
+
+/* Плавная подсветка строки при наведении */
+.price-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.price-table tbody tr:hover {
+    background: #dfeaf7;
+}
+
+.price-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Стоимость — полужирным фирменным синим цветом, по центру под заголовком столбца */
+.price-table td.price-cost {
+    color: var(--primary);
+    font-weight: 700;
+    white-space: nowrap;
+    text-align: center;
+}
+
+/* Зелёный бейдж «0 ₽ при ремонте» строго под ценой */
+.price-badge {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #e6f7ee;
+    color: #1e8e3e;
+    font-size: 13px;
+    font-weight: 600;
+    vertical-align: middle;
+}
+
+/* Компактная кнопка «Записаться» в конце строки */
+.price-book-btn {
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    white-space: nowrap;
+    width: 160px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+/* Колонка с кнопками: обе кнопки ровно по центру друг под другом */
+.price-book-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.price-book-cell {
+    text-align: center;
+}
+
+/* Кнопка-ссылка «Спросить у мастера» — единый синий стиль с «Записаться» */
+.price-ask-btn {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 6px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    width: 160px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.price-ask-btn:hover {
+    background: #004fb5;
+}
+
+/* Мобильная версия: строки таблицы превращаются в карточки без горизонтального скролла */
+@media screen and (max-width: 768px) {
+    .price-table thead {
+        display: none;
+    }
+
+    .price-table,
+    .price-table tbody,
+    .price-table tbody tr,
+    .price-table td {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .price-table tbody tr {
+        padding: 14px;
+        margin-bottom: 10px;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        background: #fff;
+    }
+
+    /* Отключаем zebra-полосы в карточном виде */
+    .price-table tbody tr:nth-child(even) {
+        background: #fff;
+    }
+
+    .price-table td {
+        padding: 0;
+        border: none;
+    }
+
+    /* Название услуги — на всю ширину сверху */
+    .price-table td.price-service {
+        font-weight: 600;
+        color: #222;
+        font-size: 16px;
+        margin-bottom: 8px;
+    }
+
+    .price-table td.price-cost {
+        margin-bottom: 4px;
+        white-space: normal;
+        text-align: left;
+    }
+
+    /* Подпись «Срок:» перед сроком выполнения */
+    .price-table td.price-term::before {
+        content: "Срок: ";
+        color: #666;
+    }
+
+    .price-table td.price-book-cell {
+        margin-top: 10px;
+        text-align: left;
+    }
+
+    /* В мобильной карточке обе кнопки на всю ширину карточки */
+    .price-table td.price-book-cell .price-book-btn,
+    .price-table td.price-book-cell .price-ask-btn {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+}
+
+/* ==================== ЕДИНЫЙ ЭФФЕКТ ПРИПОДНИМАНИЯ КНОПОК ==================== */
+/* Тот же плавный подъём при наведении, что у карточек «Основные направления» и «Наши услуги»: translateY(-4px) + усиление тени */
+.btn-call-to-action,
+.btn-ask-master,
+.btn-submit-form,
+.btn-qa-submit,
+.qa-filter-btn,
+.price-book-btn,
+.price-ask-btn {
+    transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn-call-to-action:hover,
+.btn-ask-master:hover,
+.btn-submit-form:hover,
+.btn-qa-submit:hover,
+.qa-filter-btn:hover,
+.price-book-btn:hover,
+.price-ask-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.btn-call-to-action:active,
+.btn-ask-master:active,
+.btn-submit-form:active,
+.btn-qa-submit:active,
+.qa-filter-btn:active,
+.price-book-btn:active,
+.price-ask-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    top: 0 !important;
+}
+
+/* ==================== МОБИЛЬНАЯ ВЁРСТКА ХАБА «РЕМОНТ СМАРТФОНОВ» ==================== */
+@media (max-width: 768px) {
+    /* Карточки развилки «Разблокировка» / «Ремонт смартфонов» — вертикальной колонкой на всю ширину */
+    .hub-cards-row {
+        flex-direction: column;
+    }
+
+    /* Карточки и кнопка «Задать вопрос мастеру» не выходят за ширину экрана */
+    .hub-cards-row > a,
+    .hub-cards-row + div {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Белый блок футера выровнен по краям контейнера контента: те же боковые отступы 25px, что у .container */
+    .footer-wrapper {
+        margin: 0 25px;
+        max-width: none;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Верхний отступ белого блока футера: первый заголовок не прижимается к краю */
+    .footer-wrapper {
+        padding-top: 28px !important;
+        /* Одинаковый вертикальный зазор между колонками футера */
+        row-gap: 16px !important;
+    }
+
+    /* По центру — только заголовки колонок футера; margin-top убран — зазор задаёт row-gap сетки */
+    .footer-wrapper .footer-col h4 {
+        text-align: center !important;
+        margin-top: 0;
+        margin-bottom: 16px;
+    }
+
+    /* Списки, ссылки и блок контактов — аккуратное выравнивание по левому краю */
+    .footer-wrapper .footer-col,
+    .footer-wrapper .footer-col ul,
+    .footer-wrapper .footer-col ul li,
+    .footer-wrapper .footer-col ul li a,
+    .footer-wrapper .footer-col p {
+        text-align: left !important;
+    }
+
+    /* У последнего пункта списка убираем нижний отступ — отступы вокруг заголовков симметричны */
+    .footer-wrapper .footer-col ul li:last-child {
+        margin-bottom: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Нижняя часть футера: блок «Контакты» и колонка с логотипом — строго по центру */
+    .footer-wrapper .footer-col:nth-child(3),
+    .footer-wrapper .footer-brand-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    /* Переопределяем общий text-align: left для этих двух колонок */
+    .footer-wrapper .footer-col:nth-child(3) h4,
+    .footer-wrapper .footer-col:nth-child(3) p,
+    .footer-wrapper .footer-col:nth-child(3) p a,
+    .footer-wrapper .footer-brand-col h4,
+    .footer-wrapper .footer-brand-col .schedule-block,
+    .footer-wrapper .footer-brand-col .schedule-block h5,
+    .footer-wrapper .footer-brand-col .schedule-block p {
+        text-align: center !important;
+    }
+
+    /* Почта — крупнее и читабельнее на фоне телефона и адреса */
+    .footer-wrapper .footer-email a {
+        font-size: 18px !important;
+    }
+
+    /* Адрес в две аккуратные строки по центру */
+    .footer-wrapper .footer-address {
+        line-height: 1.5 !important;
+    }
+
+    /* Логотип с чипом и надписью «ЦИФРОВОЙ СЕРВИС» — по центру с отступом сверху */
+    .footer-wrapper .footer-logo {
+        margin-top: 20px;
+        align-self: center;
+    }
+
+    /* В мобильной версии сначала «График работы», логотип — самым нижним элементом */
+    .footer-wrapper .footer-brand-col .schedule-block {
+        order: -1;
+    }
+    .footer-wrapper .footer-brand-col .footer-logo {
+        order: 1;
+        margin-top: 0;
+        margin-bottom: 20px;
+    }
+
+    /* Блок «График работы» — строго по центру под логотипом, без смещения и рваных переносов */
+    .footer-wrapper .schedule-block {
+        align-self: center;
+        text-align: center !important;
+        max-width: none;
+    }
+    .footer-wrapper .schedule-block p {
+        max-width: none;
+        margin: 0 auto;
+        text-align: center;
+    }
+}

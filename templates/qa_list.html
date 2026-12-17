@@ -148,6 +148,12 @@
     deviceSelect.addEventListener('change', function() {
         renderDetailFields(deviceSelect.value);
     });
+
+    // Предвыбор категории устройства из параметра ?category= в URL (например, со страницы ремонта ноутбуков)
+    var urlCategory = new URLSearchParams(window.location.search).get('category');
+    if (urlCategory && DETAIL_FIELDS[urlCategory]) {
+        deviceSelect.value = urlCategory;
+    }
     renderDetailFields(deviceSelect.value);
 
     // Сбор значений уточняющих полей в объект details
