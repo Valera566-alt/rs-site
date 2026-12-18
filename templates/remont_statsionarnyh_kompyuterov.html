@@ -1,0 +1,230 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+    <!-- Микроразметка FAQPage для 6 вопросов блока FAQ -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Сколько стоит ремонт стационарного компьютера?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Диагностика стоит 850 ₽, при согласии на ремонт — 0 ₽: сумма полностью вычитается из стоимости работ. Чистка от пыли с заменой термопасты — 2 500 ₽, пайка на материнской плате — от 850 ₽ (только работа, без запчастей). Точная цена называется после диагностики."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как быстро отремонтируют системный блок?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "При сдаче до 16:00–17:00 почти все работы выполняются в день обращения: диагностика занимает 1–3 часа. Если нужна деталь под заказ, доставка занимает обычно 1–2 дня, после чего ремонт завершается день в день."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Какая гарантия на ремонт?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Гарантия на выполненные работы — от 6 месяцев. Перед выдачей системный блок проходит нагрузочное тестирование на стенде."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Вы выезжаете на дом или увозите компьютер в Москву?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет. Приём ведётся строго в мастерской: г. Балашиха, мкрн. Железнодорожный, ул. Новая, д. 8а, ТЦ «Корона», 1 этаж. Техника никогда не увозится в Москву — диагностика и пайка выполняются на месте."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Сохранятся ли мои файлы и данные с дисков?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Данные не трогаем и систему не переустанавливаем без согласия владельца. Если накопитель исправен, файлы остаются нетронутыми; при неисправности диска возможно восстановление данных и перенос на новый SSD."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Стоит ли апгрейдить старый системный блок?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Часто да: установка SSD, добавление ОЗУ и замена блока питания заметно ускоряют старый ПК за небольшую часть цены нового. Мастер после диагностики скажет, какие комплектующие окупятся и совместимы с вашим корпусом и сокетом."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <!-- Шапка страницы: иконка, заголовок и подзаголовок над белой рамкой карточки -->
+    <section class="section" style="text-align: center; padding: 20px 16px;">
+        <span style="font-size: 64px; display: block; margin-bottom: 16px;">
+            <img src="{{ url_for('static', filename='img/desktop.webp') }}" alt="Ремонт стационарных компьютеров в Железнодорожном" style="height: 100px; width: auto; display: block; margin: 0 auto 12px auto;">
+        </span>
+
+        <h1 style="font-size: 30px; margin-bottom: 24px; color: #222;">Ремонт стационарных компьютеров в Железнодорожном</h1>
+
+        <p style="font-size: 21px; max-width: 800px; margin: 0 auto; color: #555; line-height: 1.6;">
+            Диагностируем и ремонтируем системные блоки в Железнодорожном (Балашиха): от замены блока питания до перепрошивки BIOS на программаторе. Мастерская на ул. Новой 8а, ТЦ «Корона», 1 этаж.
+        </p>
+    </section>
+
+    <!-- Единая белая карточка: SEO-текст, прайс, этапы и FAQ -->
+    <section class="section" id="seo-text">
+        <div style="background: var(--card-bg); padding: 40px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border: 1px solid var(--border);">
+            <p style="line-height: 1.6; color: #555; margin-bottom: 16px; text-indent: 24px;">
+                <img src="{{ url_for('static', filename='img/pc_restor.webp') }}" alt="Ремонт стационарных компьютеров" style="width: 200px; height: auto; float: left; margin: 0 24px 12px 0; border-radius: 8px;">
+                Ремонт стационарных компьютеров в Железнодорожном (Балашиха) мы ведём в собственной мастерской по адресу: г. Балашиха, мкрн. Железнодорожный, ул. Новая, д. 8а, ТЦ «Корона», 1 этаж. Это 5 минут пешком от ж/д станции Железнодорожная, рядом Носовихинское шоссе и улицы Пролетарская, Советская, Октябрьская и Рождественская — удобно приехать из микрорайонов Ольгино, Кучино, Саввино, Павлино и Керамик. Приём техники ведётся строго в мастерской (без выезда мастера на дом). Диагностика стоит 850 ₽, занимает 1–3 часа и полностью вычитается из стоимости работ при согласии на ремонт.
+            </p>
+
+            <p style="line-height: 1.6; color: #555; background: #fff3cd; padding: 16px; border-radius: 4px; border-left: 4px solid #ffc107; margin-bottom: 16px;"><strong>Важно:</strong> ваш системный блок никогда никуда не увозится в Москву. Мы не агрегатор и не «пересылающая» точка: приём ведётся строго в мастерской на ул. Новой 8а, без выезда мастера на дом. Вся диагностика, тестирование на стендах и пайка выполняются на месте — вы можете заглянуть и спросить, как идёт работа, в любой день с 09:00 до 20:00.</p>
+
+            <h2 style="font-size: 22px; margin: 32px 0 16px; color: #222; text-align: center; clear: both;">Ремонт системных блоков в Железнодорожном (Балашиха): типовые неисправности</h2>
+            <p style="line-height: 1.6; color: #555; margin-bottom: 16px; text-indent: 24px;">Симптомы «не включается», «чёрный экран» и «синий экран» могут означать совершенно разные неисправности — от отошедшего шлейфа до неисправности цепей питания на материнской плате. Точно установить причину можно только в условиях оборудованной лаборатории. Чаще всего к нам обращаются в следующих ситуациях:</p>
+            <ul style="line-height: 1.8; color: #555; margin-left: 24px; margin-bottom: 16px; padding-left: 16px;">
+                <li style="margin-bottom: 16px;"><strong>Компьютер не включается:</strong> нет реакции на кнопку питания, индикаторы не горят. Проверяем цепи заряда и питания материнской платы, мосфеты, мультиконтроллер, блок питания; при необходимости перепрошиваем BIOS или восстанавливаем пайку.</li>
+                <li style="margin-bottom: 16px;"><strong>Включается, но экран чёрный или полосы:</strong> тестируем видеоподсистему, видеокарту, кабели и разъёмы монитора. Для точной локализации используем подменные комплектующие — так мы отделяем дефект видеокарты от неисправности платы или блока питания.</li>
+                <li style="margin-bottom: 16px;"><strong>Синий экран, зависания, самопроизвольные перезагрузки:</strong> проверяем оперативную память на битые ячейки, состояние накопителей (S.M.A.R.T.), стабильность процессора под нагрузкой и целостность системных файлов Windows.</li>
+                <li style="margin-bottom: 16px;"><strong>Перегрев, шум вентиляторов, треск:</strong> типичная проблема ПК, пыль и высохшая термопаста. Выполняем полную чистку корпуса и радиаторов, замену термопасты и термопрокладок, при износе — замену кулеров. После обслуживания компьютер работает тише и стабильнее держит нагрузку.</li>
+                <li style="margin-bottom: 16px;"><strong>Профилактика и обслуживание:</strong> если компьютер работает, но стал медленнее и шумнее — рекомендуем плановое обслуживание. Подробнее о чистке и замене термопасты читайте на странице <a href="/services/chistka-ot-pyli-i-zamena-termo-pasty">«Чистка от пыли и замена термопасты»</a>.</li>
+                <li style="margin-bottom: 16px;"><strong>Апгрейд и сборка ПК:</strong> если компьютер морально устарел или нужна новая мощная система — помогаем с апгрейдом комплектующих и <a href="/services/sborka-pk-na-zakaz">сборкой ПК на заказ</a> под ваши задачи и бюджет: от офисных сборок до игровых станций.</li>
+            </ul>
+
+            <h2 style="font-size: 22px; margin: 32px 0 16px; color: #222; text-align: center;">Какое оборудование стоит за нашим ремонтом стационарных компьютеров</h2>
+            <p style="line-height: 1.6; color: #555; margin-bottom: 16px; text-indent: 24px;">В отличие от «гаражных» мастеров, мы проводим диагностику на профессиональном оборудовании: осциллографы для проверки цепей питания, тестеры блоков питания под нагрузкой, программаторы для прошивки BIOS/UEFI, стенды для стресс-тестов процессора и памяти. Подменный фонд комплектующих позволяет находить дефект методом исключения, а не гадать по симптомам.</p>
+            <p style="line-height: 1.6; color: #555; margin-bottom: 16px; text-indent: 24px;"><strong>Дополнительно выполняем:</strong></p>
+            <ul style="line-height: 1.8; color: #555; margin-left: 24px; margin-bottom: 16px; padding-left: 16px;">
+                <li style="margin-bottom: 8px;"><strong>Апгрейд:</strong> установку SSD вместо HDD, увеличение объёма оперативной памяти, замену видеокарты — заметно ускоряет даже старые компьютеры;</li>
+                <li style="margin-bottom: 8px;"><strong>Замену комплектующих:</strong> блоков питания, материнских плат, процессоров, видеокарт, корпусов и вентиляторов;</li>
+                <li style="margin-bottom: 8px;"><strong>Установку Windows,</strong> драйверов и ПО, настройку системы;</li>
+                <li style="margin-bottom: 8px;"><strong>Восстановление данных</strong> с накопителей и замену HDD/SSD;</li>
+                <li style="margin-bottom: 8px;"><strong>Чистку от вирусов</strong> и настройку безопасности.</li>
+            </ul>
+
+            <h2 style="font-size: 22px; margin: 32px 0 16px; color: #222; text-align: center;">Примерные цены на работу и сроки ремонта стационарных компьютеров (без учёта запчастей)</h2>
+            <div class="price-table-wrap">
+                <table class="price-table">
+                    <thead>
+                        <tr>
+                            <th>Услуга</th>
+                            <th>Примерная стоимость работы</th>
+                            <th>Срок выполнения</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="price-service">Аппаратная диагностика</td>
+                            <td class="price-cost">850 ₽<br><span class="price-badge">0 ₽ при ремонте</span></td>
+                            <td class="price-term">1–3 часа (в день обращения)</td>
+                            <td class="price-book-cell"><div class="price-book-actions"><button type="button" class="btn-call-to-action price-book-btn">Записаться</button><a href="/voprosy-masteru?category=pc" class="price-ask-btn">Спросить у мастера</a></div></td>
+                        </tr>
+                        <tr>
+                            <td class="price-service">Чистка от пыли с заменой термопасты</td>
+                            <td class="price-cost">2 500 ₽</td>
+                            <td class="price-term">в день обращения (при сдаче до 16:00–17:00)</td>
+                            <td class="price-book-cell"><div class="price-book-actions"><button type="button" class="btn-call-to-action price-book-btn">Записаться</button><a href="/voprosy-masteru?category=pc" class="price-ask-btn">Спросить у мастера</a></div></td>
+                        </tr>
+                        <tr>
+                            <td class="price-service">Замена блока питания</td>
+                            <td class="price-cost">от 1 500 ₽</td>
+                            <td class="price-term">в день обращения / день в день после поставки детали</td>
+                            <td class="price-book-cell"><div class="price-book-actions"><button type="button" class="btn-call-to-action price-book-btn">Записаться</button><a href="/voprosy-masteru?category=pc" class="price-ask-btn">Спросить у мастера</a></div></td>
+                        </tr>
+                        <tr>
+                            <td class="price-service">Апгрейд: замена ОЗУ, видеокарты, установка SSD</td>
+                            <td class="price-cost">от 1 000 ₽</td>
+                            <td class="price-term">в день обращения (1–2 часа)</td>
+                            <td class="price-book-cell"><div class="price-book-actions"><button type="button" class="btn-call-to-action price-book-btn">Записаться</button><a href="/voprosy-masteru?category=pc" class="price-ask-btn">Спросить у мастера</a></div></td>
+                        </tr>
+                        <tr>
+                            <td class="price-service">Установка Windows / восстановление системы</td>
+                            <td class="price-cost">2 500 ₽</td>
+                            <td class="price-term">в день обращения (2–3 часа)</td>
+                            <td class="price-book-cell"><div class="price-book-actions"><button type="button" class="btn-call-to-action price-book-btn">Записаться</button><a href="/voprosy-masteru?category=pc" class="price-ask-btn">Спросить у мастера</a></div></td>
+                        </tr>
+                        <tr>
+                            <td class="price-service">Перепрошивка BIOS на программаторе</td>
+                            <td class="price-cost">от 2 000 ₽</td>
+                            <td class="price-term">в день обращения (при сдаче до 16:00–17:00)</td>
+                            <td class="price-book-cell"><div class="price-book-actions"><button type="button" class="btn-call-to-action price-book-btn">Записаться</button><a href="/voprosy-masteru?category=pc" class="price-ask-btn">Спросить у мастера</a></div></td>
+                        </tr>
+                        <tr>
+                            <td class="price-service">Ремонт материнской платы (пайка)</td>
+                            <td class="price-cost">от 850 ₽</td>
+                            <td class="price-term">1–2 дня (после диагностики)</td>
+                            <td class="price-book-cell"><div class="price-book-actions"><button type="button" class="btn-call-to-action price-book-btn">Записаться</button><a href="/voprosy-masteru?category=pc" class="price-ask-btn">Спросить у мастера</a></div></td>
+                        </tr>
+                        <tr>
+                            <td class="price-service">Восстановление данных с HDD/SSD</td>
+                            <td class="price-cost">от 2 000 ₽</td>
+                            <td class="price-term">от 1 дня (зависит от объёма и состояния диска)</td>
+                            <td class="price-book-cell"><div class="price-book-actions"><button type="button" class="btn-call-to-action price-book-btn">Записаться</button><a href="/voprosy-masteru?category=pc" class="price-ask-btn">Спросить у мастера</a></div></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="font-size: 14px; color: #555; line-height: 1.6; margin-bottom: 16px;">Цена указана только за работу мастера без учёта запчастей и комплектующих.</p>
+
+            <h2 style="font-size: 22px; margin: 32px 0 16px; color: #222; text-align: center;">Сроки: когда компьютер будет готов</h2>
+            <p style="line-height: 1.6; color: #555; margin-bottom: 16px; text-indent: 24px;">Почти все работы мы выполняем в день обращения — при условии, что системный блок принесли не под вечер. Сервис работает до 20:00, поэтому желательно сдавать машину до 16:00–17:00: успеем продиагностировать за 1–3 часа, согласовать смету и закончить ремонт до закрытия. Если ремонт сдан поздно вечером, он переносится на следующий день — без наценок за «срочность». Если для ремонта нужна редкая деталь под заказ, её доставка обычно занимает 1–2 дня (иногда дольше — в зависимости от детали). Как только комплектующие поступают, сборка и ремонт выполняются день в день.</p>
+
+            <h2 style="font-size: 22px; margin: 32px 0 16px; color: #222; text-align: center;">Как проходит ремонт системных блоков в IT Сервис</h2>
+            <div class="steps">
+                <div class="step-item" style="background: #f5f7fa;">
+                    <span class="step-num">1</span>
+                    <h3>Приём на ул. Новая, 8а</h3>
+                    <p>Приносите системный блок в ТЦ «Корона», 1 этаж. Ничего демонтировать заранее не нужно: достаточно самого блока.</p>
+                </div>
+                <div class="step-item" style="background: #f5f7fa;">
+                    <span class="step-num">2</span>
+                    <h3>Стендовая диагностика — 1–3 часа в день обращения</h3>
+                    <p>Проверяем блок питания, материнскую плату, память, видеокарту и накопители на лабораторных стендах с подменными комплектующими.</p>
+                </div>
+                <div class="step-item" style="background: #f5f7fa;">
+                    <span class="step-num">3</span>
+                    <h3>Согласование сметы и ремонт</h3>
+                    <p>Звоним или встречаемся, называем точную стоимость и сроки. Работы начинаем только после вашего «да».</p>
+                </div>
+                <div class="step-item" style="background: #f5f7fa;">
+                    <span class="step-num">4</span>
+                    <h3>Нагрузочное тестирование и выдача с гарантией от 6 месяцев</h3>
+                    <p>Перед выдачей машина проходит стресс-тест под нагрузкой — вы получаете компьютер, проверенный на играх и работе, а не «включился и ладно».</p>
+                </div>
+            </div>
+
+            <h2 style="font-size: 22px; margin: 32px 0 16px; color: #222; text-align: center;">Частые вопросы о ремонте стационарных компьютеров</h2>
+            <div class="faq">
+                <div class="faq-item" style="background: #f5f7fa;">
+                    <h3>Сколько стоит ремонт стационарного компьютера?</h3>
+                    <p>Диагностика стоит 850 ₽, при согласии на ремонт — 0 ₽: сумма полностью вычитается из стоимости работ. Чистка от пыли с заменой термопасты — 2 500 ₽, пайка на материнской плате — от 850 ₽ (только работа, без запчастей). Точная цена называется после диагностики.</p>
+                </div>
+                <div class="faq-item" style="background: #f5f7fa;">
+                    <h3>Как быстро отремонтируют системный блок?</h3>
+                    <p>При сдаче до 16:00–17:00 почти все работы выполняются в день обращения: диагностика занимает 1–3 часа. Если нужна деталь под заказ, доставка занимает обычно 1–2 дня, после чего ремонт завершается день в день.</p>
+                </div>
+                <div class="faq-item" style="background: #f5f7fa;">
+                    <h3>Какая гарантия на ремонт?</h3>
+                    <p>Гарантия на выполненные работы — от 6 месяцев. Перед выдачей системный блок проходит нагрузочное тестирование на стенде.</p>
+                </div>
+                <div class="faq-item" style="background: #f5f7fa;">
+                    <h3>Вы выезжаете на дом или увозите компьютер в Москву?</h3>
+                    <p>Нет. Приём ведётся строго в мастерской: г. Балашиха, мкрн. Железнодорожный, ул. Новая, д. 8а, ТЦ «Корона», 1 этаж. Техника никогда не увозится в Москву — диагностика и пайка выполняются на месте.</p>
+                </div>
+                <div class="faq-item" style="background: #f5f7fa;">
+                    <h3>Сохранятся ли мои файлы и данные с дисков?</h3>
+                    <p>Данные не трогаем и систему не переустанавливаем без согласия владельца. Если накопитель исправен, файлы остаются нетронутыми; при неисправности диска возможно восстановление данных и перенос на новый SSD.</p>
+                </div>
+                <div class="faq-item" style="background: #f5f7fa;">
+                    <h3>Стоит ли апгрейдить старый системный блок?</h3>
+                    <p>Часто да: установка SSD, добавление ОЗУ и замена блока питания заметно ускоряют старый ПК за небольшую часть цены нового. Мастер после диагностики скажет, какие комплектующие окупятся и совместимы с вашим корпусом и сокетом.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+{% endblock %}

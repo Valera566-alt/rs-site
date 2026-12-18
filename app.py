@@ -278,10 +278,13 @@ def remont_statsionarnyh_kompyuterov_page():
     """Страница ремонта стационарных компьютеров"""
     site_info = get_site_info()
     page_data = site_info.copy()
-    page_data["title"] = "Ремонт стационарных компьютеров в Железнодорожном — IT Сервис"
-    page_data["tagline"] = "Профессиональный ремонт стационарных компьютеров в мкр. Железнодорожный. Замена комплектующих, пайка материнских плат, восстановление после залития."
+    page_data["title"] = "Ремонт стационарных компьютеров в Железнодорожном (Балашиха) — сервис на ул. Новой 8а | IT Сервис"
+    page_data["tagline"] = "Ремонт системных блоков в Железнодорожном (Балашиха) на ул. Новая 8а, ТЦ «Корона». Диагностика 850 ₽ — 0 ₽ при ремонте. Ремонт в день обращения, гарантия от 6 месяцев. 5 минут пешком от ж/д станции Железнодорожная."
     page_data["current_breadcrumb"] = "Ремонт стационарных компьютеров"
-    return render_template("remont_systemnyh_blokov.html", **page_data)
+    # Фиксированная цепочка крошек: Главная → Ремонт системных блоков → Ремонт стационарных компьютеров
+    session['breadcrumb_path'] = ['/', '/services/remont-systemnyh-blokov', '/services/remont-statsionarnyh-kompyuterov']
+    session.modified = True
+    return render_template("remont_statsionarnyh_kompyuterov.html", **page_data)
 
 
 @app.route("/services/remont-monoblokov")
