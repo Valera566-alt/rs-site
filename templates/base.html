@@ -96,7 +96,7 @@
     </form>
 </div>
 
-{% if request.path != '/voprosy-masteru' %}
+{% if request.path != '/voprosy-masteru' and request.path not in ['/services/remont-smartfonov', '/services/remont-systemnyh-blokov', '/services/remont-monoblokov'] %}
 <div class="ask-master-wrapper">
     <a href="{{ url_for('qa_list') }}" class="btn-ask-master">Задать вопрос мастеру</a>
 </div>

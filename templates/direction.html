@@ -2007,6 +2007,39 @@
         {% endif %}
     </section>
 
+    <!-- Перелинковка со страниц диагностики на соответствующие услуги ремонта -->
+    {% if current_direction.slug == 'diagnostika-kompyuterov' %}
+    <section class="section" style="padding: 0 16px 32px;">
+        <div style="max-width: 1200px; margin: 0 auto; text-align: center;">
+            <a href="/services/remont-statsionarnyh-kompyuterov" class="btn-call-to-action">Перейти к ценам и условиям ремонта →</a>
+        </div>
+    </section>
+    {% elif current_direction.slug == 'diagnostika-monoblokov' %}
+    <section class="section" style="padding: 0 16px 32px;">
+        <div style="max-width: 1200px; margin: 0 auto; text-align: center;">
+            <a href="/services/remont-monoblokov-zheleznodorozhny" class="btn-call-to-action">Перейти к ценам и условиям ремонта →</a>
+        </div>
+    </section>
+    {% elif current_direction.slug == 'diagnostika-smartfonov' %}
+    <section class="section" style="padding: 0 16px 32px;">
+        <div style="max-width: 1200px; margin: 0 auto; text-align: center;">
+            <a href="/services/remont-smartfonov-detail" class="btn-call-to-action">Перейти к ценам и условиям ремонта →</a>
+        </div>
+    </section>
+    {% elif current_direction.slug == 'diagnostika-monitorov-i-televizorov' %}
+    <section class="section" style="padding: 0 16px 32px;">
+        <div style="max-width: 1200px; margin: 0 auto; text-align: center;">
+            <a href="/services/remont-televizorov" class="btn-call-to-action">Перейти к ценам и условиям ремонта →</a>
+        </div>
+    </section>
+    {% elif current_direction.slug == 'diagnostika-naushnikov-i-garitur' %}
+    <section class="section" style="padding: 0 16px 32px;">
+        <div style="max-width: 1200px; margin: 0 auto; text-align: center;">
+            <a href="/services/remont-naushnikov" class="btn-call-to-action">Перейти к ценам и условиям ремонта →</a>
+        </div>
+    </section>
+    {% endif %}
+
 {% else %}
 
     <!-- === ОБЫЧНАЯ СТРАНИЦА НАПРАВЛЕНИЯ === -->
