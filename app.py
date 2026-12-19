@@ -82,13 +82,13 @@ BREADCRUMB_MAP = {
     '/services/remont-infinix': 'Ремонт Infinix',
     '/services/remont-monoblokov': 'Ремонт моноблоков',
     '/services/remont-monoblokov-zheleznodorozhny': 'Ремонт моноблоков в Железнодорожном',
-    '/services/remont-televizorov': 'Ремонт телевизоров',
+    '/services/remont-televizorov': 'Ремонт мониторов и телевизоров',
     '/services/remont-noutbukov': 'Ремонт ноутбуков',
     '/services/remont-systemnyh-blokov': 'Ремонт системных блоков',
     '/services/remont-statsionarnyh-kompyuterov': 'Ремонт стационарных компьютеров',
     '/services/remont-kompyuterov': 'Ремонт компьютеров',
     '/services/remont-pristavok': 'Ремонт приставок',
-    '/services/remont-naushnikov': 'Ремонт наушников в Железнодорожном',
+    '/services/remont-naushnikov': 'Ремонт наушников и гарнитур',
     '/services/nastrojka-ecp': 'Настройка ЭЦП',
     '/services/nastrojka-crypto-pro': 'Настройка Crypto Pro',
     '/services/nastrojka-printerov-etiketok': 'Настройка принтеров этикеток',
@@ -201,9 +201,12 @@ def sborka_pk_na_zakaz_page():
     """Страница сборки ПК на заказ"""
     site_info = get_site_info()
     page_data = site_info.copy()
-    page_data["title"] = "Сборка ПК на заказ в Железнодорожном — IT Сервис"
-    page_data["tagline"] = "Профессиональная сборка компьютеров на заказ в мкр. Железнодорожный. Подбор комплектующих, сборка, тестирование, установка ПО."
+    page_data["title"] = "Сборка ПК на заказ и подбор комплектующих в Железнодорожном — от 2 500 ₽ | IT Сервис"
+    page_data["tagline"] = "Профессиональная сборка игровых, офисных и рабочих ПК на заказ в Железнодорожном (Балашиха) на ул. Новая 8а: подбор комплектующих (500 ₽ — вычитается при заказе сборки), аккуратный кабель-менеджмент, настройка BIOS и XMP/EXPO, установка Windows и стресс-тестирование под нагрузкой."
     page_data["current_breadcrumb"] = "Сборка ПК на заказ"
+    # Фиксированная цепочка крошек: Главная → Сборка ПК на заказ
+    session['breadcrumb_path'] = ['/', '/services/sborka-pk-na-zakaz']
+    session.modified = True
     return render_template("sborka_pk_na_zakaz.html", **page_data)
 
 
@@ -223,9 +226,12 @@ def nastrojka_printerov_etiketok_page():
     """Страница настройки принтеров этикеток"""
     site_info = get_site_info()
     page_data = site_info.copy()
-    page_data["title"] = "Настройка принтеров этикеток в Железнодорожном — IT Сервис"
-    page_data["tagline"] = "Профессиональная настройка принтеров этикеток в мкр. Железнодорожный. Подключение, установка драйверов, настройка печати штрих-кодов."
+    page_data["title"] = "Подключение и настройка принтеров этикеток для WB, Ozon и Яндекс Маркета в Железнодорожном — от 1 000 ₽ | IT Сервис"
+    page_data["tagline"] = "Подключение, установка драйверов, калибровка и настройка печати этикеток 58x40, 75x120 и DataMatrix Честный ЗНАК для Wildberries, Ozon, Яндекс Маркета и 1С в Железнодорожном (Балашиха) на ул. Новая 8а или удалённо через RuDesktop."
     page_data["current_breadcrumb"] = "Настройка принтеров этикеток"
+    # Фиксированная цепочка крошек: Главная → Настройка принтеров этикеток
+    session['breadcrumb_path'] = ['/', '/services/nastrojka-printerov-etiketok']
+    session.modified = True
     return render_template("nastrojka_printerov_etiketok.html", **page_data)
 
 
@@ -234,9 +240,12 @@ def nastrojka_crypto_pro_page():
     """Страница настройки Crypto Pro"""
     site_info = get_site_info()
     page_data = site_info.copy()
-    page_data["title"] = "Настройка Crypto Pro в Железнодорожном — IT Сервис"
-    page_data["tagline"] = "Профессиональная настройка КриптоПро в мкр. Железнодорожный. Установка сертификатов, настройка Рутокен, подключение ЭЦП."
-    page_data["current_breadcrumb"] = "Настройка Crypto Pro"
+    page_data["title"] = "Настройка ЛК ФНС и CryptoPro в Железнодорожном — от 1 500 ₽ | IT Сервис"
+    page_data["tagline"] = "Настройка входа в ЛК ФНС (ИП, ООО, физлица), установка CryptoPro CSP 5.0 и браузерных плагинов, работа по МЧД и устранение ошибок сертификатов в Железнодорожном (Балашиха) на ул. Новая 8а или удалённо через RuDesktop."
+    page_data["current_breadcrumb"] = "Настройка ЛК ФНС и Crypto Pro"
+    # Фиксированная цепочка крошек: Главная → Настройка ЛК ФНС и Crypto Pro
+    session['breadcrumb_path'] = ['/', '/services/nastrojka-crypto-pro']
+    session.modified = True
     return render_template("nastrojka_crypto_pro.html", **page_data)
 
 
@@ -245,9 +254,12 @@ def remont_pristavok_page():
     """Страница ремонта приставок"""
     site_info = get_site_info()
     page_data = site_info.copy()
-    page_data["title"] = "Ремонт приставок в Железнодорожном — IT Сервис"
-    page_data["tagline"] = "Профессиональный ремонт игровых приставок Xbox и Sony PS в мкр. Железнодорожный. Замена термопасты, ремонт привода дисков, восстановление после залития."
+    page_data["title"] = "Ремонт игровых приставок PS4, PS3, PS5 и Xbox в Железнодорожном (Балашиха) — ул. Новая 8а | IT Сервис"
+    page_data["tagline"] = "Ремонт игровых приставок Sony PlayStation (PS4, PS3, PS5) и Xbox в Железнодорожном (Балашиха) на ул. Новая 8а, ТЦ «Корона». Диагностика 850 ₽ — 0 ₽ при ремонте. Чистка от пыли, замена термопасты, HDMI, SSD и стиков геймпадов, гарантия до 12 месяцев."
     page_data["current_breadcrumb"] = "Ремонт приставок"
+    # Фиксированная цепочка крошек: Главная → Ремонт приставок
+    session['breadcrumb_path'] = ['/', '/services/remont-pristavok']
+    session.modified = True
     return render_template("remont_pristavok.html", **page_data)
 
 
@@ -256,9 +268,12 @@ def remont_naushnikov_page():
     """Страница ремонта наушников"""
     site_info = get_site_info()
     page_data = site_info.copy()
-    page_data["title"] = "Ремонт наушников в Железнодорожном — IT Сервис"
-    page_data["tagline"] = "Профессиональный ремонт проводных и беспроводных наушников в мкр. Железнодорожный. Замена динамиков, шлейфов, батарей, восстановление Bluetooth."
-    page_data["current_breadcrumb"] = "Ремонт наушников"
+    page_data["title"] = "Ремонт наушников и гарнитур в Железнодорожном (Балашиха) — AirPods, JBL, Sony на ул. Новой 8а | IT Сервис"
+    page_data["tagline"] = "Ремонт беспроводных TWS, накладных и игровых наушников в Железнодорожном (Балашиха) на ул. Новая 8а, ТЦ «Корона». Диагностика 850 ₽ — 0 ₽ при ремонте. Замена аккумуляторов, разъёмов, чистка сеток за 1–2 дня, гарантия до 12 месяцев."
+    page_data["current_breadcrumb"] = "Ремонт наушников и гарнитур"
+    # Фиксированная цепочка крошек: Главная → Ремонт наушников и гарнитур
+    session['breadcrumb_path'] = ['/', '/services/remont-naushnikov']
+    session.modified = True
     return render_template("remont_naushnikov.html", **page_data)
 
 
@@ -292,9 +307,12 @@ def remont_monoblokov_page():
     """Страница ремонта моноблоков"""
     site_info = get_site_info()
     page_data = site_info.copy()
-    page_data["title"] = "Ремонт моноблоков в Железнодорожном — IT Сервис"
-    page_data["tagline"] = "Профессиональный ремонт моноблоков в мкр. Железнодорожный. Замена комплектующих, пайка материнских плат, восстановление после залития."
+    page_data["title"] = "Ремонт и диагностика моноблоков в Железнодорожном — выбрать услугу | IT Сервис"
+    page_data["tagline"] = "Диагностика и ремонт моноблоков в Железнодорожном (Балашиха) на ул. Новой 8а, ТЦ «Корона». Выберите нужный раздел: аппаратная проверка или ремонт с ценами и сроками."
     page_data["current_breadcrumb"] = "Ремонт моноблоков"
+    # Фиксированная цепочка крошек для хаба: Главная → Ремонт моноблоков
+    session['breadcrumb_path'] = ['/', '/services/remont-monoblokov']
+    session.modified = True
     return render_template("remont_monoblokov.html", **page_data)
 
 
@@ -303,9 +321,12 @@ def remont_monoblokov_zheleznodorozhny_page():
     """Страница ремонта моноблоков в Железнодорожном"""
     site_info = get_site_info()
     page_data = site_info.copy()
-    page_data["title"] = "Ремонт моноблоков в Железнодорожном (Балашиха) — сервис на ул. Новой 8а | IT Сервис"
-    page_data["tagline"] = "Профессиональный ремонт моноблоков в мкр. Железнодорожный. Замена комплектующих, пайка материнских плат, восстановление после залития."
+    page_data["title"] = "Ремонт моноблоков в Железнодорожном (Балашиха) — цены и сроки на ул. Новой 8а | IT Сервис"
+    page_data["tagline"] = "Ремонт моноблоков в Железнодорожном (Балашиха) на ул. Новая 8а, ТЦ «Корона». Диагностика 850 ₽ — 0 ₽ при ремонте. Ремонт в день обращения, гарантия до 12 месяцев. 5 минут пешком от ж/д станции Железнодорожная."
     page_data["current_breadcrumb"] = "Ремонт моноблоков в Железнодорожном"
+    # Фиксированная цепочка крошек: Главная → Ремонт моноблоков → Ремонт моноблоков в Железнодорожном
+    session['breadcrumb_path'] = ['/', '/services/remont-monoblokov', '/services/remont-monoblokov-zheleznodorozhny']
+    session.modified = True
     return render_template("remont_monoblokov_zheleznodorozhny.html", **page_data)
 
 
@@ -325,9 +346,12 @@ def remont_televizorov_page():
     """Страница ремонта телевизоров"""
     site_info = get_site_info()
     page_data = site_info.copy()
-    page_data["title"] = "Ремонт телевизоров в Железнодорожном — IT Сервис"
-    page_data["tagline"] = "Профессиональный ремонт телевизоров в мкр. Железнодорожный. Замена матриц, подсветки, блоков питания, восстановление после залития."
-    page_data["current_breadcrumb"] = "Ремонт телевизоров"
+    page_data["title"] = "Ремонт мониторов и телевизоров в Железнодорожном (Балашиха) — цены и сроки на ул. Новой 8а | IT Сервис"
+    page_data["tagline"] = "Ремонт мониторов и телевизоров в Железнодорожном (Балашиха) на ул. Новая 8а, ТЦ «Корона». Диагностика 850 ₽ — 0 ₽ при ремонте. Ремонт подсветки, блоков питания, T-CON и разъёмов в день обращения, гарантия до 12 месяцев."
+    page_data["current_breadcrumb"] = "Ремонт мониторов и телевизоров"
+    # Фиксированная цепочка крошек: Главная → Ремонт мониторов и телевизоров
+    session['breadcrumb_path'] = ['/', '/services/remont-televizorov']
+    session.modified = True
     return render_template("remont_televizorov.html", **page_data)
 
 
@@ -336,9 +360,12 @@ def remont_noutbukov_page():
     """Страница ремонта ноутбуков"""
     site_info = get_site_info()
     page_data = site_info.copy()
-    page_data["title"] = "Ремонт ноутбуков в Железнодорожном — IT Сервис"
-    page_data["tagline"] = "Профессиональный ремонт ноутбуков в мкр. Железнодорожный. Замена матриц, клавиатур, аккумуляторов, пайка материнских плат."
+    page_data["title"] = "Ремонт ноутбуков в Железнодорожном (Балашиха) — от 450 ₽ | IT Сервис"
+    page_data["tagline"] = "Ремонт ноутбуков ASUS, Lenovo, HP, Acer, MSI, Apple MacBook, Huawei и Honor в Железнодорожном (Балашиха) на ул. Новая 8а: диагностика 850 ₽ (0 ₽ при ремонте), чистка от пыли, замена матрицы, клавиатуры, АКБ и разъёма питания, гарантия до 12 месяцев."
     page_data["current_breadcrumb"] = "Ремонт ноутбуков"
+    # Фиксированная цепочка крошек: Главная → Ремонт ноутбуков
+    session['breadcrumb_path'] = ['/', '/services/remont-noutbukov']
+    session.modified = True
     return render_template("remont_noutbukov.html", **page_data)
 
 
@@ -648,9 +675,12 @@ def nastrojka_ecp_page():
     page_data = site_info.copy()
 
     # Формируем SEO-метатеги для страницы настройки ЭЦП
-    page_data["title"] = "Настройка ЭЦП и Рутокенов в Железнодорожном — IT Сервис"
-    page_data["tagline"] = "Профессиональные услуги по подключению и настройке ЭЦП и Рутокен в Железнодорожном. Установка КриптоПро, настройка сертификатов."
-    page_data["current_breadcrumb"] = "Настройка ЭЦП и Рутокенов"
+    page_data["title"] = "Настройка ЭЦП, КриптоПро и Рутокенов в Железнодорожном (Балашиха) — от 1 500 ₽ | IT Сервис"
+    page_data["tagline"] = "Настройка электронной подписи (ЭЦП), КриптоПро CSP, плагина Госуслуг, Рутокен и JaCarta в Железнодорожном (Балашиха) на ул. Новая 8а или удалённо через RuDesktop. Подготовка рабочего места для ФНС, торгов, ЕГАИС, Честного ЗНАКа и 1С."
+    page_data["current_breadcrumb"] = "Настройка ЭЦП и КриптоПро"
+    # Фиксированная цепочка крошек: Главная → Настройка ЭЦП
+    session['breadcrumb_path'] = ['/', '/nastrojka-ecp']
+    session.modified = True
 
     return render_template("nastrojka_ecp.html", **page_data)
 
@@ -796,18 +826,26 @@ def search_page():
     
     site_info = get_site_info()
     results = []
-    
+    seen_urls = set()
+
+    def add_result(res_type, title, url, description):
+        """Добавляет результат в выдачу, если URL ещё не встречался (защита от дублей)"""
+        if url in seen_urls:
+            return
+        seen_urls.add(url)
+        results.append({
+            'type': res_type,
+            'title': title,
+            'url': url,
+            'description': description
+        })
+
     # Ищем по направлениям
     for feature in site_info.get('features', []):
         search_text = f"{feature['title']} {feature['seo_keyword']} {feature['text']}".lower()
         if query in search_text:
-            results.append({
-                'type': 'Направление',
-                'title': feature['title'],
-                'url': f'/directions/{feature["slug"]}',
-                'description': feature['text']
-            })
-    
+            add_result('Направление', feature['title'], f'/directions/{feature["slug"]}', feature['text'])
+
     # Ищем по услугам
     for service in site_info.get('services', []):
         search_text = f"{service['title']} {service['seo_keyword']}".lower()
@@ -817,256 +855,253 @@ def search_page():
                 url = '/nastrojka-ecp'
             elif service['slug'] == 'remont-kompyuterov':
                 url = '/directions/remont-kompyuterov-noutbukov-monoblokov'
+            elif service['slug'] == 'prodazha-lazernyh-kartridzhej':
+                url = '/services/prodazha-lazernyh-kartridzhey'
             else:
                 url = f'/services/{service["slug"]}'
-            
-            results.append({
-                'type': 'Услуга',
-                'title': service['title'],
-                'url': url,
-                'description': f"SEO: {service['seo_keyword']}"
-            })
-    
+
+            add_result('Услуга', service['title'], url,
+                       f"Услуга: {service['title']} в Железнодорожном (ул. Новая 8а, ТЦ «Корона»)")
+
     # Ищем на странице контактов
     contact_search = f"контакты {site_info.get('address', '')} {site_info.get('phone', '')}".lower()
     if query in contact_search:
-        results.append({
-            'type': 'Страница',
-            'title': 'Контакты сервисного центра',
-            'url': '/contacts',
-            'description': 'Адрес, телефон и график работы'
-        })
-    
+        add_result('Страница', 'Контакты сервисного центра', '/contacts',
+                   'Адрес, телефон и график работы')
+
     # Ищем на странице настройки ЭЦП
     ecp_search = "настройка эцп рутокен криптопро фнс".lower()
     if query in ecp_search:
-        results.append({
-            'type': 'Страница',
-            'title': 'Настройка ЭЦП и Рутокенов',
-            'url': '/nastrojka-ecp',
-            'description': 'Профессиональные услуги по подключению и настройке ЭЦП'
-        })
-    
+        add_result('Страница', 'Настройка ЭЦП и Рутокенов', '/nastrojka-ecp',
+                   'Профессиональные услуги по подключению и настройке ЭЦП')
+
     # Ищем на странице разблокировки смартфонов
     unlock_search = "разблокировка смартфонов блокировка пароль графический ключ frp mi account huawei id google аккаунт сброс пароля unlock iphone samsung xiaomi honor infinix tecno realme планшет".lower()
     if query in unlock_search:
-        results.append({
-            'type': 'Страница',
-            'title': 'Разблокировка смартфонов',
-            'url': '/unlock-smartphones',
-            'description': 'Профессиональная разблокировка смартфонов и планшетов в мкр. Железнодорожный'
-        })
-    
+        add_result('Страница', 'Разблокировка смартфонов', '/unlock-smartphones',
+                   'Профессиональная разблокировка смартфонов и планшетов в мкр. Железнодорожный')
+
     # Ищем на странице диагностики компьютеров
     pc_diag_search = "диагностика компьютеров системных блоков проверка блока питания материнской платы оперативной памяти hdd ssd видеокарта bsod синий экран перегрев зависание железнодорочный балашиха".lower()
     if query in pc_diag_search:
-        results.append({
-            'type': 'Направление',
-            'title': 'Диагностика компьютеров',
-            'url': '/directions/diagnostika-kompyuterov',
-            'description': 'Профессиональная аппаратная и программная диагностика ПК в Железнодорожном'
-        })
-    
+        add_result('Направление', 'Диагностика компьютеров', '/directions/diagnostika-kompyuterov',
+                   'Профессиональная аппаратная и программная диагностика ПК в Железнодорожном')
+
     # Ищем на странице диагностики смартфонов
     phone_diag_search = "диагностика смартфонов мобильных телефонов аккумулятор контроллер питания дисплейный модуль шлейфы iphone samsung xiaomi honor huawei realme poco tecno infinix железнодорочный балашиха".lower()
     if query in phone_diag_search:
-        results.append({
-            'type': 'Направление',
-            'title': 'Диагностика смартфонов',
-            'url': '/directions/diagnostika-smartfonov',
-            'description': 'Профессиональная диагностика мобильных телефонов и смартфонов в Железнодорожном'
-        })
-    
+        add_result('Направление', 'Диагностика смартфонов', '/directions/diagnostika-smartfonov',
+                   'Профессиональная диагностика мобильных телефонов и смартфонов в Железнодорожном')
+
     # Ищем на странице ремонта компьютеров
-    pc_repair_search = "ремонт компьютеров системных блоков замена видеокарты процессора блока питания ремонт материнской платы чистка от пыли замена термопасты ремонт ПК железнодорочный балашиха".lower()
+    pc_repair_search = "ремонт компьютеров системный блок системных блоков замена видеокарты процессора блока питания ремонт материнской платы чистка от пыли замена термопасты ремонт ПК железнодорочный балашиха".lower()
     if query in pc_repair_search:
-        results.append({
-            'type': 'Направление',
-            'title': 'Ремонт компьютеров',
-            'url': '/directions/remont-kompyuterov',
-            'description': 'Профессиональный ремонт компьютеров и системных блоков в Железнодорожном'
-        })
-    
+        add_result('Услуга', 'Ремонт компьютеров', '/services/remont-kompyuterov',
+                   'Профессиональный ремонт компьютеров и системных блоков в Железнодорожном')
+
     # Ищем на странице диагностики мониторов и телевизоров
     monitor_search = "диагностика мониторов телевизоров жк led oled проверка блока питания инвертор подсветки матрица материнская плата нет изображения полосы помехи балашиха железнодорочный".lower()
     if query in monitor_search:
-        results.append({
-            'type': 'Направление',
-            'title': 'Диагностика мониторов и телевизоров',
-            'url': '/directions/diagnostika-monitorov-i-televizorov',
-            'description': 'Профессиональная диагностика мониторов и телевизоров в Железнодорожном'
-        })
-    
+        add_result('Направление', 'Диагностика мониторов и телевизоров', '/directions/diagnostika-monitorov-i-televizorov',
+                   'Профессиональная диагностика мониторов и телевизоров в Железнодорожном')
+
     # Ищем на странице диагностики наушников и гарнитур
     headphones_search = "диагностика наушников гарнитур bluetooth airpods jbl sony marshall проверка динамиков микрофонов зарядки разъёмов плат сопряжения балашиха железнодорочный".lower()
     if query in headphones_search:
-        results.append({
-            'type': 'Направление',
-            'title': 'Диагностика наушников и гарнитур',
-            'url': '/directions/diagnostika-naushnikov-i-garitur',
-            'description': 'Профессиональная диагностика наушников и гарнитур в Железнодорожном'
-        })
+        add_result('Направление', 'Диагностика наушников и гарнитур', '/directions/diagnostika-naushnikov-i-garitur',
+                   'Профессиональная диагностика наушников и гарнитур в Железнодорожном')
     
     # Ищем на странице ремонта Xiaomi
     xiaomi_search = "ремонт xiaomi редми поко redmi poco замена экрана аккумулятора разъем зарядки вода удар балашиха железнодорочный".lower()
     if query in xiaomi_search:
-        results.append({
-            'type': 'Услуга',
-            'title': 'Ремонт Xiaomi',
-            'url': '/services/remont-xiaomi',
-            'description': 'Профессиональный ремонт смартфонов Xiaomi, Redmi, Poco в Железнодорожном'
-        })
+        add_result('Услуга', 'Ремонт Xiaomi', '/services/remont-xiaomi',
+                   'Профессиональный ремонт смартфонов Xiaomi, Redmi, Poco в Железнодорожном')
     
     # Ищем на странице помощи селлерам
     seller_search = "помощь селлерам маркетплейсов wildberries ozon криптопро рутокен эцп этикетки термопринтер рабочее место фбо фбс маркировка честный знак".lower()
     if query in seller_search:
-        results.append({
-            'type': 'Направление',
-            'title': 'Помощь селлерам маркетплейсов',
-            'url': '/directions/pomoshch-selleram-marketplejsov',
-            'description': 'Комплексная техническая поддержка селлеров для выхода и стабильной работы на маркетплейсах'
-        })
+        add_result('Направление', 'Помощь селлерам маркетплейсов', '/directions/pomoshch-selleram-marketplejsov',
+                   'Комплексная техническая поддержка селлеров для выхода и стабильной работы на маркетплейсах')
     
     # Ищем на странице разработки сайтов
     webdev_search = "разработка сайтов лендинг корпоративный сайт интернет магазин seo вёрстка программирование продвижение балашиха железнодорочный".lower()
     if query in webdev_search:
-        results.append({
-            'type': 'Направление',
-            'title': 'Разработка и продвижение сайтов',
-            'url': '/directions/razrabotka-i-prodvizhenie-sajtov',
-            'description': 'Разработка сайтов под ключ в Железнодорожном (Балашиха)'
-        })
+        add_result('Направление', 'Разработка и продвижение сайтов', '/directions/razrabotka-i-prodvizhenie-sajtov',
+                   'Разработка сайтов под ключ в Железнодорожном (Балашиха)')
     
     # Ищем на странице копировальных услуг
     copy_search = "копировальные услуги печать ксерокопия сканирование ламинирование печать а4 цветная чёрно белая этикетки тираж балашиха железнодорочный".lower()
     if query in copy_search:
-        results.append({
-            'type': 'Направление',
-            'title': 'Копировальные услуги и печать',
-            'url': '/directions/kopirovalnye-uslugi-i-pechat',
-            'description': 'Копировальные услуги и печать в Балашихе (мкр. Железнодорожный)'
-        })
+        add_result('Направление', 'Копировальные услуги и печать', '/directions/kopirovalnye-uslugi-i-pechat',
+                   'Копировальные услуги и печать в Балашихе (мкр. Железнодорожный)')
     
     # Ищем на странице ремонта системных блоков
     pc_repair_search = "ремонт системных блоков ремонт компьютеров диагностика блока питания материнской платы видеокарты оперативной памяти замена термопасты чистка от пыли залитие балашиха железнодорочный".lower()
     if query in pc_repair_search:
-        results.append({
-            'type': 'Услуга',
-            'title': 'Ремонт системных блоков',
-            'url': '/services/remont-systemnyh-blokov',
-            'description': 'Профессиональный ремонт системных блоков в Железнодорожном'
-        })
+        add_result('Услуга', 'Ремонт системных блоков', '/services/remont-systemnyh-blokov',
+                   'Профессиональный ремонт системных блоков в Железнодорожном')
+    
+    # Ищем на странице ремонта моноблоков в Железнодорожном
+    monoblock_search = "ремонт моноблоков imac apple lenovo ideacentre hp dell acer asus msi huawei matestation honor xiaomi maibenben chuwi dexp iru hiper teclast sony vaio чистка моноблока замена матрицы блока питания ssd озу железнодорожный балашиха".lower()
+    if query in monoblock_search:
+        add_result('Услуга', 'Ремонт моноблоков в Железнодорожном', '/services/remont-monoblokov-zheleznodorozhny',
+                   'Ремонт моноблоков Apple iMac, Lenovo, HP, Dell в Железнодорожном')
+    
+    # Ищем на странице ремонта телевизоров и мониторов
+    tv_search = "ремонт телевизоров мониторов подсветка матрица блок питания t-con hdmi samsung lg philips sony xiaomi redmi huawei honor haier hisense tcl sber сбер яндекс тв tuvio skyworth bbk dexp digma hyundai hartens harper starwind supra mystery polarline kivi iffalcon thomson grundig toshiba panasonic jvc sharp витязь горизонт рубин dell asus acer aoc benq hp msi gigabyte viewsonic iiyama nec ardor thunderobot sanc oled qled led smart tv железнодорожный балашиха".lower()
+    if query in tv_search:
+        add_result('Услуга', 'Ремонт мониторов и телевизоров', '/services/remont-televizorov',
+                   'Ремонт телевизоров и мониторов в Железнодорожном')
     
     # Ищем на странице ремонта Redmi
     redmi_search = "ремонт redmi редми замена экрана аккумулятора разъем зарядки вода удар mi poco замена дисплей балашиха железнодорочный".lower()
     if query in redmi_search:
-        results.append({
-            'type': 'Услуга',
-            'title': 'Ремонт Redmi',
-            'url': '/services/remont-redmi',
-            'description': 'Профессиональный ремонт смартфонов Redmi в Железнодорожном'
-        })
+        add_result('Услуга', 'Ремонт Redmi', '/services/remont-redmi',
+                   'Профессиональный ремонт смартфонов Redmi в Железнодорожном')
     
     # Ищем на странице ремонта POCO
     poco_search = "ремонт poco poco phone pocophone замена экрана аккумулятора разъем зарядка вода удар замена дисплей балашиха железнодорочный f3 f4 f5 f6 f7 x3 x4 x5 x6 m5 m6 m7".lower()
     if query in poco_search:
-        results.append({
-            'type': 'Услуга',
-            'title': 'Ремонт POCO',
-            'url': '/services/remont-poco',
-            'description': 'Профессиональный ремонт смартфонов POCO в Железнодорожном'
-        })
+        add_result('Услуга', 'Ремонт POCO', '/services/remont-poco',
+                   'Профессиональный ремонт смартфонов POCO в Железнодорожном')
     
     # Ищем на странице ремонта Samsung
     samsung_search = "ремонт samsung samsung galaxy замена экрана аккумулятора разъем зарядка вода удар замена дисплей балашиха железнодорочный s21 s22 s23 s24 a52 a53 a54 a55 a71 a72 note20 note10".lower()
     if query in samsung_search:
-        results.append({
-            'type': 'Услуга',
-            'title': 'Ремонт Samsung',
-            'url': '/services/remont-samsung',
-            'description': 'Профессиональный ремонт смартфонов Samsung в Железнодорожном'
-        })
+        add_result('Услуга', 'Ремонт Samsung', '/services/remont-samsung',
+                   'Профессиональный ремонт смартфонов Samsung в Железнодорожном')
     
     # Ищем на странице ремонта Apple
     apple_search = "ремонт apple iphone замена экрана аккумулятора разъем зарядка вода удар замена дисплей балашиха железнодорочный 15 14 13 12 11 pro max se xs xr x 8 7 6".lower()
     if query in apple_search:
-        results.append({
-            'type': 'Услуга',
-            'title': 'Ремонт Apple',
-            'url': '/services/remont-apple',
-            'description': 'Профессиональный ремонт смартфонов Apple iPhone в Железнодорожном'
-        })
+        add_result('Услуга', 'Ремонт Apple', '/services/remont-apple',
+                   'Профессиональный ремонт смартфонов Apple iPhone в Железнодорожном')
     
     # Ищем на странице ремонта Realme
     realme_search = "ремонт realme realme narzo замена экрана аккумулятора разъем зарядка вода удар замена дисплей балашиха железнодорочный gt narzo 10 11 12 13 14 15 20 21 22 23 25 30 31 32 33 40 50 60 70".lower()
     if query in realme_search:
-        results.append({
-            'type': 'Услуга',
-            'title': 'Ремонт Realme',
-            'url': '/services/remont-realme',
-            'description': 'Профессиональный ремонт смартфонов Realme в Железнодорожном'
-        })
+        add_result('Услуга', 'Ремонт Realme', '/services/remont-realme',
+                   'Профессиональный ремонт смартфонов Realme в Железнодорожном')
     
     # Ищем на странице ремонта Huawei
     huawei_search = "ремонт huawei huawei p30 p40 p50 p60 p70 nova замена экрана аккумулятора разъем зарядка вода удар замена дисплей балашиха железнодорочный y9 y7 y6 y5".lower()
     if query in huawei_search:
-        results.append({
-            'type': 'Услуга',
-            'title': 'Ремонт Huawei',
-            'url': '/services/remont-huawei',
-            'description': 'Профессиональный ремонт смартфонов Huawei в Железнодорожном'
-        })
+        add_result('Услуга', 'Ремонт Huawei', '/services/remont-huawei',
+                   'Профессиональный ремонт смартфонов Huawei в Железнодорожном')
     
     # Ищем на странице ремонта Honor
     honor_search = "ремонт honor honor x honor 90 honor 200 honor magic замена экрана аккумулятора разъем зарядка вода удар замена дисплей балашиха железнодорочный 9 9a 9pro 9x 9x pro 6a 7a 8a 9a 6 7 8 9 9i 9c".lower()
     if query in honor_search:
-        results.append({
-            'type': 'Услуга',
-            'title': 'Ремонт Honor',
-            'url': '/services/remont-honor',
-            'description': 'Профессиональный ремонт смартфонов Honor в Железнодорожном'
-        })
+        add_result('Услуга', 'Ремонт Honor', '/services/remont-honor',
+                   'Профессиональный ремонт смартфонов Honor в Железнодорожном')
     
     # Ищем на странице ремонта Tecno
     tecno_search = "ремонт tecno tecno spark camon spark go spark pro spark pop camon 12 13 14 15 16 17 18 20 30 40 pop 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15".lower()
     if query in tecno_search:
-        results.append({
-            'type': 'Услуга',
-            'title': 'Ремонт Tecno',
-            'url': '/services/remont-tecno',
-            'description': 'Профессиональный ремонт смартфонов Tecno в Железнодорожном'
-        })
+        add_result('Услуга', 'Ремонт Tecno', '/services/remont-tecno',
+                   'Профессиональный ремонт смартфонов Tecno в Железнодорожном')
     
     # Ищем на странице ремонта Infinix
     infinix_search = "ремонт infinix infinix note hot zero note 10 11 12 13 14 20 30 40 50 60 70 zero 30 40 note 10 pro note 12 pro note 30 pro note 40 pro".lower()
     if query in infinix_search:
-        results.append({
-            'type': 'Услуга',
-            'title': 'Ремонт Infinix',
-            'url': '/services/remont-infinix',
-            'description': 'Профессиональный ремонт смартфонов Infinix в Железнодорожном'
-        })
+        add_result('Услуга', 'Ремонт Infinix', '/services/remont-infinix',
+                   'Профессиональный ремонт смартфонов Infinix в Железнодорожном')
     
     # Ищем на странице ремонта смартфонов
     phone_repair_search = "ремонт смартфонов замена экрана аккумулятора разъём зарядки water face id стекло дисплей модуль iphone samsung xiaomi redmi poco honor huawei realme infinix tecno".lower()
     if query in phone_repair_search:
-        results.append({
-            'type': 'Услуга',
-            'title': 'Ремонт смартфонов и планшетов',
-            'url': '/services/remont-smartfonov',
-            'description': 'Профессиональный ремонт смартфонов и планшетов в Железнодорожном'
-        })
+        add_result('Услуга', 'Ремонт смартфонов и планшетов', '/services/remont-smartfonov',
+                   'Профессиональный ремонт смартфонов и планшетов в Железнодорожном')
     
+    # Ищем на странице ремонта стационарных компьютеров (с ценами)
+    stpc_search = "ремонт стационарных компьютеров системный блок системных блоков пк блок питания материнская плата видеокарта оперативная память ssd hdd чистка термопаста перегрев не включается железнодорожный балашиха".lower()
+    if query in stpc_search:
+        add_result('Услуга', 'Ремонт стационарных компьютеров', '/services/remont-statsionarnyh-kompyuterov',
+                   'Ремонт стационарных компьютеров и системных блоков в Железнодорожном — цены и сроки')
+
+    # Ищем на странице ремонта смартфонов с ценами
+    sp_detail_search = "цены ремонт смартфонов планшетов замена дисплея экрана стекла аккумулятора батареи разъема зарядки после воды iphone samsung xiaomi redmi poco honor huawei realme железнодорожный балашиха".lower()
+    if query in sp_detail_search:
+        add_result('Услуга', 'Ремонт смартфонов и планшетов — цены', '/services/remont-smartfonov-detail',
+                   'Ремонт смартфонов и планшетов в Железнодорожном — цены и сроки на ул. Новой 8а')
+
+    # Ищем на хабе ремонта моноблоков
+    monoblok_hub_search = "ремонт моноблоков диагностика моноблоков выбор услуги железнодорожный балашиха".lower()
+    if query in monoblok_hub_search:
+        add_result('Услуга', 'Ремонт и диагностика моноблоков', '/services/remont-monoblokov',
+                   'Диагностика и ремонт моноблоков в Железнодорожном — выбор раздела')
+
+    # Ищем на странице ремонта ноутбуков
+    noutbuk_search = "ремонт ноутбуков замена матрицы экрана клавиатуры аккумулятора батареи разъема питания чистка от пыли термопаста петли корпус залитие asus lenovo hp acer msi apple macbook dell железнодорожный балашиха".lower()
+    if query in noutbuk_search:
+        add_result('Услуга', 'Ремонт ноутбуков', '/services/remont-noutbukov',
+                   'Профессиональный ремонт ноутбуков в Железнодорожном')
+
+    # Ищем на странице ремонта игровых приставок
+    pristavki_search = "ремонт игровых приставок консолей xbox one series sony playstation ps4 ps5 чистка термопаста жидкий металл hdmi геймпад джойстик привод дисков железнодорожный балашиха".lower()
+    if query in pristavki_search:
+        add_result('Услуга', 'Ремонт игровых приставок', '/services/remont-pristavok',
+                   'Ремонт игровых приставок Xbox и Sony PlayStation в Железнодорожном')
+
+    # Ищем на странице ремонта наушников и гарнитур
+    naushniki_search = "ремонт наушников гарнитур проводных беспроводных bluetooth airpods jbl sony marshall hyperx logitech замена динамика аккумулятора разъема амбушюр железнодорожный балашиха".lower()
+    if query in naushniki_search:
+        add_result('Услуга', 'Ремонт наушников и гарнитур', '/services/remont-naushnikov',
+                   'Профессиональный ремонт наушников и гарнитур в Железнодорожном')
+
+    # Ищем на странице сборки ПК на заказ
+    sborka_search = "сборка пк компьютера на заказ игровой офисный подбор комплектующих процессор видеокарта материнская плата корпус охлаждение кабель-менеджмент xmp expo bios стресс-тест рабочая станция сжо водяное охлаждение dns ситилинк озон железнодорожный балашиха".lower()
+    if query in sborka_search:
+        add_result('Услуга', 'Сборка ПК на заказ', '/services/sborka-pk-na-zakaz',
+                   'Сборка игровых и офисных ПК на заказ в Железнодорожном')
+
+    # Ищем на странице чистки от пыли и замены термопасты
+    chistka_search = "чистка от пыли замена термопасты термопрокладок системы охлаждения перегрев шумит кулер греется компьютер ноутбук железнодорожный балашиха".lower()
+    if query in chistka_search:
+        add_result('Услуга', 'Чистка от пыли и замена термопасты', '/services/chistka-ot-pyli-i-zamena-termo-pasty',
+                   'Чистка системы охлаждения и замена термопасты для ПК и ноутбуков в Железнодорожном')
+
+    # Ищем на странице настройки Crypto Pro
+    crypto_search = "криптопро crypto pro cryptopro лк фнс личный кабинет фнс налоговая ифнс мчд доверенность ошибка 1603 capitool проверка защищенного соединения перевыпуск сертификата железнодорожный балашиха".lower()
+    if query in crypto_search:
+        add_result('Услуга', 'Настройка Crypto Pro', '/services/nastrojka-crypto-pro',
+                   'Настройка КриптоПро, ЛК ФНС и ЭЦП в Железнодорожном')
+
+    # Ищем на странице настройки принтеров этикеток
+    printer_search = "настройка принтеров этикеток этикетки термопринтер штрихкод честный знак wildberries ozon yandex market xprinter tsc godex mertech атол atol honeywell gprinter hprt bixolon brother zebra citizen железнодорожный балашиха".lower()
+    if query in printer_search:
+        add_result('Услуга', 'Настройка принтеров этикеток', '/services/nastrojka-printerov-etiketok',
+                   'Настройка термопринтеров этикеток и штрихкодов для маркетплейсов в Железнодорожном')
+
+    # Ищем на странице продажи лазерных картриджей
+    cartridge_search = "продажа лазерных картриджей купить картридж принтер мфу hp canon brother samsung kyocera тонер железнодорожный балашиха".lower()
+    if query in cartridge_search:
+        add_result('Услуга', 'Продажа лазерных картриджей', '/services/prodazha-lazernyh-kartridzhey',
+                   'Продажа новых лазерных картриджей для принтеров и МФУ в Железнодорожном')
+
+    # Ищем на странице продажи материнских плат и видеокарт ASUS
+    asus_search = "продажа видеокарт материнских плат asus купить видеокарту материнку комплектующие железнодорожный балашиха".lower()
+    if query in asus_search:
+        add_result('Услуга', 'Продажа материнских плат и видеокарт ASUS', '/services/prodazha_materinskikh_plat_i_videokart_asus',
+                   'Продажа материнских плат и видеокарт ASUS в Железнодорожном')
+
+    # Ищем на странице диагностики моноблоков
+    monoblok_diag_search = "диагностика моноблоков проверка матрицы блока питания материнской платы перегрев imac lenovo hp dell железнодорожный балашиха".lower()
+    if query in monoblok_diag_search:
+        add_result('Направление', 'Диагностика моноблоков', '/directions/diagnostika-monoblokov',
+                   'Профессиональная диагностика моноблоков в Железнодорожном')
+
+    # Ищем на странице установки и настройки Python, VS Code, PyCharm, GoLand
+    devtools_search = "установка настройка python vs code pycharm goland ide программирование среда разработки железнодорожный балашиха".lower()
+    if query in devtools_search:
+        add_result('Направление', 'Установка и настройка Python, VS Code, PyCharm, GoLand', '/directions/ustanovka-i-nastroyka-python-vscode-goland',
+                   'Установка и настройка сред разработки в Железнодорожном')
+
     # Ищем по опубликованным разборам «Вопросы мастеру»
     for qa in QA_ITEMS:
         qa_text = f"{qa['title']} {qa['question']} {' '.join(qa['answer_paragraphs'])} {qa['category_label']}".lower()
         if query in qa_text:
-            results.append({
-                'type': 'Вопрос мастеру',
-                'title': qa['title'],
-                'url': f"/voprosy-masteru/{qa['slug']}",
-                'description': qa['short_answer']
-            })
+            add_result('Вопрос мастеру', qa['title'], f"/voprosy-masteru/{qa['slug']}", qa['short_answer'])
 
     page_data = site_info.copy()
     page_data['title'] = f"Результаты поиска: {query} — IT Сервис"

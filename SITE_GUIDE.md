@@ -1,4 +1,4 @@
-# Памятка по проекту IT Сервис (it150.ru) Состояние на 7 декабря 2026г.
+# Памятка по проекту IT Сервис (it150.ru) Состояние на 19 декабря 2026г.
 
 > Актуализировано по текущему состоянию кода.
 
@@ -567,3 +567,26 @@ if query in page_search:
    - Все шаблоны наследуются от `base.html` (`{% extends 'base.html' %}` ... `{% endblock %}`).
    - В `templates/direction.html` соблюдать строгую изоляцию веток `{% if current_direction.slug == '...' %}` / `{% elif ... %}` — каждый блок (SEO, Steps-заголовок, Steps-карточки, FAQ) должен быть в своей независимой ветке `{% elif %}` без дублирования заголовков.
 5. **Комментарии и проверка:** Все комментарии в коде писать на русском языке. После правки Python-файлов проверять синтаксис через `py_compile`.
+
+---
+
+## 📌 Статус обновления коммерческих страниц (на 19.12.2026)
+
+**Новый эталон детальной страницы** (единая белая карточка, прайс-таблица «от … ₽», 4 этапа, 6 FAQ, JSON-LD `FAQPage`, title с ценой, сброс `session['breadcrumb_path']` в `app.py`) — описан в `ai_rules.md` → «Обновлённый эталон детальной страницы» и `PAGE_CREATION_GUIDE.md` → «НОВЫЙ ЭТАЛОН ДЕТАЛЬНОЙ СТРАНИЦЫ».
+
+**Полностью обновлены по эталону:**
+- `/services/remont-pristavok` — ремонт приставок PS4/PS3/PS5/Xbox
+- `/services/remont-naushnikov` — ремонт наушников и гарнитур
+- `/nastrojka-ecp` — настройка ЭЦП и Рутокенов
+- `/services/nastrojka-crypto-pro` — ЛК ФНС и CryptoPro (от 1 500 ₽)
+- `/services/nastrojka-printerov-etiketok` — принтеры этикеток WB/Ozon/YM (от 1 000 ₽)
+- `/services/sborka-pk-na-zakaz` — сборка ПК на заказ (от 2 500 ₽)
+- `/services/remont-noutbukov` — ремонт ноутбуков (от 450 ₽; мета и крошки обновлены в `app.py`)
+- Ранее: `/services/remont-smartfonov-detail`, `/services/remont-statsionarnyh-kompyuterov`
+
+**Очередь страниц в старом стиле:**
+1. `/services/chistka-ot-pyli-i-zamena-termo-pasty`
+2. `/services/diagnostika-systemnyh-blokov`
+3. `/services/prodazha-lazernyh-kartridzhey`
+4. `/services/prodazha_materinskikh_plat_i_videokart_asus`
+5. Проверка/усиление прайсом и JSON-LD: `/services/remont-televizorov`, `/services/remont-monoblokov-zheleznodorozhny`, `/services/remont-statsionarnyh-kompyuterov`, `/services/remont-smartfonov-detail`

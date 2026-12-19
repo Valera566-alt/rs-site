@@ -1,5 +1,39 @@
 # ПАМЯТКА: Создание страницы услуги (service.html)
 
+> **Обновление от 19.12.2026:** для детальных коммерческих страниц действует новый эталон — см. раздел «НОВЫЙ ЭТАЛОН ДЕТАЛЬНОЙ СТРАНИЦЫ» ниже. Эта памятка описывает generic-шаблон `service.html` и хаб-страницы.
+
+## НОВЫЙ ЭТАЛОН ДЕТАЛЬНОЙ СТРАНИЦЫ (с 19.12.2026)
+
+Эталонные шаблоны: `templates/nastrojka_printerov_etiketok.html`, `templates/sborka_pk_na_zakaz.html`, `templates/nastrojka_crypto_pro.html`, `templates/remont_pristavok.html`, `templates/remont_naushnikov.html`, `templates/nastrojka_ecp.html`.
+
+**Структура страницы:**
+
+1. **JSON-LD `FAQPage`** — в самом начале `{% block content %}`: `<script type="application/ld+json">` с `@type: FAQPage` и `mainEntity` ровно на те же 6 вопросов, что в HTML-блоке FAQ (тексты синхронны).
+2. **Шапка над белой рамкой:** иконка `height: 100px`, `H1` (`font-size: 30px`), подзаголовок (`font-size: 21px`, `max-width: 800px`, по центру). Иконка в шапке и картинка слева во вводном абзаце — **разные файлы**.
+3. **Белая карточка №1** (`background: var(--card-bg); padding: 40px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border: 1px solid var(--border);`):
+   - вводный абзац с картинкой `float: left` (`width: 200px; margin: 0 24px 12px 0`), цена «от N ₽» жирным зелёным `#1e8e3e`;
+   - песочный блок «Важно!» (`background: #fff3cd; padding: 16px; border-radius: 4px; border-left: 4px solid #ffc107; clear: both`);
+   - H2 `font-size: 22px; text-align: center` + список из 6 типовых проблем/задач;
+   - H2 + прайс-таблица `.price-table-wrap > .price-table` (4 колонки: Услуга | Примерная стоимость работы | Срок выполнения | кнопки «Записаться» + «Спросить у мастера» → `/voprosy-masteru`);
+   - сноска `font-size: 14px` под таблицей.
+4. **Белая карточка №2** (тот же стиль): H2 «Как проходит …» + 4 `step-item` с `style="background: #f5f7fa;"`, затем H2 «Частые вопросы …» + 6 `faq-item` с `style="background: #f5f7fa;"`.
+5. **Формат работы в текстах:** приём в мастерской (г. Балашиха, мкрн. Железнодорожный, ул. Новая, д. 8а, ТЦ «Корона», 1 этаж), без выезда на дом/в офисы; для ПО-услуг — также удалённо через RuDesktop (Рудеск).
+6. **Все размеры — строго целые `px`.**
+
+**В `app.py` для роута услуги обязательно:**
+
+```python
+page_data["title"] = "Название услуги в Железнодорожном (Балашиха) — от N ₽ | IT Сервис"
+page_data["tagline"] = "Развёрнутое описание с адресом, форматом работы и ценой."
+page_data["current_breadcrumb"] = "Название услуги"
+# Фиксированная цепочка крошек: Главная → Название услуги
+session['breadcrumb_path'] = ['/', '/services/<slug>']
+session.modified = True
+return render_template("<template>.html", **page_data)
+```
+
+---
+
 ## Структура страницы услуги (на примере remont-systemnyh-blokov)
 
 ---
