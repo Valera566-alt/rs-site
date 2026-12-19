@@ -303,7 +303,7 @@ def remont_monoblokov_zheleznodorozhny_page():
     """Страница ремонта моноблоков в Железнодорожном"""
     site_info = get_site_info()
     page_data = site_info.copy()
-    page_data["title"] = "Ремонт моноблоков в Железнодорожном — IT Сервис"
+    page_data["title"] = "Ремонт моноблоков в Железнодорожном (Балашиха) — сервис на ул. Новой 8а | IT Сервис"
     page_data["tagline"] = "Профессиональный ремонт моноблоков в мкр. Железнодорожный. Замена комплектующих, пайка материнских плат, восстановление после залития."
     page_data["current_breadcrumb"] = "Ремонт моноблоков в Железнодорожном"
     return render_template("remont_monoblokov_zheleznodorozhny.html", **page_data)
@@ -314,7 +314,7 @@ def remont_smartfonov_detail_page():
     """Страница ремонта смартфонов"""
     site_info = get_site_info()
     page_data = site_info.copy()
-    page_data["title"] = "Ремонт смартфонов и планшетов в Железнодорожном — IT Сервис"
+    page_data["title"] = "Ремонт смартфонов и планшетов в Железнодорожном (Балашиха) — цены и сроки на ул. Новой 8а | IT Сервис"
     page_data["tagline"] = "Профессиональный ремонт смартфонов и планшетов в мкр. Железнодорожный. Замена экранов, аккумуляторов, пайка материнских плат."
     page_data["current_breadcrumb"] = "Ремонт смартфонов и планшетов"
     return render_template("remont_smartfonov_detail.html", **page_data)
@@ -444,7 +444,8 @@ def service_page(slug: str):
 
     page_data = site_info.copy()
     page_data["title"] = f"{current_service['title']} в Железнодорожном — IT Сервис"
-    page_data["tagline"] = f"Профессиональный ремонт {current_service['seo_keyword']} в сервисном центре в Железнодорожном. Быстрая диагностика, честные цены и гарантия!"
+    # Если у услуги задан кастомный description — используем его вместо шаблонного tagline
+    page_data["tagline"] = current_service.get('description') or f"Профессиональный ремонт {current_service['seo_keyword']} в сервисном центре в Железнодорожном. Быстрая диагностика, честные цены и гарантия!"
     page_data["current_service"] = current_service
     page_data["current_breadcrumb"] = current_service['title']
 

@@ -204,7 +204,8 @@ def get_site_info():
 
         "services": [
             {"title": "Ремонт смартфонов и планшетов", "slug": "remont-smartfonov",
-             "seo_keyword": "ремонту смартфонов и планшетов", "icon": "smart1.webp"},
+             "seo_keyword": "ремонту смартфонов и планшетов", "icon": "smart1.webp",
+             "description": "Ремонт смартфонов и планшетов в Железнодорожном (Балашиха) на ул. Новая 8а, ТЦ «Корона». Диагностика 850 ₽ — 0 ₽ при ремонте. Выберите бренд или перейдите к ценам и срокам."},
             {"title": "Ремонт Xiaomi", "slug": "remont-xiaomi",
              "seo_keyword": "ремонту Xiaomi", "icon": "smart1.webp", "show_in_list": False},
             {"title": "Ремонт Redmi", "slug": "remont-redmi",
@@ -229,7 +230,8 @@ def get_site_info():
             {"title": "Ремонт мониторов и телевизоров", "slug": "remont-televizorov",
              "seo_keyword": "ремонту мониторов и телевизоров", "icon": "monitor1.webp"},
             {"title": "Ремонт ноутбуков", "slug": "remont-noutbukov", "seo_keyword": "ремонту ноутбуков", "icon": "laptop2.webp"},
-            {"title": "Ремонт системных блоков", "slug": "remont-systemnyh-blokov", "seo_keyword": "ремонту системных блоков", "icon": "systems_block.webp"},
+            {"title": "Ремонт системных блоков", "slug": "remont-systemnyh-blokov", "seo_keyword": "ремонту системных блоков", "icon": "systems_block.webp",
+             "description": "Ремонт системных блоков и стационарных компьютеров в Железнодорожном (Балашиха) на ул. Новая 8а, ТЦ «Корона». Диагностика 850 ₽ — 0 ₽ при ремонте."},
             {"title": "Ремонт компьютеров", "slug": "remont-kompyuterov", "seo_keyword": "ремонту компьютеров", "icon": "pc_rep.webp"},
             {"title": "Ремонт приставок Xbox и Sony PS ", "slug": "remont-pristavok",
              "seo_keyword": "ремонту игровых приставок Xbox и PS", "icon": "gamepad1.webp"},
@@ -251,7 +253,8 @@ def get_site_info():
             {"title": "Продажа лазерных картриджей",
              "slug": "prodazha-lazernyh-kartridzhej", "seo_keyword": "по продаже новых лазерных картриджей", "icon": "laser.webp"},
             {"title": "БУ компьютеры", "slug": "prodazha-i-skupka-bu-kompyuterov",
-             "seo_keyword": "по продаже, покупке и обслуживанию БУ компьютеров и комплектующих", "icon": "pc_restor.webp"},
+             "seo_keyword": "по продаже, покупке и обслуживанию БУ компьютеров и комплектующих", "icon": "pc_restor.webp",
+             "description": "Продажа, скупка и обслуживание проверенных Б/У компьютеров и системных блоков в Железнодорожном (Балашиха), ул. Новая 8а, ТЦ «Корона». Гарантия на технику."},
 
         ],
         "steps": [
