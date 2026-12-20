@@ -100,7 +100,7 @@
 
 ## Аналитика
 - **Google Analytics (gtag.js):** ID `G-PHETFPKE6X` — в `<head>` base.html
-- **Яндекс.Метрика:** ID `60302227` — в `<head>` base.html (clickmap, trackLinks, accurateTrackBounce, webvisor)
+- **Яндекс.Метрика:** ID `114363269` — в `<head>` base.html (clickmap, trackLinks, accurateTrackBounce, webvisor)
 - Оба счётчика работают на всех страницах автоматически через `base.html`
 
 ## Ключевые файлы проекта

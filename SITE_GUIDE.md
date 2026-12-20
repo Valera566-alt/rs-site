@@ -384,7 +384,7 @@ Slug из `services.py` → ищется в `services` → `service.html`. Бр�
 ```
 
 ### Яндекс.Метрика
-**ID:** `60302227`  
+**ID:** `114363269`  
 **Файл:** `templates/base.html` (в `<head>`, после Google-тега)  
 **Что собирает:** просмотры страниц, карта кликов, вебвизор (запись визитов), источники трафика, поиск по сайту
 
@@ -397,14 +397,14 @@ Slug из `services.py` → ищется в `services` → `service.html`. Бр�
    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
 
-   ym(60302227, "init", {
+   ym(114363269, "init", {
         clickmap:true,
         trackLinks:true,
         accurateTrackBounce:true,
         webvisor:true
    });
 </script>
-<noscript><div><img src="https://mc.yandex.ru/watch/60302227" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<noscript><div><img src="https://mc.yandex.ru/watch/114363269" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
 ```
 
@@ -416,7 +416,7 @@ Slug из `services.py` → ищется в `services` → `service.html`. Бр�
 
 **Как проверить:**
 - Google Analytics: открыть сайт → F12 → Console → ввести `gtag('config', 'G-PHETFPKE6X')`
-- Яндекс.Метрика: открыть сайт → F12 → Console → ввести `ym(60302227, 'init')`
+- Яндекс.Метрика: открыть сайт → F12 → Console → ввести `ym(114363269, 'init')`
 - Или установить расширение **Google Tag Assistant** для Chrome
 
 ---

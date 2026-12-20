@@ -12,6 +12,10 @@ app.secret_key = 'it150-secret-key-change-in-production'
 
 app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0
 
+# Ключ IndexNow (32 hex-символа) для мгновенной индексации в Яндексе.
+# Файл проверки доступен по адресу https://it150.ru/<INDEXNOW_KEY>.txt
+INDEXNOW_KEY = '9f8e7d6c5b4a39281706f5e4d3c2b1a0'
+
 
 
 @app.before_request
@@ -108,7 +112,7 @@ BREADCRUMB_MAP = {
 @app.before_request
 def track_breadcrumb_path():
     """Отслеживает путь пользователя для хлебных крошек"""
-    if request.path in ['/robots.txt', '/sitemap.xml', '/favicon.png', '/yandex_093274bd8c7e1538.html', '/google969b44c74adecf16.html']:
+    if request.path in ['/robots.txt', '/sitemap.xml', '/favicon.png', '/yandex_093274bd8c7e1538.html', '/google969b44c74adecf16.html', f'/{INDEXNOW_KEY}.txt']:
         return
     
     # Сбрасываем историю при переходе на главную
@@ -133,6 +137,18 @@ def track_breadcrumb_path():
     if len(session['breadcrumb_path']) > 10:
         session['breadcrumb_path'] = session['breadcrumb_path'][-10:]
         session.modified = True
+
+@app.before_request
+def redirect_trailing_slash():
+    """301-редирект с trailing slash на канонический URL без слэша на конце.
+    Сохраняет query string (?...). Исключение — корень '/'."""
+    if request.path != '/' and request.path.endswith('/'):
+        clean_path = request.path.rstrip('/') or '/'
+        clean_url = clean_path
+        if request.query_string:
+            clean_url += '?' + request.query_string.decode('utf-8')
+        return redirect(clean_url, code=301)
+
 
 @app.context_processor
 def inject_breadcrumbs():
@@ -548,18 +564,21 @@ def robots_txt():
         "User-agent: Yandex\n"
         "Disallow: /submit-callback\n"
         "Disallow: /voprosy-masteru/send\n"
+        "Disallow: /search\n"
         "Allow: /static/\n"
         "Sitemap: https://it150.ru/sitemap.xml\n"
         "\n"
         "User-agent: Googlebot\n"
         "Disallow: /submit-callback\n"
         "Disallow: /voprosy-masteru/send\n"
+        "Disallow: /search\n"
         "Allow: /static/\n"
         "Sitemap: https://it150.ru/sitemap.xml\n"
         "\n"
         "User-agent: *\n"
         "Disallow: /submit-callback\n"
         "Disallow: /voprosy-masteru/send\n"
+        "Disallow: /search\n"
         "Sitemap: https://it150.ru/sitemap.xml"
     )
 
@@ -638,6 +657,16 @@ def yandex_verification():
 def google_verification():
     # Отдаем роботу именно ту строчку, которую он ожидает увидеть внутри файла
     return "google-site-verification: google969b44c74adecf16.html"
+
+
+@app.route(f"/{INDEXNOW_KEY}.txt")
+def indexnow_key_file():
+    """Файл подтверждения ключа IndexNow для Яндекса.
+    Должен отдавать ровно ключ текстом, Content-Type: text/plain."""
+    from flask import make_response
+    response = make_response(INDEXNOW_KEY)
+    response.headers["Content-Type"] = "text/plain; charset=utf-8"
+    return response
 
 @app.route("/contacts")
 def contacts_page():
