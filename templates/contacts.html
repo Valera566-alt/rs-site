@@ -2,33 +2,166 @@
 
 {% block content %}
 
-    <section class="section">
-        <h1 class="section-title" style="font-size: 26px; margin-top: 40px;">Сервисный центр в Железнодорожном (Балашиха) на ул. Новая 8а</h1>
+    <!-- Микроразметка @graph: ComputerStore + FAQPage -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "ComputerStore",
+          "@id": "https://it150.ru/contacts#store",
+          "name": "IT Сервис",
+          "url": "https://it150.ru/contacts",
+          "telephone": "+7 (903) 103-61-04",
+          "email": "pc-centr@mail.ru",
+          "priceRange": "₽₽",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "ул. Новая, д. 8а, ТЦ «Корона», 1 этаж",
+            "addressLocality": "Балашиха",
+            "addressRegion": "Московская область",
+            "postalCode": "143980",
+            "addressCountry": "RU"
+          },
+          "openingHoursSpecification": [
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+              "opens": "09:00",
+              "closes": "20:00"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://it150.ru/contacts#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Нужно ли заранее записываться перед приездом в мастерскую?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Предварительная запись не обязательна: вы можете привезти технику в любой день с 09:00 до 20:00 по адресу ул. Новая, д. 8а (ТЦ «Корона», 1 этаж). Если хотите уточнить наличие редкой детали или загруженность мастера, позвоните по телефону +7 (903) 103-61-04."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Сколько стоит диагностика при сдаче техники в мастерскую?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Аппаратная диагностика стоит 850 ₽, при согласии на ремонт — 0 ₽ (сумма полностью вычитается из стоимости работ). Среднее время диагностики — от 1 до 3 часов в день обращения или на следующий день."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Выезжает ли мастер на дом по Балашихе и Железнодорожному?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Нет, диагностика и ремонт аппаратной части проводятся строго в стационарной мастерской на ул. Новой 8а, где есть лабораторное оборудование, паяльные станции и тестовые стенды. Удалённое подключение через RuDesktop (Рудеск) доступно для настройки ЭЦП, ЛК ФНС и принтеров этикеток."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Как быстро добраться до вас из Ольгино, Кучино, Саввино и Павлино?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Мастерская находится в 5 минутах пешком от ж/д станции Железнодорожная (МЦД-4) и остановок общественного транспорта на Носовихинском шоссе и ул. Пролетарской — из соседних микрорайонов дорога занимает 10–15 минут без пересадок."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
 
-        <div class="faq" style="margin-bottom: 40px;">
-            <div class="faq-item">
-                <h3>📍 Адрес сервиса</h3>
-                <p>г. Балашиха, микрорайон Железнодорожный, улица Новая, дом 8а, ТЦ "Корона", 1 этаж.<br>5 мин. пешком от ж/д ст. Железнодорожная.</p>
-            </div>
-            <div class="faq-item">
-                <h3>📞 Консультации</h3>
-                <p>Телефон: <strong>{{ phone }}</strong><br>Email: <a href="mailto:{{ email }}">{{ email }}</a></p>
-            </div>
-            <div class="faq-item">
-                <h3>⏰ График работы</h3>
-                <p>{{ hours }}</p>
-            </div>
-        </div>
+    <!-- Шапка страницы: иконка, заголовок и подзаголовок над белой рамкой карточки -->
+    <section class="section" style="text-align: center; padding: 20px 16px;">
+        <span style="font-size: 64px; display: block; margin-bottom: 16px;">
+            <img src="{{ url_for('static', filename='img/logo13.webp') }}" alt="Контакты сервисного центра IT Сервис" style="height: 100px; width: auto; display: block; margin: 0 auto 12px auto;">
+        </span>
 
-        <div class="map-container">
-            <iframe src="https://yandex.ru/map-widget/v1/?z=12&ol=biz&oid=1027878357"
-                    width="100%"
-                    height="400"
-                    style="border: 0;"
-                    allowfullscreen>
-            </iframe>
+        <h1 style="font-size: 30px; margin-bottom: 24px; color: #222;">Контакты сервисного центра в Железнодорожном (Балашиха) на ул. Новая 8а</h1>
+
+        <p style="font-size: 21px; max-width: 800px; margin: 0 auto; color: #555; line-height: 1.6;">
+            Принимаем компьютеры, ноутбуки, смартфоны, моноблоки, телевизоры, приставки и принтеры в собственной стационарной мастерской в ТЦ «Корона» (1 этаж) ежедневно с 09:00 до 20:00 без выходных.
+        </p>
+    </section>
+
+    <!-- Единая белая карточка: контакты, важная информация, схема проезда и карта -->
+    <section class="section" id="seo-text">
+        <div style="background: var(--card-bg); padding: 40px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border: 1px solid var(--border);">
+
+            <!-- 3 карточки ключевой контактной информации -->
+            <div style="display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 260px; background: #f5f7fa; padding: 24px; border-radius: 8px;">
+                    <h3 style="font-size: 18px; margin-bottom: 12px; color: #222;">📍 Адрес мастерской</h3>
+                    <p style="line-height: 1.6; color: #555; margin: 0;">г. Балашиха, мкрн. Железнодорожный, ул. Новая, д. 8а, ТЦ «Корона», 1 этаж (5 минут пешком от ж/д станции Железнодорожная, рядом с Носовихинским шоссе).</p>
+                </div>
+                <div style="flex: 1; min-width: 260px; background: #f5f7fa; padding: 24px; border-radius: 8px;">
+                    <h3 style="font-size: 18px; margin-bottom: 12px; color: #222;">📞 Телефон и почта</h3>
+                    <p style="line-height: 1.8; color: #555; margin: 0;">Телефон: <a href="tel:+79031036104" style="color: var(--primary); font-weight: 600; text-decoration: none;"><strong>{{ phone }}</strong></a><br>Электронная почта: <a href="mailto:{{ email }}" style="color: var(--primary);">{{ email }}</a><br>Онлайн-консультация — в разделе <a href="/voprosy-masteru" style="color: var(--primary);">«Вопросы мастеру»</a>.</p>
+                </div>
+                <div style="flex: 1; min-width: 260px; background: #f5f7fa; padding: 24px; border-radius: 8px;">
+                    <h3 style="font-size: 18px; margin-bottom: 12px; color: #222;">⏰ График работы</h3>
+                    <p style="line-height: 1.6; color: #555; margin: 0;">{{ hours }} (ежедневно с 09:00 до 20:00, без перерывов и выходных — удобно завезти технику до или после работы).</p>
+                </div>
+            </div>
+
+            <p style="line-height: 1.6; color: #555; background: #fff3cd; padding: 16px; border-radius: 4px; border-left: 4px solid #ffc107; margin-bottom: 16px;"><strong>Важно:</strong> приём техники на диагностику и ремонт ведётся строго в нашей стационарной мастерской по адресу ул. Новая, д. 8а, ТЦ «Корона», 1 этаж. Мы не выезжаем на дом по ремонту железа и никогда не увозим вашу технику в Москву — вся диагностика и пайка выполняются на месте. Удалённое подключение через RuDesktop (Рудеск) доступно для настройки ЭЦП, ЛК ФНС и принтеров этикеток.</p>
+
+            <h2 style="font-size: 22px; margin: 32px 0 16px; color: #222; text-align: center;">Как добраться до сервисного центра на ул. Новая 8а</h2>
+            <ul style="line-height: 1.8; color: #555; margin-left: 24px; margin-bottom: 16px; padding-left: 16px;">
+                <li style="margin-bottom: 16px;"><strong>Пешком от ж/д станции Железнодорожная</strong> (МЦД-4 / Горьковское направление): выход в сторону ул. Пролетарской и Носовихинского шоссе, далее 5 минут пешком вдоль ул. Пролетарской до пересечения с ул. Новой, д. 8а — вход в ТЦ «Корона», 1 этаж.</li>
+                <li style="margin-bottom: 16px;"><strong>На автобусе или маршрутном такси:</strong> до остановки «Станция Железнодорожная» или «Улица Новая» со стороны Носовихинского шоссе (удобно добираться без пересадок из микрорайонов Ольгино, Кучино, Саввино, Павлино, Керамик, Северное и Южное Кучино, а также из Реутова и Новокосино).</li>
+                <li style="margin-bottom: 16px;"><strong>На личном автомобиле:</strong> съезд с Носовихинского шоссе на ул. Новую или ул. Пролетарскую к зданию ТЦ «Корона» (ул. Новая, д. 8а), рядом доступна городская парковка вдоль улицы и у торгового центра.</li>
+                <li style="margin-bottom: 16px;"><strong>Ориентир внутри здания:</strong> главный вход в ТЦ «Корона» (ул. Новая, 8а), 1 этаж — мастерская «IT Сервис» (Цифровой сервис).</li>
+            </ul>
+
+            <div class="map-container" style="margin-top: 24px;">
+                <iframe src="https://yandex.ru/map-widget/v1/?z=16&ol=biz&oid=1027878357"
+                        width="100%"
+                        height="400"
+                        style="border: 0; border-radius: 8px;"
+                        allowfullscreen>
+                </iframe>
+            </div>
+
+            <h2 style="font-size: 22px; margin: 32px 0 16px; color: #222; text-align: center;">Основные направления сервисного центра на ул. Новая 8а</h2>
+            <ul style="line-height: 1.8; color: #555; margin-left: 24px; margin-bottom: 16px; padding-left: 16px; columns: 2; column-gap: 32px;">
+                <li style="margin-bottom: 8px;"><a href="/services/remont-noutbukov" style="color: var(--primary);">Ремонт ноутбуков</a></li>
+                <li style="margin-bottom: 8px;"><a href="/services/remont-statsionarnyh-kompyuterov" style="color: var(--primary);">Ремонт системных блоков</a></li>
+                <li style="margin-bottom: 8px;"><a href="/services/remont-monoblokov-zheleznodorozhny" style="color: var(--primary);">Ремонт моноблоков и iMac</a></li>
+                <li style="margin-bottom: 8px;"><a href="/services/remont-smartfonov-detail" style="color: var(--primary);">Ремонт смартфонов и планшетов</a></li>
+                <li style="margin-bottom: 8px;"><a href="/services/remont-televizorov" style="color: var(--primary);">Ремонт телевизоров и мониторов</a></li>
+                <li style="margin-bottom: 8px;"><a href="/services/remont-pristavok" style="color: var(--primary);">Ремонт игровых приставок</a></li>
+                <li style="margin-bottom: 8px;"><a href="/services/remont-naushnikov" style="color: var(--primary);">Ремонт наушников и гарнитур</a></li>
+                <li style="margin-bottom: 8px;"><a href="/services/sborka-pk-na-zakaz" style="color: var(--primary);">Сборка ПК на заказ</a></li>
+                <li style="margin-bottom: 8px;"><a href="/nastrojka-ecp" style="color: var(--primary);">Настройка ЭЦП и Рутокенов</a></li>
+                <li style="margin-bottom: 8px;"><a href="/services/nastrojka-crypto-pro" style="color: var(--primary);">Настройка ЛК ФНС и CryptoPro</a></li>
+                <li style="margin-bottom: 8px;"><a href="/services/nastrojka-printerov-etiketok" style="color: var(--primary);">Настройка принтеров этикеток</a></li>
+                <li style="margin-bottom: 8px;"><a href="/services/prodazha-i-skupka-bu-kompyuterov" style="color: var(--primary);">Продажа и скупка Б/У ПК</a></li>
+            </ul>
+
+            <h2 style="font-size: 22px; margin: 32px 0 16px; color: #222; text-align: center;">Частые вопросы о работе сервисного центра</h2>
+            <div class="faq">
+                <div class="faq-item" style="background: #f5f7fa;">
+                    <h3>Нужно ли заранее записываться перед приездом в мастерскую?</h3>
+                    <p>Предварительная запись не обязательна: вы можете привезти технику в любой день с 09:00 до 20:00 по адресу ул. Новая, д. 8а (ТЦ «Корона», 1 этаж). Если хотите уточнить наличие редкой детали или загруженность мастера, позвоните по телефону +7 (903) 103-61-04.</p>
+                </div>
+                <div class="faq-item" style="background: #f5f7fa;">
+                    <h3>Сколько стоит диагностика при сдаче техники в мастерскую?</h3>
+                    <p>Аппаратная диагностика стоит 850 ₽, при согласии на ремонт — 0 ₽ (сумма полностью вычитается из стоимости работ). Среднее время диагностики — от 1 до 3 часов в день обращения или на следующий день.</p>
+                </div>
+                <div class="faq-item" style="background: #f5f7fa;">
+                    <h3>Выезжает ли мастер на дом по Балашихе и Железнодорожному?</h3>
+                    <p>Нет, диагностика и ремонт аппаратной части проводятся строго в стационарной мастерской на ул. Новой 8а, где есть лабораторное оборудование, паяльные станции и тестовые стенды. Удалённое подключение через RuDesktop (Рудеск) доступно для настройки ЭЦП, ЛК ФНС и принтеров этикеток.</p>
+                </div>
+                <div class="faq-item" style="background: #f5f7fa;">
+                    <h3>Как быстро добраться до вас из Ольгино, Кучино, Саввино и Павлино?</h3>
+                    <p>Мастерская находится в 5 минутах пешком от ж/д станции Железнодорожная (МЦД-4) и остановок общественного транспорта на Носовихинском шоссе и ул. Пролетарской — из соседних микрорайонов дорога занимает 10–15 минут без пересадок.</p>
+                </div>
+            </div>
         </div>
     </section>
-</div>
 
 {% endblock %}

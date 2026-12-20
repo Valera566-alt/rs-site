@@ -2000,7 +2000,7 @@
             {% for item in faq %}
             <div class="faq-item">
                 <h3>{{ item.q }}</h3>
-                <p>{{ item.a }}</p>
+                <p>{{ item.a|safe }}</p>
             </div>
             {% endfor %}
         </div>
@@ -2009,33 +2009,34 @@
 
     <!-- Перелинковка со страниц диагностики на соответствующие услуги ремонта -->
     {% if current_direction.slug == 'diagnostika-kompyuterov' %}
-    <section class="section" style="padding: 0 16px 32px;">
-        <div style="max-width: 1200px; margin: 0 auto; text-align: center;">
-            <a href="/services/remont-statsionarnyh-kompyuterov" class="btn-call-to-action">Перейти к ценам и условиям ремонта →</a>
+    <section class="section" style="padding: 0 16px;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px; margin: 60px auto 0; max-width: 100%; box-sizing: border-box;">
+            <a href="/services/diagnostika-systemnyh-blokov" class="btn-nav-link">Диагностика системных блоков →</a>
+            <a href="/services/remont-statsionarnyh-kompyuterov" class="btn-nav-link">Ремонт компьютеров и системных блоков →</a>
         </div>
     </section>
     {% elif current_direction.slug == 'diagnostika-monoblokov' %}
-    <section class="section" style="padding: 0 16px 32px;">
-        <div style="max-width: 1200px; margin: 0 auto; text-align: center;">
-            <a href="/services/remont-monoblokov-zheleznodorozhny" class="btn-call-to-action">Перейти к ценам и условиям ремонта →</a>
+    <section class="section" style="padding: 0 16px;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px; margin: 60px auto 0; max-width: 100%; box-sizing: border-box;">
+            <a href="/services/remont-monoblokov-zheleznodorozhny" class="btn-nav-link">Ремонт и диагностика моноблоков →</a>
         </div>
     </section>
     {% elif current_direction.slug == 'diagnostika-smartfonov' %}
-    <section class="section" style="padding: 0 16px 32px;">
-        <div style="max-width: 1200px; margin: 0 auto; text-align: center;">
-            <a href="/services/remont-smartfonov-detail" class="btn-call-to-action">Перейти к ценам и условиям ремонта →</a>
+    <section class="section" style="padding: 0 16px;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px; margin: 60px auto 0; max-width: 100%; box-sizing: border-box;">
+            <a href="/services/remont-smartfonov-detail" class="btn-nav-link">Ремонт и диагностика смартфонов →</a>
         </div>
     </section>
     {% elif current_direction.slug == 'diagnostika-monitorov-i-televizorov' %}
-    <section class="section" style="padding: 0 16px 32px;">
-        <div style="max-width: 1200px; margin: 0 auto; text-align: center;">
-            <a href="/services/remont-televizorov" class="btn-call-to-action">Перейти к ценам и условиям ремонта →</a>
+    <section class="section" style="padding: 0 16px;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px; margin: 60px auto 0; max-width: 100%; box-sizing: border-box;">
+            <a href="/services/remont-televizorov" class="btn-nav-link">Ремонт и диагностика телевизоров и мониторов →</a>
         </div>
     </section>
     {% elif current_direction.slug == 'diagnostika-naushnikov-i-garitur' %}
-    <section class="section" style="padding: 0 16px 32px;">
-        <div style="max-width: 1200px; margin: 0 auto; text-align: center;">
-            <a href="/services/remont-naushnikov" class="btn-call-to-action">Перейти к ценам и условиям ремонта →</a>
+    <section class="section" style="padding: 0 16px;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px; margin: 60px auto 0; max-width: 100%; box-sizing: border-box;">
+            <a href="/services/remont-naushnikov" class="btn-nav-link">Ремонт и диагностика наушников и гарнитур →</a>
         </div>
     </section>
     {% endif %}

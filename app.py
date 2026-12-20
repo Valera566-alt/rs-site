@@ -89,6 +89,7 @@ BREADCRUMB_MAP = {
     '/services/remont-televizorov': 'Ремонт мониторов и телевизоров',
     '/services/remont-noutbukov': 'Ремонт ноутбуков',
     '/services/remont-systemnyh-blokov': 'Ремонт системных блоков',
+    '/services/diagnostika-systemnyh-blokov': 'Диагностика системных блоков',
     '/services/remont-statsionarnyh-kompyuterov': 'Ремонт стационарных компьютеров',
     '/services/remont-kompyuterov': 'Ремонт компьютеров',
     '/services/remont-pristavok': 'Ремонт приставок',
@@ -100,7 +101,7 @@ BREADCRUMB_MAP = {
     '/services/prodazha_materinskikh_plat_i_videokart_asus': 'Продажа видеокарт ASUS',
     '/services/chistka-ot-pyli-i-zamena-termo-pasty': 'Чистка от пыли и замена термопасты',
     '/services/prodazha-lazernyh-kartridzhey': 'Продажа лазерных картриджей',
-    '/services/prodazha-i-skupka-bu-kompyuterov': 'БУ компьютеры',
+    '/services/prodazha-i-skupka-bu-kompyuterov': 'Продажа и скупка Б/У ПК',
     '/unlock-smartphones': 'Разблокировка смартфонов',
     '/contacts': 'Контакты',
     '/privacy': 'Политика конфиденциальности',
@@ -206,9 +207,12 @@ def chistka_ot_pyli_i_zamena_termo_pasty_page():
     """Страница чистки от пыли и замены термопасты"""
     site_info = get_site_info()
     page_data = site_info.copy()
-    page_data["title"] = "Чистка от пыли и замена термопасты в Железнодорожном — IT Сервис"
-    page_data["tagline"] = "Профессиональная чистка компьютеров и ноутбуков от пыли в мкр. Железнодорожный. Замена термопасты, профилактика перегрева, продление срока службы."
+    page_data["title"] = "Чистка ноутбуков и компьютеров от пыли и замена термопасты в Железнодорожном (Балашиха) — от 2 500 ₽ | IT Сервис"
+    page_data["tagline"] = "Профессиональная чистка ноутбуков, системных блоков, моноблоков и видеокарт от пыли с заменой термопасты и термопрокладок в Железнодорожном (Балашиха) на ул. Новая 8а, ТЦ «Корона». Замер температур до и после, гарантия на работы."
     page_data["current_breadcrumb"] = "Чистка от пыли и замена термопасты"
+    # Фиксированная цепочка крошек: Главная → Чистка от пыли и замена термопасты
+    session['breadcrumb_path'] = ['/', '/services/chistka-ot-pyli-i-zamena-termo-pasty']
+    session.modified = True
     return render_template("chistka_ot_pyli_i_zamena_termo_pasty.html", **page_data)
 
 
@@ -298,9 +302,12 @@ def diagnostika_systemnyh_blokov_page():
     """Страница диагностики системных блоков"""
     site_info = get_site_info()
     page_data = site_info.copy()
-    page_data["title"] = "Диагностика системных блоков в Железнодорожном — IT Сервис"
-    page_data["tagline"] = "Профессиональная диагностика системных блоков в мкр. Железнодорожный. Аппаратная и программная проверка ПК, точная смета ремонта."
+    page_data["title"] = "Диагностика системных блоков в Железнодорожном (Балашиха) — 850 ₽ (0 ₽ при ремонте) | IT Сервис"
+    page_data["tagline"] = "Аппаратная диагностика системных блоков (ПК) и проверка Б/У компьютеров перед покупкой в Железнодорожном (Балашиха) на ул. Новая 8а, ТЦ «Корона». Тестирование БП, видеокарты, материнской платы, ОЗУ и SSD. При ремонте — 0 ₽."
     page_data["current_breadcrumb"] = "Диагностика системных блоков"
+    # Фиксированная цепочка крошек: Главная → Диагностика системных блоков
+    session['breadcrumb_path'] = ['/', '/services/diagnostika-systemnyh-blokov']
+    session.modified = True
     return render_template("diagnostika_systemnyh_blokov.html", **page_data)
 
 
@@ -447,6 +454,20 @@ def direction_page(slug: str):
         page_data["services"] = site_info.get("services", [])
 
     return render_template("direction.html", **page_data)
+
+
+@app.route("/services/prodazha-i-skupka-bu-kompyuterov")
+def prodazha_i_skupka_bu_kompyuterov_page():
+    """Страница продажи и скупки Б/У компьютеров"""
+    site_info = get_site_info()
+    page_data = site_info.copy()
+    page_data["title"] = "Продажа и скупка Б/У компьютеров и ноутбуков в Железнодорожном (Балашиха) — ул. Новая 8а | IT Сервис"
+    page_data["tagline"] = "Скупка и продажа проверенных Б/У компьютеров, системных блоков, ноутбуков и комплектующих в Железнодорожном (Балашиха) на ул. Новая 8а, ТЦ «Корона». Оценка при вас после осмотра, гарантия на Б/У технику от 14 дней до 3 месяцев."
+    page_data["current_breadcrumb"] = "Продажа и скупка Б/У ПК"
+    # Фиксированная цепочка крошек: Главная → Продажа и скупка Б/У ПК
+    session['breadcrumb_path'] = ['/', '/services/prodazha-i-skupka-bu-kompyuterov']
+    session.modified = True
+    return render_template("prodazha_i_skupka_bu_kompyuterov.html", **page_data)
 
 
 @app.route("/services/<slug>")
@@ -675,10 +696,13 @@ def contacts_page():
     page_data = site_info.copy()
 
     # Формируем строго локальные SEO-метатеги под Яндекс и Google
-    page_data["title"] = "Контакты сервисного центра в Железнодорожном — ул. Новая 8а"
+    page_data["title"] = "Контакты сервисного центра IT Сервис в Железнодорожном (Балашиха) — ул. Новая 8а, ТЦ «Корона»"
     page_data[
-        "tagline"] = f"Адрес: {site_info.get('address', '')} (ТЦ 'Корона'). Телефон: {site_info.get('phone', '')}. График работы: {site_info.get('hours', '')}. Схема проезда и контакты."
+        "tagline"] = "Адрес, телефон и схема проезда в сервисный центр IT Сервис: г. Балашиха, мкрн. Железнодорожный, ул. Новая, д. 8а, ТЦ «Корона», 1 этаж (5 минут от ж/д ст. Железнодорожная). Работаем ежедневно с 09:00 до 20:00 без выходных."
     page_data["current_breadcrumb"] = "Контакты"
+    # Фиксированная цепочка крошек: Главная → Контакты
+    session['breadcrumb_path'] = ['/', '/contacts']
+    session.modified = True
 
     return render_template("contacts.html", **page_data)
 
@@ -910,6 +934,12 @@ def search_page():
         add_result('Страница', 'Разблокировка смартфонов', '/unlock-smartphones',
                    'Профессиональная разблокировка смартфонов и планшетов в мкр. Железнодорожный')
 
+    # Ищем на странице диагностики системных блоков
+    sysblock_diag_search = "диагностика системного блока системных блоков проверка бу пк перед покупкой авито тестирование видеокарты блока питания материнской платы".lower()
+    if query in sysblock_diag_search:
+        add_result('Услуга', 'Диагностика системных блоков', '/services/diagnostika-systemnyh-blokov',
+                   'Аппаратная диагностика ПК и проверка Б/У компьютеров в Железнодорожном')
+
     # Ищем на странице диагностики компьютеров
     pc_diag_search = "диагностика компьютеров системных блоков проверка блока питания материнской платы оперативной памяти hdd ssd видеокарта bsod синий экран перегрев зависание железнодорочный балашиха".lower()
     if query in pc_diag_search:
@@ -927,6 +957,12 @@ def search_page():
     if query in pc_repair_search:
         add_result('Услуга', 'Ремонт компьютеров', '/services/remont-kompyuterov',
                    'Профессиональный ремонт компьютеров и системных блоков в Железнодорожном')
+
+    # Ищем на странице продажи и скупки Б/У компьютеров
+    bu_pc_search = "скупка бу компьютеров продажа системных блоков ноутбуков видеокарт мониторов оценка выкуп трейд-ин железнодорожный балашиха".lower()
+    if query in bu_pc_search:
+        add_result('Услуга', 'Продажа и скупка Б/У ПК', '/services/prodazha-i-skupka-bu-kompyuterov',
+                   'Скупка и продажа проверенных Б/У компьютеров и комплектующих в Железнодорожном')
 
     # Ищем на странице диагностики мониторов и телевизоров
     monitor_search = "диагностика мониторов телевизоров жк led oled проверка блока питания инвертор подсветки матрица материнская плата нет изображения полосы помехи балашиха железнодорочный".lower()

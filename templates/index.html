@@ -52,7 +52,7 @@
           "name": {{ item.q|tojson }},
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": {{ item.a|tojson }}
+            "text": {{ item.a|striptags|tojson }}
           }
         }{% if not loop.last %},{% endif %}
         {% endfor %}
@@ -154,9 +154,22 @@
             {% for item in faq %}
             <div class="faq-item">
                 <h3>{{ item.q }}</h3>
-                <p>{{ item.a }}</p>
+                <p>{{ item.a|safe }}</p>
             </div>
             {% endfor %}
+        </div>
+    </section>
+
+    <!-- SEO-текстовый блок о сервисном центре с перелинковкой -->
+    <section class="section" id="about-center" style="margin-top: 32px;">
+        <div style="background: var(--card-bg); padding: 40px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border: 1px solid var(--border);">
+            <h2 style="font-size: 22px; margin: 0 0 16px; color: #222; text-align: center;">О сервисном центре IT Сервис в Железнодорожном</h2>
+            <p style="line-height: 1.6; color: #555; margin-bottom: 16px; text-indent: 24px;">
+                Сервисный центр IT Сервис работает в Железнодорожном (Балашиха) на ул. Новая, д. 8а (ТЦ «Корона», 1 этаж) с 2014 года. Помимо ремонта компьютеров и смартфонов, в мастерской выполняем <a href="/services/remont-monoblokov-zheleznodorozhny">ремонт моноблоков</a>, <a href="/services/remont-pristavok">ремонт игровых приставок Xbox и Sony PlayStation</a>, <a href="/services/remont-naushnikov">ремонт наушников и гарнитур</a>, профессиональную <a href="/services/sborka-pk-na-zakaz">сборку ПК на заказ</a> и <a href="/services/prodazha-lazernyh-kartridzhey">продажу лазерных картриджей</a> для офисной техники.
+            </p>
+            <p style="line-height: 1.6; color: #555; margin-bottom: 0; text-indent: 24px;">
+                Для организаций и частных клиентов доступен полный комплекс услуг: <a href="/directions/kopirovalnye-uslugi-i-pechat">копировальные услуги и распечатка документов</a>, настройка электронной подписи и рабочих мест под маркетплейсы. Диагностика — 850 ₽, при ремонте у нас — 0 ₽. График работы: ежедневно с 09:00 до 20:00.
+            </p>
         </div>
     </section>
 
