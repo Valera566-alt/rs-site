@@ -3,10 +3,68 @@
 
 {% block content %}
 
+    <!-- Микроразметка FAQPage для 6 вопросов блока FAQ -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Почему у вас в каталоге только видеокарты ASUS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Потому что мы продаём только то, что уверены рекомендовать. По нашему опыту ASUS — самые надёжные видеокарты на рынке: усиленная компонентная база, качественное охлаждение Axial-tech и минимальный процент возвратов в сервис. Сосредоточившись на одном бренде, мы досконально знаем каждую линейку — DUAL, PRIME, TUF Gaming — и честно расскажем о плюсах и ограничениях конкретной модели."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Какую видеокарту выбрать под мой монитор?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Простое правило: Full HD (1080p) — карты уровня RTX 4060, RTX 5050 или RTX 5060; 2K (1440p) — RTX 5060 Ti 16 ГБ, Radeon RX 9070/9070 XT или RTX 5070; 4K и мониторы 240+ Гц — RTX 5070 Ti и RTX 5080. Если сомневаетесь — позвоните или напишите список ваших игр: подберём вариант без переплаты."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Даёте ли вы гарантию и чек?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Каждая карта продаётся с чеком и гарантийным талоном от 12 месяцев. Гарантия покрывает заводские дефекты и неисправности, возникшие не по вине покупателя. Перед выдачей карта проходит стресс-тест, а в случае гарантийного случая вы приносите её в наш сервисный центр в Железнодорожном — без переписки с «площадками» и ожидания курьеров."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Проверите ли вы, что карта встанет в мой корпус и потянет её блок питания?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да, это входит в бесплатную консультацию. Принесите размеры корпуса и характеристику блока питания (или назовите модель ПК) — мы сверим длину, толщину и слоты карты, требуемую мощность и разъёмы питания. При сомнениях проверим совместимость и мощность БП. Если БП не тянет — подскажем подходящую замену и поможем с установкой."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Сколько видеопамяти нужно в 2026 году?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Для киберспортивных дисциплин в Full HD достаточно 8 ГБ. Для RP-серверов GTA Online (Majestic, GTA5RP), мод-паков Minecraft и тяжёлых шутеров с большими картами (Escape from Tarkov, Rust) лучше 12–16 ГБ — нехватка VRAM проявляется пропадающими текстурами и фризами, которые не лечатся апскейлерами. Для 2K на максимальных настройках и работы с 3D/нейросетями — 16 ГБ."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли сначала проконсультироваться, а покупать потом?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Конечно. Приезжайте на ул. Новая, д. 8а (ТЦ «Корона») или звоните по +7 (903) 103-61-04 — покажем карты вживую, ответим на вопросы по совместимости и поможем сравнить 2–3 модели под ваш бюджет. Никаких обязательств: решение вы принимаете сами и тогда, когда вам удобно."
+          }
+        }
+      ]
+    }
+    </script>
+
     <!-- Блок 1: Hero -->
     <section class="section" style="text-align: center; padding: 20px 16px;">
         <span style="font-size: 64px; display: block; margin-bottom: 16px;">
-            <img src="{{ url_for('static', filename='img/pc_videocard.webp') }}" alt="Продажа видеокарт ASUS в Железнодорожном" style="height: 80px; width: auto; display: block; margin: 0 auto 12px auto;">
+            <img src="{{ url_for('static', filename='img/pc_videocard.webp') }}" alt="Продажа видеокарт ASUS в Железнодорожном" style="height: 100px; width: auto; display: block; margin: 0 auto 12px auto;">
         </span>
 
         <h1 style="font-size: 30px; margin-bottom: 24px; color: #222;">Продажа видеокарт ASUS в Железнодорожном</h1>
@@ -21,7 +79,7 @@
     <section class="section" id="seo-text">
         <div style="background: var(--card-bg); padding: 40px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border: 1px solid var(--border);">
             <h2 class="section-title" style="margin-bottom: 16px; text-align: center;">ПРОДАЖА ВИДЕОКАРТ ASUS В МКРН. ЖЕЛЕЗНОДОРОЖНЫЙ (БАЛАШИХА)</h2>
-            <img src="{{ url_for('static', filename='img/pc_videocard.webp') }}" alt="Продажа видеокарт ASUS в Железнодорожном" style="width: 200px; height: auto; float: left; margin-right: 24px; margin-bottom: 12px; border-radius: 8px;">
+            <img src="{{ url_for('static', filename='img/pc_restor.webp') }}" alt="Продажа видеокарт ASUS в Железнодорожном" style="width: 200px; height: auto; float: left; margin: 0 24px 12px 0; border-radius: 8px;">
             <p style="line-height: 1.6; color: #555; margin-bottom: 16px; text-indent: 24px;">
                 Ищете видеокарту, которая не подведёт ни через год, ни через пять? Мы продаём только видеокарты ASUS — и это осознанный выбор, а не маркетинг. ASUS — бренд №1 по качеству: усиленная компонентная база, продуманные системы охлаждения (Axial‑tech, испарительные камеры, металлические кожухи в линейках TUF и PRIME) и статистика сервисных центров, где карты ASUS стабильно занимают последние места по числу возвратов. По нашему опыту именно ASUS — самые надёжные видеокарты в мире, и именно поэтому в нашем каталоге нет других брендов: мы не готовы продавать то, что не уверены рекомендовать.
             </p>
@@ -31,6 +89,9 @@
             <p style="line-height: 1.6; color: #555; margin-bottom: 16px; text-indent: 24px;">
                 В этом обзоре мы собрали 12 актуальных моделей видеокарт ASUS из нашего каталога — от доступных решений для Full HD до мощных ускорителей для 2K и 4K‑гейминга — и разобрали, какая карта подойдёт именно под ваши любимые игры.
             </p>
+
+            <p style="line-height: 1.6; color: #555; background: #fff3cd; padding: 16px; border-radius: 4px; border-left: 4px solid #ffc107; margin-bottom: 16px; clear: both;"><strong>Важно:</strong> все видеокарты перед выдачей проверяем на стенде под нагрузкой, гарантия — от 12 месяцев с чеком. При покупке поможем выполнить <a href="/services/sborka-pk-na-zakaz">сборку</a> или <a href="/services/remont-statsionarnyh-kompyuterov">апгрейд ПК</a> в <a href="/contacts">мастерской на ул. Новой 8а</a>. Уточняйте наличие и актуальную цену перед визитом.</p>
+
             <h3 style="margin-top: 24px; margin-bottom: 12px; text-align: center;">Каталог видеокарт ASUS: цены, характеристики и возможности в играх</h3>
             <p style="line-height: 1.6; color: #555; margin-bottom: 16px;">
                 Все модели в таблице отсортированы от самой доступной к самой производительной, а под каждой позицией приведены ключевые характеристики и реальные возможности в играх.
@@ -39,75 +100,89 @@
                 <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px;">
                     <thead>
                         <tr style="background: var(--card-bg);">
-                            <th style="border: 1px solid var(--border); padding: 12px; text-align: left; width: 50%;">Модель видеокарты</th>
-                            <th style="border: 1px solid var(--border); padding: 12px; text-align: left; width: 20%;">Память и разрешение</th>
+                            <th style="border: 1px solid var(--border); padding: 12px; text-align: left; width: 45%;">Модель видеокарты</th>
+                            <th style="border: 1px solid var(--border); padding: 12px; text-align: left; width: 15%;">Память и разрешение</th>
                             <th style="border: 1px solid var(--border); padding: 12px; text-align: center; width: 15%;">Цена</th>
+                            <th style="border: 1px solid var(--border); padding: 12px; text-align: center; width: 25%;"></th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td style="border: 1px solid var(--border); padding: 12px; width: 50%;">ASUS GeForce RTX 4060 DUAL EVO OC (DUAL‑RTX4060‑O8G‑EVO) — архитектура Ada Lovelace, компактный двухвентиляторный кулер, низкое энергопотребление. Тянет: все популярные онлайн‑шутеры, MOBA и сюжетные игры в Full HD на высоких и максимальных настройках с DLSS 3. Ограничения: не рассчитана на 2K в тяжёлых новинках из‑за 8 ГБ памяти.</td>
-                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%;">8 ГБ GDDR6, Full HD</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 45%;">ASUS GeForce RTX 4060 DUAL EVO OC (DUAL‑RTX4060‑O8G‑EVO) — архитектура Ada Lovelace, компактный двухвентиляторный кулер, низкое энергопотребление. Тянет: все популярные онлайн‑шутеры, MOBA и сюжетные игры в Full HD на высоких и максимальных настройках с DLSS 3. Ограничения: не рассчитана на 2K в тяжёлых новинках из‑за 8 ГБ памяти.</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 15%;">8 ГБ GDDR6, Full HD</td>
                             <td style="border: 1px solid var(--border); padding: 12px; width: 15%; text-align: center;"><span style="color: #0056b3 !important; white-space: nowrap; font-weight: 600;">39 000 ₽</span></td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 25%; text-align: center;"><div class="price-book-actions" style="justify-content: center;"><button type="button" class="btn-call-to-action price-book-btn">Записаться</button><a href="/voprosy-masteru" class="price-ask-btn">Спросить у мастера</a></div></td>
                         </tr>
                         <tr>
-                            <td style="border: 1px solid var(--border); padding: 12px; width: 50%;">ASUS GeForce RTX 3050 Dual V2 OC Edition (DUAL‑RTX3050‑O8G‑V2) — архитектура Ampere, проверенная система охлаждения с двумя вентиляторами. Тянет: киберспортивные дисциплины (CS2, Valorant, Dota 2, Мир танков) в 1080p с высоким FPS, классические хиты прошлых лет. Ограничения: в тяжёлых играх на Unreal Engine 5 придётся снижать настройки до средних.</td>
-                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%;">8 ГБ GDDR6, Full HD</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 45%;">ASUS GeForce RTX 3050 Dual V2 OC Edition (DUAL‑RTX3050‑O8G‑V2) — архитектура Ampere, проверенная система охлаждения с двумя вентиляторами. Тянет: киберспортивные дисциплины (CS2, Valorant, Dota 2, Мир танков) в 1080p с высоким FPS, классические хиты прошлых лет. Ограничения: в тяжёлых играх на Unreal Engine 5 придётся снижать настройки до средних.</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 15%;">8 ГБ GDDR6, Full HD</td>
                             <td style="border: 1px solid var(--border); padding: 12px; width: 15%; text-align: center;"><span style="color: #0056b3 !important; white-space: nowrap; font-weight: 600;">49 400 ₽</span></td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 25%; text-align: center;"><div class="price-book-actions" style="justify-content: center;"><button type="button" class="btn-call-to-action price-book-btn">Записаться</button><a href="/voprosy-masteru" class="price-ask-btn">Спросить у мастера</a></div></td>
                         </tr>
                         <tr>
-                            <td style="border: 1px solid var(--border); padding: 12px; width: 50%;">ASUS GeForce RTX 3060 Dual OC Edition (LHR) (DUAL‑RTX3060‑O12G‑V2) — шина 192 бит, эффективное двухвентиляторное охлаждение. Тянет: все игры в Full HD на высоких настройках; главный козырь — 12 ГБ памяти, отлично справляется с играми с пользовательскими модами и HD‑текстурами. Ограничения: нет аппаратной генерации кадров DLSS 3/4.</td>
-                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%;">12 ГБ GDDR6, Full HD / базовый 2K</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 45%;">ASUS GeForce RTX 3060 Dual OC Edition (LHR) (DUAL‑RTX3060‑O12G‑V2) — шина 192 бит, эффективное двухвентиляторное охлаждение. Тянет: все игры в Full HD на высоких настройках; главный козырь — 12 ГБ памяти, отлично справляется с играми с пользовательскими модами и HD‑текстурами. Ограничения: нет аппаратной генерации кадров DLSS 3/4.</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 15%;">12 ГБ GDDR6, Full HD / базовый 2K</td>
                             <td style="border: 1px solid var(--border); padding: 12px; width: 15%; text-align: center;"><span style="color: #0056b3 !important; white-space: nowrap; font-weight: 600;">67 600 ₽</span></td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 25%; text-align: center;"><div class="price-book-actions" style="justify-content: center;"><button type="button" class="btn-call-to-action price-book-btn">Записаться</button><a href="/voprosy-masteru" class="price-ask-btn">Спросить у мастера</a></div></td>
                         </tr>
                         <tr>
-                            <td style="border: 1px solid var(--border); padding: 12px; width: 50%;">ASUS GeForce RTX 5050 DUAL OC (DUAL‑RTX5050‑O8G) — новейшая архитектура Blackwell, поддержка Multi Frame Generation (DLSS 4), компактный корпус. Тянет: современные игры в 1080p на средне‑высоких настройках с высоким плавным фреймрейтом. Ограничения: только для мониторов Full HD.</td>
-                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%;">8 ГБ GDDR6, Full HD</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 45%;">ASUS GeForce RTX 5050 DUAL OC (DUAL‑RTX5050‑O8G) — новейшая архитектура Blackwell, поддержка Multi Frame Generation (DLSS 4), компактный корпус. Тянет: современные игры в 1080p на средне‑высоких настройках с высоким плавным фреймрейтом. Ограничения: только для мониторов Full HD.</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 15%;">8 ГБ GDDR6, Full HD</td>
                             <td style="border: 1px solid var(--border); padding: 12px; width: 15%; text-align: center;"><span style="color: #0056b3 !important; white-space: nowrap; font-weight: 600;">74 100 ₽</span></td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 25%; text-align: center;"><div class="price-book-actions" style="justify-content: center;"><button type="button" class="btn-call-to-action price-book-btn">Записаться</button><a href="/voprosy-masteru" class="price-ask-btn">Спросить у мастера</a></div></td>
                         </tr>
                         <tr>
-                            <td style="border: 1px solid var(--border); padding: 12px; width: 50%;">ASUS GeForce RTX 5050 PRIME OC (PRIME‑RTX5050‑O8G) — чип RTX 5050 в строгом исполнении PRIME с тремя вентиляторами, соответствие стандарту SFF для компактных сборок. Тянет: игры в Full HD на средне‑высоких настройках при более низких температурах и минимальном шуме по сравнению с версией DUAL. Ограничения: 8 ГБ ограничивают ультра‑текстуры в 1440p.</td>
-                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%;">8 ГБ GDDR6, Full HD</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 45%;">ASUS GeForce RTX 5050 PRIME OC (PRIME‑RTX5050‑O8G) — чип RTX 5050 в строгом исполнении PRIME с тремя вентиляторами, соответствие стандарту SFF для компактных сборок. Тянет: игры в Full HD на средне‑высоких настройках при более низких температурах и минимальном шуме по сравнению с версией DUAL. Ограничения: 8 ГБ ограничивают ультра‑текстуры в 1440p.</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 15%;">8 ГБ GDDR6, Full HD</td>
                             <td style="border: 1px solid var(--border); padding: 12px; width: 15%; text-align: center;"><span style="color: #0056b3 !important; white-space: nowrap; font-weight: 600;">78 000 ₽</span></td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 25%; text-align: center;"><div class="price-book-actions" style="justify-content: center;"><button type="button" class="btn-call-to-action price-book-btn">Записаться</button><a href="/voprosy-masteru" class="price-ask-btn">Спросить у мастера</a></div></td>
                         </tr>
                         <tr>
-                            <td style="border: 1px solid var(--border); padding: 12px; width: 50%;">ASUS GeForce RTX 5060 Dual OC Edition (DUAL‑RTX5060‑O8G) — архитектура Blackwell, сверхбыстрая память GDDR7, поддержка DLSS 4, два вентилятора Axial‑tech. Тянет: уверенный гейминг в Full HD на максимальных настройках и комфортный старт в 2K в динамичных сетевых играх. Ограничения: в самых требовательных сюжетных блокбастерах в 2K с трассировкой может не хватить 8 ГБ.</td>
-                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%;">8 ГБ GDDR7, Full HD / 2K с DLSS</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 45%;">ASUS GeForce RTX 5060 Dual OC Edition (DUAL‑RTX5060‑O8G) — архитектура Blackwell, сверхбыстрая память GDDR7, поддержка DLSS 4, два вентилятора Axial‑tech. Тянет: уверенный гейминг в Full HD на максимальных настройках и комфортный старт в 2K в динамичных сетевых играх. Ограничения: в самых требовательных сюжетных блокбастерах в 2K с трассировкой может не хватить 8 ГБ.</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 15%;">8 ГБ GDDR7, Full HD / 2K с DLSS</td>
                             <td style="border: 1px solid var(--border); padding: 12px; width: 15%; text-align: center;"><span style="color: #0056b3 !important; white-space: nowrap; font-weight: 600;">88 400 ₽</span></td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 25%; text-align: center;"><div class="price-book-actions" style="justify-content: center;"><button type="button" class="btn-call-to-action price-book-btn">Записаться</button><a href="/voprosy-masteru" class="price-ask-btn">Спросить у мастера</a></div></td>
                         </tr>
                         <tr>
-                            <td style="border: 1px solid var(--border); padding: 12px; width: 50%;">ASUS GeForce RTX 5060 Ti DUAL OC (DUAL‑RTX5060TI‑O16G) — увеличенный буфер 16 ГБ GDDR7, компактное двухвентиляторное охлаждение. Тянет: «золотая середина» для игрового ПК с запасом на годы: 2K на высоких и максимальных настройках, тяжёлые шутеры с большими картами, видеомонтаж и стриминг. Ограничения: в нативном 4K с максимальной трассировкой пути потребуется DLSS Performance.</td>
-                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%;">16 ГБ GDDR7, 2K (1440p)</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 45%;">ASUS GeForce RTX 5060 Ti DUAL OC (DUAL‑RTX5060TI‑O16G) — увеличенный буфер 16 ГБ GDDR7, компактное двухвентиляторное охлаждение. Тянет: «золотая середина» для игрового ПК с запасом на годы: 2K на высоких и максимальных настройках, тяжёлые шутеры с большими картами, видеомонтаж и стриминг. Ограничения: в нативном 4K с максимальной трассировкой пути потребуется DLSS Performance.</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 15%;">16 ГБ GDDR7, 2K (1440p)</td>
                             <td style="border: 1px solid var(--border); padding: 12px; width: 15%; text-align: center;"><span style="color: #0056b3 !important; white-space: nowrap; font-weight: 600;">132 600 ₽</span></td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 25%; text-align: center;"><div class="price-book-actions" style="justify-content: center;"><button type="button" class="btn-call-to-action price-book-btn">Записаться</button><a href="/voprosy-masteru" class="price-ask-btn">Спросить у мастера</a></div></td>
                         </tr>
                         <tr>
-                            <td style="border: 1px solid var(--border); padding: 12px; width: 50%;">ASUS AMD Radeon 9070 PRIME OC Edition (PRIME‑RX9070‑O16G) — архитектура AMD RDNA 4, шина 256 бит, массивное трёхвентиляторное охлаждение PRIME. Тянет: любые игры в 2K на ультра‑настройках с высокой частотой кадров без апскейлеров, уверенный 4K на высоких настройках. Ограничения: уступает картам NVIDIA в задачах на ядрах CUDA и при максимальной трассировке пути.</td>
-                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%;">16 ГБ GDDR6, 2K Ультра / 4K</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 45%;">ASUS AMD Radeon 9070 PRIME OC Edition (PRIME‑RX9070‑O16G) — архитектура AMD RDNA 4, шина 256 бит, массивное трёхвентиляторное охлаждение PRIME. Тянет: любые игры в 2K на ультра‑настройках с высокой частотой кадров без апскейлеров, уверенный 4K на высоких настройках. Ограничения: уступает картам NVIDIA в задачах на ядрах CUDA и при максимальной трассировке пути.</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 15%;">16 ГБ GDDR6, 2K Ультра / 4K</td>
                             <td style="border: 1px solid var(--border); padding: 12px; width: 15%; text-align: center;"><span style="color: #0056b3 !important; white-space: nowrap; font-weight: 600;">182 000 ₽</span></td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 25%; text-align: center;"><div class="price-book-actions" style="justify-content: center;"><button type="button" class="btn-call-to-action price-book-btn">Записаться</button><a href="/voprosy-masteru" class="price-ask-btn">Спросить у мастера</a></div></td>
                         </tr>
                         <tr>
-                            <td style="border: 1px solid var(--border); padding: 12px; width: 50%;">ASUS AMD Radeon RX 9070 XT PRIME OC Edition (PRIME‑RX9070XT‑O16G) — старший чип RDNA 4, повышенные заводские частоты, трёхвентиляторный радиатор PRIME. Тянет: 2K‑мониторы с герцовкой 144–240 Гц на максимальных настройках и полноценный 4K‑гейминг с FSR 4. Ограничения: не ориентирована на профессиональный 3D‑рендеринг в софте под CUDA.</td>
-                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%;">16 ГБ GDDR6, 2K 144+ Гц / 4K</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 45%;">ASUS AMD Radeon RX 9070 XT PRIME OC Edition (PRIME‑RX9070XT‑O16G) — старший чип RDNA 4, повышенные заводские частоты, трёхвентиляторный радиатор PRIME. Тянет: 2K‑мониторы с герцовкой 144–240 Гц на максимальных настройках и полноценный 4K‑гейминг с FSR 4. Ограничения: не ориентирована на профессиональный 3D‑рендеринг в софте под CUDA.</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 15%;">16 ГБ GDDR6, 2K 144+ Гц / 4K</td>
                             <td style="border: 1px solid var(--border); padding: 12px; width: 15%; text-align: center;"><span style="color: #0056b3 !important; white-space: nowrap; font-weight: 600;">200 200 ₽</span></td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 25%; text-align: center;"><div class="price-book-actions" style="justify-content: center;"><button type="button" class="btn-call-to-action price-book-btn">Записаться</button><a href="/voprosy-masteru" class="price-ask-btn">Спросить у мастера</a></div></td>
                         </tr>
                         <tr>
-                            <td style="border: 1px solid var(--border); padding: 12px; width: 50%;">ASUS GeForce RTX 5070 TUF Gaming OC Edition (TUF‑RTX5070‑O12G‑GAMING) — премиальное исполнение TUF Gaming с металлическим кожухом, усиленной компонентной базой и тихими вентиляторами. Тянет: все современные игры в 2K на ультра‑настройках с трассировкой лучей и DLSS 4, а также 4K на высоких. Ограничения: в редких самых прожорливых проектах в 4K 12 ГБ будут работать на пределе.</td>
-                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%;">12 ГБ GDDR7, 2K Ультра / 4K</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 45%;">ASUS GeForce RTX 5070 TUF Gaming OC Edition (TUF‑RTX5070‑O12G‑GAMING) — премиальное исполнение TUF Gaming с металлическим кожухом, усиленной компонентной базой и тихими вентиляторами. Тянет: все современные игры в 2K на ультра‑настройках с трассировкой лучей и DLSS 4, а также 4K на высоких. Ограничения: в редких самых прожорливых проектах в 4K 12 ГБ будут работать на пределе.</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 15%;">12 ГБ GDDR7, 2K Ультра / 4K</td>
                             <td style="border: 1px solid var(--border); padding: 12px; width: 15%; text-align: center;"><span style="color: #0056b3 !important; white-space: nowrap; font-weight: 600;">227 500 ₽</span></td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 25%; text-align: center;"><div class="price-book-actions" style="justify-content: center;"><button type="button" class="btn-call-to-action price-book-btn">Записаться</button><a href="/voprosy-masteru" class="price-ask-btn">Спросить у мастера</a></div></td>
                         </tr>
                         <tr>
-                            <td style="border: 1px solid var(--border); padding: 12px; width: 50%;">ASUS GeForce RTX 5070 Ti PRIME OC Edition (PRIME‑RTX5070TI‑O16G) — архитектура Blackwell, шина 256 бит, трёхвентиляторная система охлаждения PRIME. Тянет: бескомпромиссный гейминг в 2K и 4K на максимальных настройках с трассировкой, работу с 3D‑графикой, рендерингом и локальными нейросетями. Ограничения: практически не имеет ограничений для современных мониторов.</td>
-                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%;">16 ГБ GDDR7, 2K / 4K Ультра</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 45%;">ASUS GeForce RTX 5070 Ti PRIME OC Edition (PRIME‑RTX5070TI‑O16G) — архитектура Blackwell, шина 256 бит, трёхвентиляторная система охлаждения PRIME. Тянет: бескомпромиссный гейминг в 2K и 4K на максимальных настройках с трассировкой, работу с 3D‑графикой, рендерингом и локальными нейросетями. Ограничения: практически не имеет ограничений для современных мониторов.</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 15%;">16 ГБ GDDR7, 2K / 4K Ультра</td>
                             <td style="border: 1px solid var(--border); padding: 12px; width: 15%; text-align: center;"><span style="color: #0056b3 !important; white-space: nowrap; font-weight: 600;">273 000 ₽</span></td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 25%; text-align: center;"><div class="price-book-actions" style="justify-content: center;"><button type="button" class="btn-call-to-action price-book-btn">Записаться</button><a href="/voprosy-masteru" class="price-ask-btn">Спросить у мастера</a></div></td>
                         </tr>
                         <tr>
-                            <td style="border: 1px solid var(--border); padding: 12px; width: 50%;">ASUS GeForce RTX 5080 PRIME OC Edition (PRIME‑RTX5080‑O16G) — предфлагманский чип Blackwell, продвинутое охлаждение с испарительной камерой. Тянет: максимальные настройки в 4K с полной трассировкой (Path Tracing), VR‑шлемы высокого разрешения, тяжёлый продакшн и стриминг в высоком битрейте. Ограничения: избыточна для Full HD — раскрывает потенциал в 2K (240+ Гц) и 4K.</td>
-                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%;">16 ГБ GDDR7, 4K Ультра</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 45%;">ASUS GeForce RTX 5080 PRIME OC Edition (PRIME‑RTX5080‑O16G) — предфлагманский чип Blackwell, продвинутое охлаждение с испарительной камерой. Тянет: максимальные настройки в 4K с полной трассировкой (Path Tracing), VR‑шлемы высокого разрешения, тяжёлый продакшн и стриминг в высоком битрейте. Ограничения: избыточна для Full HD — раскрывает потенциал в 2K (240+ Гц) и 4K.</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 15%;">16 ГБ GDDR7, 4K Ультра</td>
                             <td style="border: 1px solid var(--border); padding: 12px; width: 15%; text-align: center;"><span style="color: #0056b3 !important; white-space: nowrap; font-weight: 600;">370 500 ₽</span></td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 25%; text-align: center;"><div class="price-book-actions" style="justify-content: center;"><button type="button" class="btn-call-to-action price-book-btn">Записаться</button><a href="/voprosy-masteru" class="price-ask-btn">Спросить у мастера</a></div></td>
                         </tr>
                     </tbody>
                 </table>
             </div>
+            <p style="font-size: 14px; color: #555; line-height: 1.6; margin-bottom: 16px;">Цены указаны ориентировочно — уточняйте наличие и актуальную цену в мастерской на ул. Новой 8а.</p>
             <h3 style="margin-top: 24px; margin-bottom: 12px; text-align: center;">Гид по играм: какую видеокарту ASUS выбрать под ваши любимые проекты</h3>
             <p style="line-height: 1.6; color: #555; margin-bottom: 16px;">
                 Чтобы вы не переплачивали за лишнюю мощность и не столкнулись с нехваткой FPS, мы сгруппировали 20 самых популярных онлайн‑игр по жанрам и подобрали для каждой оптимальную модель.
@@ -213,10 +288,10 @@
             </div>
             <div class="faq-item">
                 <h3>Проверите ли вы, что карта встанет в мой корпус и потянет её блок питания?</h3>
-                <p>Да, это входит в бесплатную консультацию. Принесите размеры корпуса и характеристику блока питания (или назовите модель ПК) — мы сверим длину, толщину и слоты карты, требуемую мощность и разъёмы питания. Если БП не тянет — подскажем подходящую замену и поможем с установкой.</p>
+                <p>Да, это входит в бесплатную консультацию. Принесите размеры корпуса и характеристику блока питания (или назовите модель ПК) — мы сверим длину, толщину и слоты карты, требуемую мощность и разъёмы питания. При сомнениях <a href="/services/diagnostika-systemnyh-blokov">проверим совместимость и мощность БП</a>. Если БП не тянет — подскажем подходящую замену и поможем с установкой.</p>
             </div>
             <div class="faq-item">
-                <h3>Сколько видеопамяти нужно в 2027 году?</h3>
+                <h3>Сколько видеопамяти нужно в 2026 году?</h3>
                 <p>Для киберспортивных дисциплин в Full HD достаточно 8 ГБ. Для RP‑серверов GTA Online (Majestic, GTA5RP), мод‑паков Minecraft и тяжёлых шутеров с большими картами (Escape from Tarkov, Rust) лучше 12–16 ГБ — нехватка VRAM проявляется пропадающими текстурами и фризами, которые не лечатся апскейлерами. Для 2K на максимальных настройках и работы с 3D/нейросетями — 16 ГБ.</p>
             </div>
             <div class="faq-item">

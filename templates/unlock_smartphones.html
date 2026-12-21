@@ -2,12 +2,70 @@
 
 {% block content %}
 
+    <!-- Микроразметка FAQPage для 6 вопросов блока FAQ -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Можно ли разблокировать iPhone в Железнодорожном?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет. Activation Lock и удаление Apple ID не выполняются в сервисных центрах. Доступ к iPhone может восстановить только владелец учётной записи Apple ID. Мы не предлагаем и не выполняем такие работы. По аппаратным неисправностям смотрите раздел ремонт смартфонов."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Сколько стоит разблокировать телефон?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Диагностика — 850 ₽ (0 ₽ при согласии на работы). Снятие PIN/графического ключа — от 1 500 ₽, сброс привязки Google аккаунта (FRP) — от 2 000 ₽, Mi Account и Huawei ID — от 2 500 ₽. Точную цену назовём после бесплатной диагностики."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Сколько времени занимает разблокировка?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Простые случаи (забытый PIN, графический ключ) решаем за 1–2 часа. FRP, Mi Account и сложные привязки к учётным записям — от 1 до 5 рабочих дней, так как часть процедур требует согласования с оператором или производителем."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Нужно ли приносить телефон лично?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Приём устройств — только в нашем сервисном центре (ул. Новая, 8а, ТЦ «Корона»). Выезд мастера и дистанционная разблокировка не предусмотрены: это обеспечивает безопасность ваших данных, контроль качества и прозрачность всех этапов."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Сохранятся ли данные после разблокировки?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "В большинстве случаев данные сохраняются, но при некоторых типах блокировок (FRP, сброс до заводских настроек) возможен полный сброс. Мы заранее предупреждаем о рисках, предлагаем варианты резервного копирования (если это технически возможно) и фиксируем согласие в документах."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Какие документы нужны, чтобы начать работу?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Чтобы мы могли законно и безопасно выполнить разблокировку, нужно подтвердить, что устройство принадлежит вам. Подойдёт чек, гарантийный талон, коробка с IMEI, договор купли-продажи или выписка из личного кабинета оператора. Если чего-то нет под рукой — расскажите, что есть: подскажем, какой вариант подойдёт для вашего случая."
+          }
+        }
+      ]
+    }
+    </script>
+
     <section class="section" style="text-align: center; padding: 20px 16px;">
         <span style="font-size: 64px; display: block; margin-bottom: 16px;">
             <img src="{{ url_for('static', filename='img/unlocked3.webp') }}" alt="Разблокировка смартфонов" style="height: 100px; width: auto; display: block; margin: 0 auto 12px auto;">
         </span>
 
-        <h1 style="font-size: 30px; margin-bottom: 24px; color: #222;">Разблокировка смартфонов</h1>
+        <h1 style="font-size: 30px; margin-bottom: 24px; color: #222;">Разблокировка смартфонов и планшетов в Железнодорожном</h1>
 
         <p style="font-size: 21px; max-width: 800px; margin: 0 auto; color: #555; line-height: 1.6;">
             Профессиональная разблокировка смартфонов и планшетов в мкр. Железнодорожный.<br>
@@ -28,12 +86,64 @@
                         <li style="margin-bottom: 8px;">Забыли пароль или графический ключ от экрана блокировки (Lock Screen).</li>
                         <li style="margin-bottom: 8px;">Телефон заблокировался на Google аккаунт (FRP) после жёсткого сброса (Hard Reset).</li>
                         <li style="margin-bottom: 8px;">Устройство требует ввод старого Mi Account, Huawei ID или Flyme аккаунта, к которому полностью утерян доступ.</li>
-                        <li>Требуется программное восстановление корректной работы системы после сбоя.</li>
+                        <li style="margin-bottom: 8px;">Требуется <a href="/directions/diagnostika-smartfonov">программное восстановление</a> корректной работы системы после сбоя.</li>
                     </ul>
-                    <p style="line-height: 1.6; color: #555; margin-bottom: 16px; text-indent: 24px;">Мы используем специализированное сертифицированное оборудование и программаторы, что позволяет снимать блокировки безопасно для внутренних компонентов телефона. Все работы проводятся непосредственно в нашей мастерской по адресу: Балашиха, мкрн. Железнодорожный, ул. Новая 8а (ТЦ «Корона»). Мы работаем честно и открыто, а точная стоимость согласовывается до начала процедуры.</p>
+                    <p style="line-height: 1.6; color: #555; margin-bottom: 16px; text-indent: 24px;">Мы используем специализированное сертифицированное оборудование и программаторы, что позволяет снимать блокировки безопасно для внутренних компонентов телефона. Все работы проводятся непосредственно в нашей <a href="/contacts">мастерской по адресу: Балашиха, мкрн. Железнодорожный, ул. Новая 8а (ТЦ «Корона»)</a>. Мы работаем честно и открыто, а точная стоимость согласовывается до начала процедуры.</p>
                     <p style="line-height: 1.6; color: #555; background: #fff3cd; padding: 16px; border-radius: 4px; border-left: 4px solid #ffc107;"><strong>Важно:</strong> во избежание противоправных действий услуги по удалению аккаунтов и сбросу защитных паролей предоставляются только при подтверждении права владения устройством (при наличии коробки, чека или документов, удостоверяющих личность). Услуга оказывается в соответствии с действующим законодательством РФ.</p>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- Прайс-таблица разблокировки -->
+    <section class="section" id="prices">
+        <h2 class="section-title">ЦЕНЫ НА РАБОТЫ ПО РАЗБЛОКИРОВКЕ</h2>
+        <div style="background: var(--card-bg); padding: 40px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border: 1px solid var(--border);">
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: var(--card-bg);">
+                            <th style="border: 1px solid var(--border); padding: 12px; text-align: left; width: 40%;">Услуга</th>
+                            <th style="border: 1px solid var(--border); padding: 12px; text-align: center; width: 20%;">Примерная стоимость</th>
+                            <th style="border: 1px solid var(--border); padding: 12px; text-align: center; width: 20%;">Срок выполнения</th>
+                            <th style="border: 1px solid var(--border); padding: 12px; text-align: center; width: 20%;"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 40%;">Программная диагностика и проверка блокировки</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%; text-align: center;"><span style="color: #0056b3 !important; white-space: nowrap; font-weight: 600;">850 ₽</span> <span style="font-size: 13px; color: #777;">(0 ₽ при работе)</span></td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%; text-align: center;">30–60 минут</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%; text-align: center;"><div class="price-book-actions" style="justify-content: center;"><button type="button" class="btn-call-to-action price-book-btn">Записаться</button><a href="/voprosy-masteru" class="price-ask-btn">Спросить у мастера</a></div></td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 40%;">Снятие забытого PIN-кода, пароля или графического ключа</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%; text-align: center;"><span style="color: #0056b3 !important; white-space: nowrap; font-weight: 600;">от 1 500 ₽</span></td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%; text-align: center;">1–2 часа (в день обращения)</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%; text-align: center;"><div class="price-book-actions" style="justify-content: center;"><button type="button" class="btn-call-to-action price-book-btn">Записаться</button><a href="/voprosy-masteru" class="price-ask-btn">Спросить у мастера</a></div></td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 40%;">Сброс привязки Google аккаунта (FRP) после Hard Reset</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%; text-align: center;"><span style="color: #0056b3 !important; white-space: nowrap; font-weight: 600;">от 2 000 ₽</span></td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%; text-align: center;">в день обращения (при сдаче до 16:00–17:00)</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%; text-align: center;"><div class="price-book-actions" style="justify-content: center;"><button type="button" class="btn-call-to-action price-book-btn">Записаться</button><a href="/voprosy-masteru" class="price-ask-btn">Спросить у мастера</a></div></td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 40%;">Программное восстановление / перепрошивка системы Android</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%; text-align: center;"><span style="color: #0056b3 !important; white-space: nowrap; font-weight: 600;">от 1 500 ₽</span></td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%; text-align: center;">в день обращения (при сдаче до 16:00–17:00)</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%; text-align: center;"><div class="price-book-actions" style="justify-content: center;"><button type="button" class="btn-call-to-action price-book-btn">Записаться</button><a href="/voprosy-masteru" class="price-ask-btn">Спросить у мастера</a></div></td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 40%;">Разблокировка Mi Account, Huawei ID / Honor ID</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%; text-align: center;"><span style="color: #0056b3 !important; white-space: nowrap; font-weight: 600;">от 2 500 ₽</span></td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%; text-align: center;">1–5 рабочих дней</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%; text-align: center;"><div class="price-book-actions" style="justify-content: center;"><button type="button" class="btn-call-to-action price-book-btn">Записаться</button><a href="/voprosy-masteru" class="price-ask-btn">Спросить у мастера</a></div></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="font-size: 14px; color: #555; line-height: 1.6; margin-top: 16px; margin-bottom: 0;">Цены указаны ориентировочно — точная стоимость согласовывается после бесплатной диагностики (0 ₽ при согласии на работы). Самовывоз и приём устройств — только в мастерской на ул. Новой 8а.</p>
         </div>
     </section>
 
@@ -70,11 +180,11 @@
         <div class="faq">
             <div class="faq-item">
                 <h3>Можно ли разблокировать iPhone в Железнодорожном?</h3>
-                <p>Нет. Activation Lock и удаление Apple ID не выполняются в сервисных центрах. Доступ к iPhone может восстановить только владелец учётной записи Apple ID. Мы не предлагаем и не выполняем такие работы.</p>
+                <p>Нет. Activation Lock и удаление Apple ID не выполняются в сервисных центрах. Доступ к iPhone может восстановить только владелец учётной записи Apple ID. Мы не предлагаем и не выполняем такие работы. По аппаратным неисправностям смотрите раздел <a href="/services/remont-smartfonov-detail">ремонт смартфонов</a>.</p>
             </div>
             <div class="faq-item">
                 <h3>Сколько стоит разблокировать телефон?</h3>
-                <p>Стоимость зависит от типа блокировки и модели устройства: снятие PIN/графического ключа, FRP и Mi Account оцениваются по-разному. Точную цену назовём после бесплатной диагностики (при согласии на работы).</p>
+                <p>Диагностика — 850 ₽ (0 ₽ при согласии на работы). Снятие PIN/графического ключа — от 1 500 ₽, сброс привязки Google аккаунта (FRP) — от 2 000 ₽, Mi Account и Huawei ID — от 2 500 ₽. Точную цену назовём после бесплатной диагностики.</p>
             </div>
             <div class="faq-item">
                 <h3>Сколько времени занимает разблокировка?</h3>

@@ -190,9 +190,10 @@ def prodazha_lazernyh_kartridzhey_page():
     """Страница продажи лазерных картриджей"""
     site_info = get_site_info()
     page_data = site_info.copy()
-    page_data["title"] = "Продажа лазерных картриджей в Железнодорожном — IT Сервис"
-    page_data["tagline"] = "Продажа лазерных картриджей в мкр. Железнодорожный. Оригинальные и совместимые картриджи, гарантия качества, консультации."
+    page_data["title"] = "Продажа лазерных картриджей в Железнодорожном — от 990 ₽ | IT Сервис"
+    page_data["tagline"] = "Продажа оригинальных и совместимых лазерных картриджей для принтеров и МФУ в Железнодорожном. Цены от 990 ₽, гарантия качества, консультации."
     page_data["current_breadcrumb"] = "Продажа лазерных картриджей"
+    session["breadcrumb_path"] = ["/", "/services/prodazha-lazernyh-kartridzhey"]
     return render_template("prodazha_lazernyh_kartridzhey.html", **page_data)
 
 
@@ -235,9 +236,10 @@ def prodazha_materinskikh_plat_i_videokart_asus_page():
     """Страница продажи видеокарт ASUS"""
     site_info = get_site_info()
     page_data = site_info.copy()
-    page_data["title"] = "Продажа видеокарт ASUS в Железнодорожном — IT Сервис"
-    page_data["tagline"] = "Продажа оригинальных видеокарт ASUS в мкр. Железнодорожный. Гарантия, консультации, подбор под задачи."
+    page_data["title"] = "Продажа видеокарт ASUS в Железнодорожном — от 39 000 ₽ | IT Сервис"
+    page_data["tagline"] = "Продажа оригинальных видеокарт ASUS в Железнодорожном. Цены от 39 000 ₽, гарантия от 12 месяцев, проверка на стенде, подбор под ваши игры."
     page_data["current_breadcrumb"] = "Продажа видеокарт ASUS"
+    session["breadcrumb_path"] = ["/", "/services/prodazha_materinskikh_plat_i_videokart_asus"]
     return render_template("prodazha_materinskikh_plat_i_videokart_asus.html", **page_data)
 
 
@@ -521,9 +523,10 @@ def unlock_smartphones_page():
     """Страница разблокировки смартфонов"""
     site_info = get_site_info()
     page_data = site_info.copy()
-    page_data["title"] = "Разблокировка смартфонов в Железнодорожном — IT Сервис"
-    page_data["tagline"] = "Профессиональная разблокировка смартфонов и планшетов в мкр. Железнодорожный. Снятие PIN/графического ключа, FRP, Mi Account, Huawei ID."
+    page_data["title"] = "Разблокировка смартфонов в Железнодорожном — от 1 500 ₽ | IT Сервис"
+    page_data["tagline"] = "Профессиональная разблокировка смартфонов и планшетов в Железнодорожном. Снятие PIN/графического ключа от 1 500 ₽, FRP от 2 000 ₽, Mi Account и Huawei ID от 2 500 ₽."
     page_data["current_breadcrumb"] = "Разблокировка смартфонов"
+    session["breadcrumb_path"] = ["/", "/unlock-smartphones"]
     return render_template("unlock_smartphones.html", **page_data)
 
 

@@ -529,7 +529,9 @@ header {
 
 /* Ссылки внутри карточек FAQ и SEO-текстов — заметные и аккуратные */
 .faq-item p a,
-#about-center p a {
+#about-center p a,
+.hero-subtitle a,
+#seo-text a:not(.price-ask-btn):not(.price-book-btn) {
     color: #1a73e8;
     text-decoration: underline;
 }
