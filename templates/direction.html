@@ -806,6 +806,7 @@
             <img src="/static/img/prog1.webp" alt="Установка и настройка Python, VS Code, PyCharm, GoLand в Железнодорожном" style="width: 200px; height: auto; float: left; margin-right: 24px; margin-bottom: 12px; border-radius: 8px;">
             <p style="line-height: 1.6; color: #555; margin-bottom: 16px; text-indent: 24px;">Скачиваете интерпретатор, ставите редактор кода, но терминал не видит Python, подсветка синтаксиса не работает, автодополнение не подтягивается — и вместо написания кода вы тратите часы на поиск решения. Особенно критично, когда горят сроки по лабораторным или нужно сдать проект по курсу.</p>
             <p style="line-height: 1.6; color: #555; margin-bottom: 16px; text-indent: 24px;">Мы настраиваем среду разработки в Железнодорожном так, чтобы вы сразу могли писать и запускать код. К нам часто обращаются студенты РЭУ им. Г. В. Плеханова, в том числе с Специального факультета талантливой молодёжи «Форсайт», направления «Экономика + прикладная математика и информатика» (профиль «Аналитика больших данных»). Для них среда должна покрывать сразу несколько стеков: Python и Data Science, C++ для алгоритмов, SQL для работы с данными, Git для сдачи лабораторных.</p>
+            <p style="line-height: 1.6; color: #555; background: #fff3cd; padding: 16px; border-radius: 4px; border-left: 4px solid #ffc107; margin-bottom: 16px; clear: both;"><strong>Важно:</strong> устанавливаем только бесплатные и официальные версии ПО или ваши учебные/корпоративные лицензии — не ставим пиратские кряки и не взламываем платные IDE. Приём в мастерской на <a href="/contacts">ул. Новой 8а (ТЦ «Корона»)</a> или удалённо через RuDesktop (Рудеск).</p>
             <p style="line-height: 1.6; color: #555; margin-bottom: 16px; text-indent: 24px;">Помимо этого, мы можем установить и настроить инструменты под самые востребованные языки программирования:</p>
             <ul style="line-height: 1.8; color: #555; margin-left: 24px; margin-bottom: 16px; padding-left: 16px;">
                 <li style="margin-bottom: 8px;"><strong>Java</strong> — IntelliJ IDEA (Community/Ultimate) или Eclipse, настройка JDK, Maven/Gradle, подключение библиотек.</li>
@@ -926,6 +927,66 @@
     </section>
     {% endif %}
 
+
+    <!-- Прайс-таблица установки и настройки среды разработки -->
+    {% if current_direction.slug == 'ustanovka-i-nastroyka-python-vscode-goland' %}
+    <section class="section" id="prices">
+        <h2 class="section-title">ЦЕНЫ НА УСТАНОВКУ И НАСТРОЙКУ СРЕДЫ РАЗРАБОТКИ</h2>
+        <div style="background: var(--card-bg); padding: 40px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border: 1px solid var(--border);">
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: var(--card-bg);">
+                            <th style="border: 1px solid var(--border); padding: 12px; text-align: left; width: 40%;">Услуга</th>
+                            <th style="border: 1px solid var(--border); padding: 12px; text-align: center; width: 20%;">Примерная стоимость</th>
+                            <th style="border: 1px solid var(--border); padding: 12px; text-align: center; width: 20%;">Срок выполнения</th>
+                            <th style="border: 1px solid var(--border); padding: 12px; text-align: center; width: 20%;"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 40%;">Диагностика и проверка текущей среды разработки</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%; text-align: center;"><span style="color: #0056b3 !important; white-space: nowrap; font-weight: 600;">850 ₽</span> <span style="font-size: 13px; color: #777;">(0 ₽ при настройке)</span></td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%; text-align: center;">30–40 минут</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%; text-align: center;"><div class="price-book-actions" style="justify-content: center;"><button type="button" class="btn-call-to-action price-book-btn">Записаться</button><a href="/voprosy-masteru" class="price-ask-btn">Спросить у мастера</a></div></td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 40%;">Установка Python и VS Code (интерпретатор, PATH, плагины)</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%; text-align: center;"><span style="color: #0056b3 !important; white-space: nowrap; font-weight: 600;">от 2 000 ₽</span></td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%; text-align: center;">1–2 часа</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%; text-align: center;"><div class="price-book-actions" style="justify-content: center;"><button type="button" class="btn-call-to-action price-book-btn">Записаться</button><a href="/voprosy-masteru" class="price-ask-btn">Спросить у мастера</a></div></td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 40%;">Установка компиляторов C++ / Java (MinGW-w64, CMake, JDK)</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%; text-align: center;"><span style="color: #0056b3 !important; white-space: nowrap; font-weight: 600;">от 2 000 ₽</span></td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%; text-align: center;">1–2 часа</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%; text-align: center;"><div class="price-book-actions" style="justify-content: center;"><button type="button" class="btn-call-to-action price-book-btn">Записаться</button><a href="/voprosy-masteru" class="price-ask-btn">Спросить у мастера</a></div></td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 40%;">Установка и настройка PyCharm / GoLand / IntelliJ IDEA</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%; text-align: center;"><span style="color: #0056b3 !important; white-space: nowrap; font-weight: 600;">от 2 400 ₽</span></td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%; text-align: center;">1–2 часа</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%; text-align: center;"><div class="price-book-actions" style="justify-content: center;"><button type="button" class="btn-call-to-action price-book-btn">Записаться</button><a href="/voprosy-masteru" class="price-ask-btn">Спросить у мастера</a></div></td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 40%;">Установка и настройка баз данных (PostgreSQL, MySQL + DBeaver)</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%; text-align: center;"><span style="color: #0056b3 !important; white-space: nowrap; font-weight: 600;">от 2 600 ₽</span></td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%; text-align: center;">1–2 часа</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%; text-align: center;"><div class="price-book-actions" style="justify-content: center;"><button type="button" class="btn-call-to-action price-book-btn">Записаться</button><a href="/voprosy-masteru" class="price-ask-btn">Спросить у мастера</a></div></td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 40%;">Комплексная настройка среды «под ключ» (учебный стек или проект)</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%; text-align: center;"><span style="color: #0056b3 !important; white-space: nowrap; font-weight: 600;">от 3 500 ₽</span></td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%; text-align: center;">2–4 часа</td>
+                            <td style="border: 1px solid var(--border); padding: 12px; width: 20%; text-align: center;"><div class="price-book-actions" style="justify-content: center;"><button type="button" class="btn-call-to-action price-book-btn">Записаться</button><a href="/voprosy-masteru" class="price-ask-btn">Спросить у мастера</a></div></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="font-size: 14px; color: #555; line-height: 1.6; margin-top: 16px; margin-bottom: 0;">Цены указаны ориентировочно — точная стоимость согласовывается после диагностики (0 ₽ при настройке). Приём в мастерской на ул. Новой 8а или удалённо через RuDesktop.</p>
+        </div>
+    </section>
+    {% endif %}
 
     <!-- Секция «Как мы работаем» -->
     <section class="section" id="about">
@@ -1972,7 +2033,7 @@
         <div class="faq">
             <div class="faq-item">
                 <h3>Сколько стоит настройка среды?</h3>
-                <p>Стоимость зависит от объёма: базовая настройка (установка и подключение интерпретатора, чтобы сразу запускать код) — от 1500 ₽, расширенная (с линтерами, отладкой, Git, шаблонами, Conda-окружениями) — от 3500 ₽. Точную цену назовём после диагностики.</p>
+                <p>Стоимость зависит от объёма: базовая настройка (установка и подключение интерпретатора, чтобы сразу запускать код) — от 2 000 ₽, расширенная (с линтерами, отладкой, Git, шаблонами, Conda-окружениями) — от 3500 ₽. Точную цену назовём после диагностики.</p>
             </div>
             <div class="faq-item">
                 <h3>Сколько времени занимает настройка?</h3>

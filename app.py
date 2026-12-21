@@ -420,6 +420,9 @@ def direction_page(slug: str):
     page_data["current_direction"] = current_direction
     page_data["current_breadcrumb"] = current_direction['title']
 
+    if slug == 'ustanovka-i-nastroyka-python-vscode-goland':
+        page_data["title"] = "Установка и настройка Python, VS Code, PyCharm, GoLand — от 2 000 ₽ | IT Сервис"
+
     # Специальные данные для страницы "Профессиональный ремонт", "Диагностика" и "Ремонт компьютеров, ноутбуков, моноблоков"
     if slug in ["professionalnyj-remont", "diagnostika", "remont-kompyuterov-noutbukov-monoblokov"]:
         page_data["steps"] = [
