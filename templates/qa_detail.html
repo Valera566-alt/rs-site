@@ -32,7 +32,7 @@
             <h2 class="section-title" style="margin-top: 0;">Ответ специалиста IT Сервис</h2>
             <p class="qa-greeting"><span class="qa-author-name">Здравствуйте{% if qa_item.get('author') %}, {{ qa_item.author }}{% endif %}!</span></p>
             {% for paragraph in qa_item.answer_paragraphs %}
-            <p class="qa-answer-text">{{ paragraph }}</p>
+            <p class="qa-answer-text">{{ paragraph | safe }}</p>
             {% endfor %}
         </div>
 

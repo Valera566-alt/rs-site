@@ -1733,6 +1733,11 @@ header {
     margin-bottom: 0;
 }
 
+.qa-answer-text a {
+    color: #1a73e8;
+    text-decoration: underline;
+}
+
 .qa-links-card {
     background: var(--card-bg);
     padding: 32px;
