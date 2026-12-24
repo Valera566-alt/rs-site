@@ -476,13 +476,19 @@ header {
     text-align: center;
 }
 
+/* Круглая плашка с номером шага */
 .step-num {
-    font-size: 48px;
-    font-weight: 700;
+    width: 48px;
+    height: 48px;
+    line-height: 48px;
+    border-radius: 50%;
+    background: #e8f0fe;
     color: var(--primary);
-    line-height: 1;
-    margin: 0 0 12px 0;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 auto 14px auto;
     display: block;
+    text-align: center;
 }
 /* Фиксируем заголовок шага (например: Приём устройства) */
 .step-item h3 {
@@ -1776,6 +1782,67 @@ header {
 
 .qa-back-link:hover {
     text-decoration: underline;
+}
+
+/* Блок перелинковки на разборы мастера (карточки статей /voprosy-masteru) */
+.qa-links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 16px;
+}
+
+.qa-link-card {
+    background: #fffbf2;
+    border: 1px solid #f3d9a4;
+    border-left: 4px solid #f59e0b;
+    border-radius: 8px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.qa-link-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.16);
+    border-color: #f59e0b;
+}
+
+.qa-link-badge {
+    display: inline-block;
+    align-self: flex-start;
+    background: #fef3c7;
+    color: #b45309;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 50px;
+    margin-bottom: 10px;
+}
+
+.qa-link-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #222;
+    margin: 0 0 8px 0;
+    line-height: 1.4;
+}
+
+.qa-link-desc {
+    font-size: 14px;
+    color: #555;
+    margin: 0 0 12px 0;
+    line-height: 1.5;
+}
+
+.qa-link-more {
+    color: #b45309;
+    font-weight: 600;
+    font-size: 16px;
 }
 
 @media screen and (max-width: 768px) {

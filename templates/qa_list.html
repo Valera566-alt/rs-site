@@ -55,7 +55,7 @@
 
     <!-- Лента опубликованных разборов -->
     <section class="section">
-        <h2 class="section-title">Опубликованные ответы</h2>
+        <h2 class="section-title" id="published-answers" style="scroll-margin-top: 20px;">Опубликованные ответы</h2>
 
         <div class="qa-filters">
             {% for cat in qa_categories %}
@@ -93,6 +93,10 @@
         ],
         tv: [
             {name: 'desc', label: 'Марка и описание неисправности', type: 'text', placeholder: 'Например: LG 43UK6300, нет изображения, горит подсветка'}
+        ],
+        console: [
+            {name: 'model', label: 'Модель приставки или геймпада', type: 'text', placeholder: 'Например: PS5, PS4 Pro, Xbox Series X, DualSense'},
+            {name: 'symptom', label: 'Что случилось?', type: 'select', options: ['Сильно шумит и греется', 'Не работает разъём HDMI / нет сигнала', 'Дрифт стиков или не работают кнопки геймпада', 'Не включается или не читает диски', 'Другое']}
         ],
         ecp: [
             {name: 'platform', label: 'Площадка или система', type: 'select', options: ['Честный ЗНАК', 'Госуслуги', 'Wildberries', 'Ozon', 'КриптоПро', 'Другое']}
