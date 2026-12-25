@@ -87,6 +87,10 @@
         pc: [
             {name: 'os_desc', label: 'ОС / описание проблемы', type: 'select', options: ['Не запускается', 'Синий экран (BSOD)', 'Шумит / перегревается', 'Нужна сборка / апгрейд', 'Другое']}
         ],
+        monoblock: [
+            {name: 'model', label: 'Модель моноблока (если знаете)', type: 'text', placeholder: 'Например: Lenovo IdeaCentre AIO 3'},
+            {name: 'symptom', label: 'Что случилось?', type: 'select', options: ['Сильно шумит / греется', 'Чёрный экран при включении', 'Тормозит / нужна замена HDD на SSD', 'Другое']}
+        ],
         phone: [
             {name: 'model', label: 'Марка и модель', type: 'text', placeholder: 'Например: Samsung Galaxy A54'},
             {name: 'symptom', label: 'Симптом', type: 'select', options: ['Разбит дисплей', 'Не заряжается', 'Быстро садится батарея', 'После воды', 'Другое']}
@@ -243,6 +247,14 @@
             });
         });
     });
+
+    // Автоактивация фильтра категории из параметра ?category=... (ссылки «Все разборы по ремонту ...»)
+    if (urlCategory) {
+        var presetBtn = document.querySelector('.qa-filter-btn[data-category="' + urlCategory + '"]');
+        if (presetBtn) {
+            presetBtn.click();
+        }
+    }
 })();
 </script>
 
