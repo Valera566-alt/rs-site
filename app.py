@@ -190,10 +190,11 @@ def prodazha_lazernyh_kartridzhey_page():
     """Страница продажи лазерных картриджей"""
     site_info = get_site_info()
     page_data = site_info.copy()
-    page_data["title"] = "Продажа лазерных картриджей в Железнодорожном — от 990 ₽ | IT Сервис"
-    page_data["tagline"] = "Продажа оригинальных и совместимых лазерных картриджей для принтеров и МФУ в Железнодорожном. Цены от 990 ₽, гарантия качества, консультации."
+    page_data["title"] = "Продажа лазерных картриджей в Железнодорожном на ул. Новая 8а — от 990 ₽ | IT Сервис"
+    page_data["tagline"] = "Продажа оригинальных и совместимых лазерных картриджей для HP, Canon, Brother, Samsung, Kyocera, Xerox и Pantum в Железнодорожном (Балашиха) на ул. Новая 8а, ТЦ «Корона». Цены от 990 ₽, подбор по модели принтера, гарантия."
     page_data["current_breadcrumb"] = "Продажа лазерных картриджей"
     session["breadcrumb_path"] = ["/", "/services/prodazha-lazernyh-kartridzhey"]
+    session.modified = True
     return render_template("prodazha_lazernyh_kartridzhey.html", **page_data)
 
 
@@ -236,10 +237,11 @@ def prodazha_materinskikh_plat_i_videokart_asus_page():
     """Страница продажи видеокарт ASUS"""
     site_info = get_site_info()
     page_data = site_info.copy()
-    page_data["title"] = "Продажа видеокарт ASUS в Железнодорожном — от 39 000 ₽ | IT Сервис"
-    page_data["tagline"] = "Продажа оригинальных видеокарт ASUS в Железнодорожном. Цены от 39 000 ₽, гарантия от 12 месяцев, проверка на стенде, подбор под ваши игры."
+    page_data["title"] = "Продажа материнских плат и видеокарт ASUS в Железнодорожном на ул. Новая 8а | IT Сервис"
+    page_data["tagline"] = "Продажа оригинальных материнских плат и видеокарт ASUS ROG Strix, TUF Gaming, Prime и Dual в Железнодорожном (Балашиха) на ул. Новая 8а, ТЦ «Корона». Проверка на стенде, гарантия от 12 месяцев."
     page_data["current_breadcrumb"] = "Продажа видеокарт ASUS"
     session["breadcrumb_path"] = ["/", "/services/prodazha_materinskikh_plat_i_videokart_asus"]
+    session.modified = True
     return render_template("prodazha_materinskikh_plat_i_videokart_asus.html", **page_data)
 
 
