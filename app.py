@@ -1,6 +1,6 @@
 import os
 import requests
-from datetime import datetime
+from datetime import datetime, date
 from typing import Dict, Any, Optional
 from flask import Flask, render_template, abort, request, jsonify, redirect, send_from_directory, session, g
 from services import get_site_info
@@ -182,6 +182,17 @@ def index():
     # Главная страница: распаковываем все базовые данные
     site_info = get_site_info()
     site_info["current_breadcrumb"] = "Главная"
+
+    # Свежие разборы мастера: 3 статьи из разных категорий, ротация раз в сутки
+    day_idx = date.today().toordinal()
+    categories = list(dict.fromkeys(qa['category'] for qa in QA_ITEMS))
+    featured_qa = []
+    for i in range(3):
+        cat = categories[(day_idx + i) % len(categories)]
+        cat_items = [qa for qa in QA_ITEMS if qa['category'] == cat]
+        featured_qa.append(cat_items[(day_idx // len(categories)) % len(cat_items)])
+    site_info["featured_qa"] = featured_qa
+
     return render_template("index.html", **site_info)
 
 
@@ -865,6 +876,16 @@ def qa_detail(slug):
     page_data["tagline"] = item['short_answer']
     page_data["current_breadcrumb"] = item['title']
     page_data["qa_item"] = item
+
+    # Похожие разборы мастера: сначала статьи из той же категории, затем добор из общего списка
+    related_qa = [qa for qa in QA_ITEMS if qa['category'] == item['category'] and qa['slug'] != slug][:3]
+    if len(related_qa) < 3:
+        for qa in QA_ITEMS:
+            if len(related_qa) >= 3:
+                break
+            if qa['slug'] != slug and qa not in related_qa:
+                related_qa.append(qa)
+    page_data["related_qa"] = related_qa
 
     # Гарантируем крошку «Вопросы мастеру» даже при прямом заходе на страницу разбора
     path_history = session.get('breadcrumb_path', [])

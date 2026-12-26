@@ -46,6 +46,21 @@
                 5 мин. пешком от ж/д ст. Железнодорожная. Приём техники только в сервисном центре.
             </p>
             <a href="#" class="btn-call-to-action" style="margin-top: 16px;">Заказать звонок / Записаться</a>
+            {% if related_qa %}
+            <h2 class="section-title" style="margin-top: 32px;">Похожие разборы нашего мастера</h2>
+            <div class="qa-links-grid">
+                {% for rel in related_qa %}
+                <a href="/voprosy-masteru/{{ rel.slug }}" class="qa-link-card">
+                    <div>
+                        <span class="qa-link-badge">{{ rel.category_label.split('•')[0].strip() }}</span>
+                        <h3 class="qa-link-title">{{ rel.title }}</h3>
+                        <p class="qa-link-desc">{{ rel.short_answer[:125] }}...</p>
+                    </div>
+                    <span class="qa-link-more">Читать разбор →</span>
+                </a>
+                {% endfor %}
+            </div>
+            {% endif %}
             <p style="margin-top: 20px;">
                 <a href="/voprosy-masteru" class="qa-back-link">← Вернуться ко всем вопросам мастеру</a>
             </p>

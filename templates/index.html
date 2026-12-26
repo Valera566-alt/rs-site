@@ -148,6 +148,30 @@
         </div>
     </section>
 
+    {% if featured_qa %}
+    <!-- Блок «Разборы частых поломок от нашего мастера»: 3 статьи с суточной ротацией -->
+    <section class="section">
+        <div style="background: var(--card-bg); padding: 40px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border: 1px solid var(--border);">
+            <h2 style="font-size: 22px; margin: 0 0 16px; color: #222; text-align: center;">РАЗБОРЫ ЧАСТЫХ ПОЛОМОК ОТ НАШЕГО МАСТЕРА</h2>
+            <div class="qa-links-grid">
+                {% for item in featured_qa %}
+                <a href="/voprosy-masteru/{{ item.slug }}" class="qa-link-card">
+                    <div>
+                        <span class="qa-link-badge">{{ item.category_label.split('•')[0].strip() }}</span>
+                        <h3 class="qa-link-title">{{ item.title }}</h3>
+                        <p class="qa-link-desc">{{ item.short_answer[:125] }}...</p>
+                    </div>
+                    <span class="qa-link-more">Читать разбор →</span>
+                </a>
+                {% endfor %}
+            </div>
+            <p style="text-align: center; margin: 0;">
+                <a href="/voprosy-masteru#published-answers" style="color: var(--primary); font-weight: 600; font-size: 16px; text-decoration: none;">Смотреть все 42 разбора от нашего мастера →</a>
+            </p>
+        </div>
+    </section>
+    {% endif %}
+
     <section class="section" id="contacts">
         <h2 class="section-title">ЧАСТО ЗАДАВАЕМЫЕ ВОПРОСЫ</h2>
         <div class="faq">
